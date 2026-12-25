@@ -12,25 +12,24 @@ applies_to:
 reported_on: 2025-10-05
 months_closed:
   value: null
-  source: sikkim-before-you-travel
-# Non-standard field (see review.notes): months of heavy rain, not closure months.
+  sources: [sikkim-before-you-travel]
 months_high_risk:
   value: [may, jun, jul, aug, sep, oct]
   note: Rain heavy May to early October; south-west monsoon Jun to Sep; July usually wettest.
-  source: sikkim-before-you-travel
-recent_events:
+  sources: [sikkim-before-you-travel]
+events:
   - date: 2025-04-24
     what: Sikkim Police Tourist Permit Cell stopped issuing North Sikkim tourist permits until further notice and cancelled permits for 25 April, after landslides on the Lachen-Chungthang and Lachung-Chungthang roads.
-    source: indiatodayne-permits-apr-2025
+    sources: [indiatodayne-permits-apr-2025]
   - date: 2025-06-03
     what: Sikkim Tourism and Civil Aviation Department advised against travel to Lachen and Lachung after landslides closed roads; said the rest of Sikkim was open.
-    source: indiatodayne-advisory-jun-2025
+    sources: [indiatodayne-advisory-jun-2025]
   - date: 2025-09-12
     what: Tourism reported resumed in Mangan district (Lachung, Yumthang, Zero) after suspension since June; Lachen reportedly to resume in January; no travel after sunset.
-    source: newsonair-mangan-sep-2025
+    sources: [newsonair-mangan-sep-2025]
   - date: 2025-10-05
     what: About 100 landslides in Darjeeling and Kalimpong districts (35 major) after about 270 mm rain in Darjeeling in one night; NH10 and Rohini Road closed; Sikkim largely cut off; at least 17 deaths reported.
-    source: downtoearth-oct-2025
+    sources: [downtoearth-oct-2025]
 review:
   status: draft
   notes:

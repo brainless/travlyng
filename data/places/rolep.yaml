@@ -8,10 +8,10 @@ area:
 coords:
   lat: 27.2536
   lon: 88.7105
-  source: bridgemeister-rolep
+  sources: [bridgemeister-rolep]
 altitude_m:
   value: 1220
-  source: tripoto-rolep
+  sources: [tripoto-rolep]
 tags: [riverside, homestay, birdwatching, offbeat, silk-route-side]
 description: >
   A small riverside village in the Rongli area of East Sikkim, set beside the Rangpo Chu below forested hills.
@@ -21,11 +21,11 @@ permits:
   indian:
     status: unconfirmed
     note: No source says Rolep itself needs a permit; the Silk Route PAP (Lingtam check post) applies to Zuluk and beyond. Confirm with the homestay or Rongli tourism office.
-    source: dheeraj-permit-guide
+    sources: [dheeraj-permit-guide]
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: indiatodayne-foreign-permit
+    sources: [indiatodayne-foreign-permit]
     note: Foreign nationals need a Restricted Area Permit for Sikkim; since Jan 2026 reported as online-only via e-FRRO.
 review:
   status: draft

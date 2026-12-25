@@ -8,7 +8,7 @@ area:
 coords:
   lat: 27.0284
   lon: 88.3657
-  source: mapsofindia-pin
+  sources: [mapsofindia-pin]
 altitude_m:
   min: 1615
   max: 1829
@@ -22,7 +22,7 @@ constraints: []
 permits:
   indian:
     status: not-required
-    source: travelsetu-faq
+    sources: [travelsetu-faq]
     note: A travel FAQ says no special permit is needed. Not an official source.
   foreign:
     status: unconfirmed

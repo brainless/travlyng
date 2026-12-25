@@ -4,13 +4,14 @@ places: [kalimpong, sillery-gaon]
 modes:
   - mode: reserved-taxi
     hours: {min: 1, max: 1.5}
-    source: darjeeling-tourism-sillery
+    sources: [darjeeling-tourism-sillery]
   - mode: own-vehicle
     hours: {min: 1, max: 1.5}
-    source: darjeeling-tourism-sillery
+    sources: [darjeeling-tourism-sillery]
   - mode: shared-jeep
     hours: null
-    source: darjeeling-tourism-sillery
+    sources: [darjeeling-tourism-sillery]
+    note: "Shared jeeps run towards Pedong, but no hours or frequency are given."
 notes:
   - Usual way is via Algarah and Pedong (Pedong-Reshi road), not a separate direct road.
   - Shared jeeps run only to the Pedong-Reshi road near Bish Mile; the last stretch uphill is a narrow, bumpy gravel road, so travellers need a lodge pickup, a sturdy vehicle or a walk uphill.

@@ -11,7 +11,7 @@ coords:
   sources: [wikipedia-gangtok, wikivoyage-gangtok]
 altitude_m:
   value: 1650
-  source: wikipedia-gangtok
+  sources: [wikipedia-gangtok]
 tags: [capital, hill-town, monasteries, markets, gateway]
 description: >
   The hilly capital of Sikkim and its main town for visitors, with monasteries, markets and viewpoints.
@@ -24,7 +24,7 @@ permits:
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: indiatodayne-permit
+    sources: [indiatodayne-permit]
     note: Foreign nationals need a permit to enter Sikkim, now applied for online only (reported Jan 2026).
 review:
   status: draft

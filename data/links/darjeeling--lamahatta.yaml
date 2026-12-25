@@ -17,7 +17,7 @@ constraints: []
 permits:
   indian:
     status: not-required
-    source: windhorse
+    sources: [windhorse]
     note: Source says no extra permit for Darjeeling-area touring; it does not name this road or split by nationality.
   foreign:
     status: unconfirmed

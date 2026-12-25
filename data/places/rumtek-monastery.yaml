@@ -8,11 +8,11 @@ area:
 coords:
   lat: 27.28861
   lon: 88.56139
-  source: wikipedia-rumtek
+  sources: [wikipedia-rumtek]
   alternative:
     lat: 27.2959
     lon: 88.5519
-    source: sikkim-monasteries
+    sources: [sikkim-monasteries]
 altitude_m:
   min: 1500
   max: 1550
@@ -29,7 +29,7 @@ permits:
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: tourmyindia-entry
+    sources: [tourmyindia-entry]
     note: Foreigners need a Sikkim permit (applied online via e-FRRO from Jan 2026 per India Today NE). Not confirmed whether Rumtek has a separate gate check.
 review:
   status: draft

@@ -8,10 +8,10 @@ area:
 coords:
   lat: 27.14
   lon: 88.58
-  source: wikipedia-sillery-gaon
+  sources: [wikipedia-sillery-gaon]
 altitude_m:
   value: 1830
-  source: darjeeling-tourism-sillery
+  sources: [darjeeling-tourism-sillery]
 tags: [village, homestay, lepcha, viewpoint, kanchenjunga-views, offbeat]
 description: >
   A quiet Lepcha village in forested hills above Pedong, with old wooden houses, prayer flags and homestays.

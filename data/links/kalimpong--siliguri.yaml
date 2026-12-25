@@ -4,16 +4,18 @@ places: [kalimpong, siliguri]
 modes:
   - mode: shared-jeep
     hours: null
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
+    note: "No source gives a separate shared-jeep time; the car time is not assumed to apply."
   - mode: reserved-taxi
     hours: {min: 2, max: 2.5}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
   - mode: bus
     hours: null
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
+    note: "Operators are confirmed, but no journey time was found."
   - mode: own-vehicle
     hours: {min: 2, max: 2.5}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
 notes:
   - Usual road is NH10 along the Teesta valley via Sevoke. Same hours assumed in both directions.
   - Shared jeeps leave from several Siliguri stands (e.g. near Tenzing Norgay Bus Terminal) and usually run only until about 3 pm. Private and state buses also run from that terminal.

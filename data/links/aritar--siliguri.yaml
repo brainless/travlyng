@@ -4,10 +4,10 @@ places: [aritar, siliguri]
 modes:
   - mode: reserved-taxi
     hours: {min: 4, max: 5}
-    source: tourmyindia-reach
+    sources: [tourmyindia-reach]
   - mode: own-vehicle
     hours: {min: 4, max: 5}
-    source: tourmyindia-reach
+    sources: [tourmyindia-reach]
 notes:
   - Not a commonly documented direct connection; no direct shared-jeep or bus timing found. Travellers most likely go via Rhenock/Rongli or via Kalimpong and Pedong (route not confirmed, see review.notes).
   - Hours are quoted from Bagdogra Airport and Jalpaiguri station, not Siliguri town; same hours assumed both directions.
@@ -20,7 +20,7 @@ permits:
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: india-today-ne
+    sources: [india-today-ne]
     note: Sikkim entry permit for foreign nationals (online only since Jan 2026).
 review:
   status: draft

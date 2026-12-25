@@ -8,7 +8,7 @@ area:
 coords:
   lat: 27.06
   lon: 88.47
-  source: wikipedia-kalimpong
+  sources: [wikipedia-kalimpong]
 altitude_m:
   min: 1247
   max: 1300

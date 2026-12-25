@@ -4,13 +4,15 @@ places: [aritar, gangtok]
 modes:
   - mode: reserved-taxi
     hours: {min: 3, max: 4}
-    source: holidify-aritar
+    sources: [holidify-aritar]
   - mode: shared-jeep
     hours: null
-    source: tripoto-aritar
+    sources: [tripoto-aritar]
+    note: "The only source gives no timetable and does not confirm a regular shared service."
   - mode: own-vehicle
     hours: null
-    source: holidify-aritar
+    sources: [holidify-aritar]
+    note: "No source gives own-vehicle hours; the taxi time is not assumed to apply."
 notes:
   - Same hours assumed in both directions.
   - Roads run via Pakyong or Rangpo; a direct Gangtok-Aritar bus was not found.
@@ -23,7 +25,7 @@ permits:
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: india-today-ne
+    sources: [india-today-ne]
     note: Foreign nationals need the online Sikkim entry permit; no separate permit found for Aritar.
 review:
   status: draft

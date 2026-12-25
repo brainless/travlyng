@@ -8,7 +8,7 @@ area:
 coords:
   lat: 27.033
   lon: 88.367
-  source: wikipedia-takdah
+  sources: [wikipedia-takdah]
 altitude_m:
   min: 1219
   max: 1554

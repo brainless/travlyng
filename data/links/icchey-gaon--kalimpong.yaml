@@ -4,15 +4,15 @@ places: [icchey-gaon, kalimpong]
 modes:
   - mode: shared-jeep
     hours: null
-    source: dheeraj-blog
+    sources: [dheeraj-blog]
     note: Shared cars run from Kalimpong towards Pedong; ask to get off at the Bhalu Marg junction, then walk the last stretch. Frequency unknown.
   - mode: reserved-taxi
     hours: null
-    source: dheeraj-blog
+    sources: [dheeraj-blog]
     note: Cars can be hired in Kalimpong, and homestays can arrange pickup. The road ends at the village edge.
   - mode: own-vehicle
     hours: null
-    source: north-bengal-com
+    sources: [north-bengal-com]
     note: Vehicles reach only the base of the settlement; a short walk up a footpath follows.
 notes:
   - Same in both directions. About 17 km by road; no travel time found in any source.

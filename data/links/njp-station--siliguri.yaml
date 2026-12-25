@@ -4,7 +4,7 @@ places: [njp-station, siliguri]
 modes:
   - mode: reserved-taxi
     hours: {min: 0.4, max: 0.4}
-    source: darjeeling-tourism-terminus
+    sources: [darjeeling-tourism-terminus]
 notes:
   - NJP is in the Siliguri urban area; this link covers the ride from the station to the town centre and its jeep and bus stands (Tenzing Norgay Bus Terminus on Hill Cart Road).
   - Auto-rickshaws are a cheaper local option than a taxi; they are not in our mode list, so only the taxi is recorded.

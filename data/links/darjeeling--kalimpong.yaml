@@ -10,10 +10,10 @@ modes:
     sources: [easeindiatrip, darjeeling-tourism]
   - mode: own-vehicle
     hours: {min: 2.5, max: 3}
-    source: easeindiatrip
+    sources: [easeindiatrip]
   - mode: bus
     hours: {min: 3, max: 4}
-    source: easeindiatrip
+    sources: [easeindiatrip]
 notes:
   - Usual road drops from Ghum/Jorebungalow along the Peshok road, crosses the Teesta at Teesta Bazar and climbs to Kalimpong. A longer alternative via Melli and Nayabazaar exists.
   - Shared jeeps leave from Chowk Bazar and the Club Side stand in Darjeeling, mainly morning to early afternoon, and fill before leaving. Fewer run later in the day.

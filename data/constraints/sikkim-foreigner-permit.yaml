@@ -21,21 +21,21 @@ permits:
       sources: [india-today-ne, eoi-bogota, tourmyindia]
     cost:
       value: null
-      source: sikkim-tourism-org
+      sources: [sikkim-tourism-org]
     documents:
       value: null
-      source: eoi-bogota
+      sources: [eoi-bogota]
     validity:
       value: null
-      source: tourmyindia
+      sources: [tourmyindia]
   - who: indian
     status: not-required
-    source: sikkim-tourism-org
-    issuer: {value: null, source: sikkim-tourism-org}
-    where_to_get: {value: null, source: sikkim-tourism-org}
-    cost: {value: null, source: sikkim-tourism-org}
-    documents: {value: [valid-photo-id], source: sikkim-tourism-org}
-    validity: {value: null, source: sikkim-tourism-org}
+    sources: [sikkim-tourism-org]
+    issuer: {value: null, sources: [sikkim-tourism-org]}
+    where_to_get: {value: null, sources: [sikkim-tourism-org]}
+    cost: {value: null, sources: [sikkim-tourism-org]}
+    documents: {value: [valid-photo-id], sources: [sikkim-tourism-org]}
+    validity: {value: null, sources: [sikkim-tourism-org]}
 review:
   status: draft
   notes:

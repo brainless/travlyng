@@ -4,10 +4,10 @@ places: [gurudongmar-lake, lachen]
 modes:
   - mode: shared-jeep
     hours: {min: 3, max: 5}
-    source: dheeraj-guide
+    sources: [dheeraj-guide]
   - mode: reserved-taxi
     hours: {min: 3, max: 5}
-    source: dheeraj-guide
+    sources: [dheeraj-guide]
 notes:
   - Excursion leg, done as a day trip from Lachen and back. The road runs via Thangu (about 1.5 h from Lachen, then about 2.5 h on to the lake, per one guide).
   - Typical departure from Lachen is very early, about 3:30-4 AM, to clear the army checkpost before the morning cut-off. Reach the lake about 9:30-10 AM, start back by about noon.
@@ -18,7 +18,7 @@ permits:
   indian:
     status: required
     constraint: north-sikkim-permit
-    source: outlook-traveller
+    sources: [outlook-traveller]
     note: Permit via the police checkpoint / registered agent; see the constraint files for details.
   foreign:
     status: unconfirmed

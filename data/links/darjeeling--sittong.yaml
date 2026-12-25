@@ -7,7 +7,7 @@ modes:
     sources: [darjeeling-tourism-sittong, himalayan-wheels]
   - mode: own-vehicle
     hours: {min: 1.75, max: 2.2}
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
 notes:
   - "Usual route is down Hill Cart Road (NH-110) via Dilaram, then up Bagora Road through Bagora and Pokhriatar to Mahaldiram (Sittong-II), Mana, Tham, Ghalaytar and Latpanchar. A longer forest alternative goes via Jorebungalow, Mangpu and Jogighat Bridge."
   - "Kurseong is not on the usual Darjeeling to Sittong route; it is only a branch for travellers coming from the south (Dilaram is about 10 km past Kurseong on NH-110)."

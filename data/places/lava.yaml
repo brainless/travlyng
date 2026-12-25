@@ -8,7 +8,7 @@ area:
 coords:
   lat: 27.08611
   lon: 88.66056
-  source: wikipedia-lava
+  sources: [wikipedia-lava]
 altitude_m:
   min: 2138
   max: 2200

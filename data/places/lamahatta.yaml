@@ -8,7 +8,7 @@ area:
 coords:
   lat: 26.91315
   lon: 88.15202
-  source: indiamapia
+  sources: [indiamapia]
 altitude_m:
   value: 1737            # about 5,700 ft, converted
   sources: [darjeeling-tourism, pickyourtrail]
@@ -21,7 +21,7 @@ constraints: []
 permits:
   indian:
     status: not-required
-    source: windhorse
+    sources: [windhorse]
     note: Source states no extra permit for Darjeeling-area touring; it does not name Lamahatta or split by nationality.
   foreign:
     status: unconfirmed

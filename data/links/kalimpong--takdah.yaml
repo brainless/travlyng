@@ -4,10 +4,10 @@ places: [kalimpong, takdah]
 modes:
   - mode: reserved-taxi
     hours: {min: 2, max: 2.5}
-    source: east-himalaya-takdah
+    sources: [east-himalaya-takdah]
   - mode: own-vehicle
     hours: {min: 2, max: 2.5}
-    source: east-himalaya-takdah
+    sources: [east-himalaya-takdah]
 notes:
   - Same hours assumed in both directions.
   - Usual road drops to the Teesta at Teesta Bazar, crosses the river, then climbs to Takdah (about 40 km). No shared jeep or bus from Kalimpong was found; shared transport to Takdah runs from Siliguri (Sevoke Road) and, by bus in the afternoon, from Darjeeling.

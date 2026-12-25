@@ -4,13 +4,14 @@ places: [gangtok, rolep]
 modes:
   - mode: shared-jeep
     hours: null
-    source: tripoto-rolep
+    sources: [tripoto-rolep]
+    note: "No source separates shared-jeep time from reserved-taxi time."
   - mode: reserved-taxi
     hours: {min: 4, max: 4}
-    source: tripoto-rolep
+    sources: [tripoto-rolep]
   - mode: own-vehicle
     hours: {min: 4, max: 4}
-    source: xplored-rolep
+    sources: [xplored-rolep]
 notes:
   - Long cross-district drive through East Sikkim towards Rongli; Rolep is a village on the Rongli side. A homestay lists an afternoon shared car from Gangtok (about INR 300 per seat, operator's own claim).
   - Rongli is the usual onward hub (shared car Rongli to Rolep reported on a homestay listing); the route from Gangtok probably passes Rongli but no fetched source states it.
@@ -19,12 +20,12 @@ constraints: [sikkim-foreigner-permit, monsoon-landslides]
 permits:
   indian:
     status: unconfirmed
-    source: dheeraj-permit-guide
+    sources: [dheeraj-permit-guide]
     note: No fetched source mentions a permit or check post on the Gangtok to Rolep road; the Silk Route PAP gate is at Lingtam, beyond Rongli, and Rolep is not listed as permit-requiring. Confirm with the homestay or Rongli tourism office.
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: sikkim-tourism-org
+    sources: [sikkim-tourism-org]
     note: Foreign nationals need the Sikkim RAP to enter the state at all; now reported as online-only (see constraint).
 review:
   status: draft

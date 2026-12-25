@@ -13,41 +13,41 @@ reported_on: 2026-12-25
 permits:
   - who: indian
     status: required
-    issuer: {value: "Tourism and Civil Aviation Department, Sikkim; online permits via 3rd Mile Police Check Post", source: sikkim-gov-permit}
-    where_to_get: {value: "Registered Sikkim travel agent or tour operator (online, 3rd Mile office)", source: sikkim-gov-permit}
-    cost: {value: "Free for Indian nationals; agents reportedly charge Rs 500-1,000 (blog, unverified)", source: dheeraj-guide}
-    documents: {value: null, source: sikkim-gov-permit}
-    validity: {value: null, source: sikkim-gov-permit}
+    issuer: {value: "Tourism and Civil Aviation Department, Sikkim; online permits via 3rd Mile Police Check Post", sources: [sikkim-gov-permit]}
+    where_to_get: {value: "Registered Sikkim travel agent or tour operator (online, 3rd Mile office)", sources: [sikkim-gov-permit]}
+    cost: {value: "Free for Indian nationals; agents reportedly charge Rs 500-1,000 (blog, unverified)", sources: [dheeraj-guide]}
+    documents: {value: null, sources: [sikkim-gov-permit]}
+    validity: {value: null, sources: [sikkim-gov-permit]}
   - who: foreign
     status: unconfirmed
-    issuer: {value: "Permit Cell HQ, Gangtok (Tourism and Civil Aviation Department); Protected Area Permit on top of a Restricted Area Permit", source: sikkim-gov-permit}
-    where_to_get: {value: "Government-registered travel agency or tour operator only, with a certified guide", source: sikkim-gov-permit}
-    cost: {value: null, source: sikkim-gov-permit}
-    documents: {value: [passport, endorsed-visa, restricted-area-permit-copy, passport-photos, signed-application-form], source: sikkim-gov-permit}
-    validity: {value: "Pass for Lachen/Lachung/Thangu area: 3 to 5 days; none stated for Gurudongmar", source: sikkim-gov-permit}
-foreigner_access:
-  value: "Government page describes a PAP route for foreigners (groups of two or more, certified guide) in the Lachen area; several travel sites say foreigners cannot go beyond Thangu/Chopta Valley."
-  sources: [sikkim-gov-permit, dheeraj-guide, outlook-traveller]
-extra_checks:
-  army_checkpost:
+    note: "Government page describes a PAP route for foreigners (groups of two or more, certified guide) in the Lachen area; several travel sites say foreigners cannot go beyond Thangu/Chopta Valley."
+    sources: [sikkim-gov-permit, dheeraj-guide, outlook-traveller]
+    issuer: {value: "Permit Cell HQ, Gangtok (Tourism and Civil Aviation Department); Protected Area Permit on top of a Restricted Area Permit", sources: [sikkim-gov-permit]}
+    where_to_get: {value: "Government-registered travel agency or tour operator only, with a certified guide", sources: [sikkim-gov-permit]}
+    cost: {value: null, sources: [sikkim-gov-permit]}
+    documents: {value: [passport, endorsed-visa, restricted-area-permit-copy, passport-photos, signed-application-form], sources: [sikkim-gov-permit]}
+    validity: {value: "Pass for Lachen/Lachung/Thangu area: 3 to 5 days; none stated for Gurudongmar", sources: [sikkim-gov-permit]}
+events:
+  - date: 2026-03-09
+    what: "Access was cut after the Oct 2023 South Lhonak flood; permits resumed around 9 Mar 2026 after the Chungthang-Lachen road reopened. North Sikkim DM said no restrictions on tourist movement; single-lane bridge rules apply."
+    sources: [eastmojo-reopening]
+details:
+  - label: Army checkpost
     value: "Permit is checked at the Giagong army checkpost; vehicles may be turned back if not through by about 10 AM (older reports say 7:30-10:30 AM; another says no entry after 11 AM)."
     sources: [dheeraj-guide, outlook-traveller]
-  traffic_order:
+  - label: Traffic order
     value: "10 Sep 2026 order: tourist vehicles must pass Toong check post by 4 PM in both directions until further orders (reported second-hand)."
-    source: dheeraj-guide
-start_and_turnaround:
-  value: "Typical start 3:30-4 AM from Lachen, reach the lake about 9:30-10 AM, stay 30-45 minutes, start back by about noon."
-  sources: [dheeraj-guide, outlook-traveller]
+    sources: [dheeraj-guide]
+  - label: Start and return times
+    value: "Typical start 3:30-4 AM from Lachen, reach the lake about 9:30-10 AM, stay 30-45 minutes, start back by about noon."
+    sources: [dheeraj-guide, outlook-traveller]
+  - label: Health
+    value: "Lake is about 17,800 ft (about 5,400 m). Spend a night at Lachen first; consult a doctor; oxygen cylinder in vehicle is increasingly expected. One blog says children under 5 are officially not permitted (unverified)."
+    sources: [dheeraj-guide, outlook-traveller]
 months_closed:
-  value: "Not firmly established. Blogs say snow often closes the road and permits are often not issued roughly Dec to Mar; July to Sep is risky for landslides."
-  source: dheeraj-guide
-recent_status:
-  value: "Access was cut after the Oct 2023 South Lhonak flood; permits resumed around 9 Mar 2026 after the Chungthang-Lachen road reopened. North Sikkim DM said no restrictions on tourist movement; single-lane bridge rules apply."
-  as_of: 2026-03-09
-  source: eastmojo-reopening
-health_advisory:
-  value: "Lake is about 17,800 ft (about 5,400 m). Spend a night at Lachen first; consult a doctor; oxygen cylinder in vehicle is increasingly expected. One blog says children under 5 are officially not permitted (unverified)."
-  sources: [dheeraj-guide, outlook-traveller]
+  value: null
+  note: "Not firmly established. Blogs say snow often closes the road and permits are often not issued roughly Dec to Mar; July to Sep is risky for landslides."
+  sources: [dheeraj-guide]
 review:
   status: draft
   notes:

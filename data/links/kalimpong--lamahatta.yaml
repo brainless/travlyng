@@ -4,7 +4,7 @@ places: [kalimpong, lamahatta]
 modes:
   - mode: reserved-taxi
     hours: {min: 2, max: 2}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
 notes:
   - Sources say about 2 hours by road via the Kalimpong-Darjeeling state highway; none names the intermediate stops.
   - A local bus is mentioned by one source (savaari) with no hours, so it is not listed as a mode.

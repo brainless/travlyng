@@ -10,17 +10,17 @@ applies_to:
   links: [gurudongmar-lake--lachen]
   routes: [siliguri-gangtok-lachen]
 reported_on: 2026-12-25
-altitude_m:
-  lachen:
+altitudes:
+  - place: lachen
     min: 2600
     max: 2900
     sources: [wikipedia-lachen]
-  gurudongmar_lake:
+  - place: gurudongmar-lake
     min: 5154
     max: 5430
     sources: [wikipedia-gurudongmar, outlook-gurudongmar]
-advice:
-  acclimatise:
+details:
+  - label: Acclimatise
     value: >
       Sleep a night in Lachen before the lake rather than driving up from Gangtok in one go.
       General medical guidance: avoid going from low altitude straight to a sleeping altitude
@@ -28,30 +28,30 @@ advice:
       about 500 m a night with an extra night per 1,000 m gained. A day trip that returns to a lower
       sleeping altitude the same evening is much easier on the body than staying high overnight.
     sources: [cdc-yellow-book, nhs-altitude, outlook-gurudongmar]
-  time_at_lake:
+  - label: Time at the lake
     value: Keep time at the lake short (travel guides suggest about an hour). Start very early; entry is reported to stop late morning.
     sources: [outlook-gurudongmar]
-  symptoms_and_descent:
+  - label: Symptoms and descent
     value: >
       Headache, nausea, dizziness, tiredness and poor sleep usually start 6 to 10 hours after
       arriving high. Go down if symptoms worsen or do not improve after a day, and descend at once
       and seek help for confusion, loss of balance, breathlessness at rest, a frothy or bloody cough,
       or blue or grey lips.
     sources: [nhs-altitude]
-  children:
+  - label: Children
     value: Children are about as susceptible to altitude illness as adults. Young children may only show vague signs such as poor appetite or fussiness.
     sources: [cdc-yellow-book]
-  elderly:
+  - label: Older travellers
     value: Age alone does not add much risk (over 50 is slightly lower risk), but fitness and any health conditions matter.
     sources: [cdc-yellow-book]
-  heart_lung:
+  - label: Heart and lung conditions
     value: >
       Well-controlled asthma, mild COPD and controlled hypertension usually add no extra risk.
       Stable angina, moderate COPD and compensated heart failure need caution. Unstable angina,
       severe COPD, decompensated heart failure and recent heart attack or stroke are listed as
       contraindications. See a doctor experienced in high-altitude medicine before going.
     sources: [cdc-yellow-book]
-  medication:
+  - label: Medication
     value: Ask a doctor or travel clinic about preventive medicine before the trip; do not self-prescribe.
     sources: [nhs-altitude, outlook-gurudongmar]
 review:

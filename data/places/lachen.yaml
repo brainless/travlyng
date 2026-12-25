@@ -28,12 +28,12 @@ permits:
   indian:
     status: required
     constraint: north-sikkim-permit
-    source: sikkim-gov-general-info
+    sources: [sikkim-gov-general-info]
     note: Protected Area Permit; applied for via registered operator or Mangan collectorate (permits resumed 2026-03-09).
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: sikkim-gov-general-info
+    sources: [sikkim-gov-general-info]
     note: RAP plus PAP, certified guide and registered operator; pass for Lachen valid min 3, max 5 days. Gurudongmar itself is reported closed to foreigners (blog/Wikivoyage only).
 review:
   status: draft

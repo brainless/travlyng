@@ -4,10 +4,10 @@ places: [siliguri, sittong]
 modes:
   - mode: reserved-taxi
     hours: {min: 2.5, max: 3}
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
   - mode: own-vehicle
     hours: {min: 2.5, max: 3}
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
 notes:
   - "Usual route: Rohini Road to Kurseong, Hill Cart Road to Dilaram, then uphill on Bagora Road to Sittong. Alternative via Sevoke Road (NH10): uphill at Kalijhora (via Latpanchar and Ahaldara), Birik Dara or Rambi Bazaar."
   - No through shared jeep from Siliguri/NJP. A budget option is a shared jeep towards Darjeeling, getting off at Dilaram, then a local taxi up to Sittong.
@@ -16,11 +16,11 @@ constraints: [nh10-road, monsoon-landslides]
 permits:
   indian:
     status: unconfirmed
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
     note: No permit mentioned by sources for this trip; Sittong is in West Bengal.
   foreign:
     status: unconfirmed
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
     note: No permit mentioned by sources; none confirmed either way for this link.
 review:
   status: draft

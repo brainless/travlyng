@@ -8,10 +8,10 @@ area:
 coords:
   lat: 26.71
   lon: 88.43
-  source: wikipedia-siliguri
+  sources: [wikipedia-siliguri]
 altitude_m:
   value: 122
-  source: wikipedia-siliguri
+  sources: [wikipedia-siliguri]
 tags: [hub, plains, gateway, transport]
 description: >
   A busy plains city at the foot of the hills and the usual starting point for Darjeeling, Kalimpong and Sikkim.

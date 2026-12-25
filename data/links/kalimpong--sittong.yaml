@@ -4,10 +4,10 @@ places: [kalimpong, sittong]
 modes:
   - mode: reserved-taxi
     hours: {min: 2.5, max: 2.5}
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
   - mode: own-vehicle
     hours: {min: 2.5, max: 2.5}
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
 notes:
   - Not a common direct hop. The road goes down the Teesta valley on Sevoke Road (NH10) and climbs to Sittong from the Teesta side (Rambi Bazaar, Kalijhora or Birik Dara).
   - No shared jeep from Kalimpong to Sittong was found. Travellers usually hire a car, or go via Teesta Bazaar or Siliguri/Kurseong and change vehicle.

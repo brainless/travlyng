@@ -21,7 +21,7 @@ permits:
       sources: [indiatodayne-resume, dheeraj-permits, holidify-pap]
     cost:
       value: null
-      source: dheeraj-permits
+      sources: [dheeraj-permits]
     documents:
       value: [government-photo-id, passport-photo]
       sources: [dheeraj-permits, holidify-pap]
@@ -38,16 +38,16 @@ permits:
       sources: [indiatodayne-foreign-online, holidify-pap]
     cost:
       value: {amount_inr: 300}
-      source: holidify-pap
+      sources: [holidify-pap]
     documents:
       value: [passport, indian-visa, passport-photo]
-      source: holidify-pap
+      sources: [holidify-pap]
     validity:
       value: {min_days: 3, max_days: 5}
-      source: holidify-pap
+      sources: [holidify-pap]
     group_size:
       value: "At least 2 people with an authorised guide (Lachung/Lachen valley route)"
-      source: holidify-pap
+      sources: [holidify-pap]
 review:
   status: draft
   notes:

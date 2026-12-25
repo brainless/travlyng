@@ -4,13 +4,14 @@ places: [siliguri, takdah]
 modes:
   - mode: shared-jeep
     hours: null
-    source: swarnab-takdah
+    sources: [swarnab-takdah]
+    note: "No source gives a separate shared-jeep time."
   - mode: reserved-taxi
     hours: {min: 2, max: 3}
-    source: darjeeling-tourism-takdah
+    sources: [darjeeling-tourism-takdah]
   - mode: own-vehicle
     hours: {min: 2, max: 3}
-    source: darjeeling-tourism-takdah
+    sources: [darjeeling-tourism-takdah]
 notes:
   - Direct from Siliguri, NJP or Bagdogra, not via Darjeeling. The usual road is Sevoke Road (NH10) through Rambi Bazaar and Teesta Bazaar, then a climbing side road through Bara Mangwa and Chota Mangwa.
   - Via Darjeeling is possible but longer; Darjeeling to Takdah is about 1.3 hours by car, with afternoon buses and no shared taxi.

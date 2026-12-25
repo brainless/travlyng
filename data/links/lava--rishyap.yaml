@@ -4,13 +4,13 @@ places: [lava, rishyap]
 modes:
   - mode: shared-jeep
     hours: {min: 0.6, max: 0.6}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
   - mode: reserved-taxi
     hours: {min: 0.6, max: 0.6}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
   - mode: own-vehicle
     hours: {min: 0.6, max: 0.6}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
   - mode: trek
     hours: {min: 1.5, max: 3}
     sources: [east-himalaya, darjeeling-tourism]

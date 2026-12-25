@@ -4,10 +4,10 @@ places: [bagdogra-airport, siliguri]
 modes:
   - mode: reserved-taxi
     hours: {min: 0.4, max: 0.75}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
   - mode: own-vehicle
     hours: {min: 0.4, max: 0.75}
-    source: mozio-blog
+    sources: [mozio-blog]
 notes:
   - Same hours assumed in both directions.
   - "Siliguri here means the town centre / main bus stand. Hours are for normal traffic and can be longer in peak hours."

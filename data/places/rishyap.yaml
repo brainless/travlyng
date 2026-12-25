@@ -21,11 +21,11 @@ constraints: []
 permits:
   indian:
     status: unconfirmed
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
     note: No source states a village permit; Neora Valley National Park entry needs a forest permit from Lava or Samsing, and it is unclear whether Rishyap falls under it.
   foreign:
     status: unconfirmed
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
     note: Same as Indian visitors; one guide lists a higher park fee for foreigners, but it is old and inconsistent.
 review:
   status: draft

@@ -4,13 +4,13 @@ places: [darjeeling, siliguri]
 modes:
   - mode: shared-jeep
     hours: {min: 3, max: 4}
-    source: chalbanjare
+    sources: [chalbanjare]
   - mode: reserved-taxi
     hours: {min: 2.5, max: 4}
     sources: [savaari, dtourism-transport, chalbanjare]
   - mode: bus
     hours: {min: 3.5, max: 4}
-    source: dtourism-transport
+    sources: [dtourism-transport]
 notes:
   - Same hours assumed in both directions.
   - Shared jeeps leave only when full, so add waiting time; they run mainly in the morning and early afternoon from the Siliguri stands near the Tenzing Norgay bus terminus.

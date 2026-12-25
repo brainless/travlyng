@@ -4,7 +4,7 @@ places: [aritar, rolep]
 modes:
   - mode: reserved-taxi
     hours: {min: 0.67, max: 0.67}
-    source: tripoto-silky-silk-route
+    sources: [tripoto-silky-silk-route]
 notes:
   - Travellers usually drive via Rongli Bazar, then turn off towards Rolep; there is no known direct shared-jeep service on this leg.
   - Same hours assumed in both directions.
@@ -13,11 +13,11 @@ permits:
   indian:
     status: unconfirmed
     note: Aritar is listed as permit-free for Indians and the Silk Route PAP applies beyond Lingtam, but no source covers Rolep or the Rongli stretch. One blog reports an entry pass (ID copy and photo) at Rishi Khola on the way to Rolep.
-    source: dheeraj-permit-guide
+    sources: [dheeraj-permit-guide]
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: india-today-ne
+    sources: [india-today-ne]
     note: Foreign nationals need the online permit to enter Sikkim; no separate Aritar-Rolep permit found.
 review:
   status: draft

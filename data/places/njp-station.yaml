@@ -8,10 +8,10 @@ area:
 coords:
   lat: 26.6825
   lon: 88.4439
-  source: wikipedia-njp
+  sources: [wikipedia-njp]
 altitude_m:
   value: 114
-  source: wikipedia-njp
+  sources: [wikipedia-njp]
 tags: [railway, gateway, transport-hub]
 description: >
   The main railway junction of North Bengal and the usual rail arrival point for the hills.

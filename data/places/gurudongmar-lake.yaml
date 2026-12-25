@@ -8,7 +8,7 @@ area:
 coords:
   lat: 28.02
   lon: 88.71
-  source: wikipedia
+  sources: [wikipedia]
 altitude_m:
   min: 5150
   max: 5430
@@ -22,7 +22,7 @@ permits:
   indian:
     status: required
     constraint: north-sikkim-permit
-    source: eastmojo-2026
+    sources: [eastmojo-2026]
     note: Permits issued again from 9 Mar 2026 (reported), mostly online via the Third Mile office; travel agencies can apply too.
   foreign:
     status: unconfirmed

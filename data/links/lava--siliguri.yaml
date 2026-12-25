@@ -4,21 +4,21 @@ places: [lava, siliguri]
 modes:
   - mode: reserved-taxi
     hours: {min: 3, max: 3.5}
-    source: dt-lava-reach
+    sources: [dt-lava-reach]
     note: >
       Via Gorubathan (Gajoldoba) about 3 h, via Kalimpong about 3.5 h, per one
       page that also contradicts itself. A second guide gives 2.5 to 3.5 h from
       NJP and 3 to 4 h from Bagdogra, via Kalimpong.
   - mode: shared-jeep
     hours: null
-    source: dt-lava-reach
+    sources: [dt-lava-reach]
     note: >
       Via Kalimpong it is two legs (Siliguri to Kalimpong, change, Kalimpong to
       Lava, about 1.5 h by one snippet). Via Malbazar-Gorubathan jeeps leave
       from about 7 am once full, with no fixed schedule. No total time sourced.
   - mode: bus
     hours: null
-    source: dt-lava-reach
+    sources: [dt-lava-reach]
     note: Buses to Lava reported from PC Mittal bus stand, Siliguri; also Kalimpong to Lava at 6:30 and 10 am. No journey time sourced.
 notes:
   - Two usual road routes. (1) Via Kalimpong and NH10 along the Teesta, then Rishi Road to Lava. (2) Via Gajoldoba, Malbazar and Gorubathan through the Dooars foothills, avoiding NH10 and Kalimpong. Both modes above apply to either route unless stated.

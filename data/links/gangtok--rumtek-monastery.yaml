@@ -4,13 +4,14 @@ places: [gangtok, rumtek-monastery]
 modes:
   - mode: shared-jeep
     hours: {min: 1.5, max: 1.5}
-    source: wikivoyage-de-rumtek
+    sources: [wikivoyage-de-rumtek]
   - mode: reserved-taxi
     hours: {min: 1.5, max: 1.5}
-    source: wikivoyage-de-rumtek
+    sources: [wikivoyage-de-rumtek]
   - mode: bus
     hours: null
-    source: agate-travel
+    sources: [agate-travel]
+    note: "Public buses are reported to run, but no journey time was found."
 notes:
   - Day-trip leg from Gangtok, out and back the same day. Same hours assumed both ways.
   - Shared jeeps reportedly leave from the Taxi Jeep Service Stand near Hotel Hungry Jack (traveltriangle, agate-travel) or the Ranka stand (wikivoyage); the last return from Rumtek may leave by early afternoon. Check locally.
@@ -23,7 +24,7 @@ permits:
   foreign:
     status: required
     constraint: sikkim-foreigner-permit
-    source: indiatodayne-permits
+    sources: [indiatodayne-permits]
     note: Foreign nationals need the Sikkim permit to be in Sikkim at all; no separate Rumtek permit found.
 review:
   status: draft

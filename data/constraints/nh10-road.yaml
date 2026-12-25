@@ -10,48 +10,48 @@ applies_to:
   routes: [siliguri-gangtok-lachen]
 reported_on: 2026-11-21
 status:
-  value: open-with-restrictions
-  source: etv-nov-2026
+  value: restricted
+  sources: [etv-nov-2026]
 as_of: 2026-11-21
-current:
-  restriction:
+details:
+  - label: Restriction
     value: >
       Nightly closure to all traffic from 9 pm to 6 am between Coronation Bridge (Sevoke) and Rangpo,
       announced until 13 Dec 2026. Daytime travel open. Funded slope-stabilisation works are expected
       to bring more periodic night restrictions or closures; no start date given.
-    source: etv-nov-2026
-  funding:
+    sources: [etv-nov-2026]
+  - label: Funding
     value: MoRTH approved Rs 192.65 crore for eight landslide-prone stretches (about 2.2 km) between Sevoke and Rangpo.
-    source: etv-nov-2026
-recurring_closures:
+    sources: [etv-nov-2026]
+events:
   - date: 2024-05-06
-    note: Closed 6 May to 9 May 2024 between Rabi Jhora and 29th Mile for road surfacing.
-    source: sikkimexpress-may-2024
+    what: Closed 6 May to 9 May 2024 between Rabi Jhora and 29th Mile for road surfacing.
+    sources: [sikkimexpress-may-2024]
   - date: 2024-08-04
-    note: After landslides, Kalimpong administration limited NH10 between Teesta and Siliguri to private, government and emergency vehicles; taxis and heavy vehicles told to avoid it.
-    source: sikkimexpress-aug-2024
+    what: After landslides, Kalimpong administration limited NH10 between Teesta and Siliguri to private, government and emergency vehicles; taxis and heavy vehicles told to avoid it.
+    sources: [sikkimexpress-aug-2024]
   - date: 2025-08-03
-    note: Closed to all vehicles 3 Aug to 6 Aug 2025 between Coronation Bridge and Chitrey after cracks and cave-ins; heavy vehicles barred between Siliguri and Gangtok.
-    source: indiatodayne-aug-2025
+    what: Closed to all vehicles 3 Aug to 6 Aug 2025 between Coronation Bridge and Chitrey after cracks and cave-ins; heavy vehicles barred between Siliguri and Gangtok.
+    sources: [indiatodayne-aug-2025]
   - date: 2025-08-17
-    note: Reopened 17 Aug 2025 after a six-day closure from landslides; road collapse near 9th Mile and slides at Selfie Dara.
-    source: newsonair-aug-2025
+    what: Reopened 17 Aug 2025 after a six-day closure from landslides; road collapse near 9th Mile and slides at Selfie Dara.
+    sources: [newsonair-aug-2025]
   - date: 2025-10-13
-    note: Closed 13 Oct to 16 Oct 2025 (Sevoke to Rangpo) for repairs; road at mile 38 sunk about 2 m, repeated slides at 27th and 29th Mile. Officials tie the recurring damage to the 2023 flood.
-    source: eastmojo-oct-2025
-alternatives:
+    what: Closed 13 Oct to 16 Oct 2025 (Sevoke to Rangpo) for repairs; road at mile 38 sunk about 2 m, repeated slides at 27th and 29th Mile. Officials tie the recurring damage to the 2023 flood.
+    sources: [eastmojo-oct-2025]
+detours:
   - route: Siliguri - Jorebungalow - Teesta Bazaar - Rangpo - Gangtok
     for: Light and small vehicles only (Aug 2025 advisory)
-    source: sikkimexpress-aug-2025
+    sources: [sikkimexpress-aug-2025]
   - route: Siliguri - Sevoke - Damdim - Gorubathan - Lava - Algarah - Rangpo - Gangtok
     for: Small vehicles (Aug 2025 advisory); a long detour
-    source: sikkimexpress-aug-2025
+    sources: [sikkimexpress-aug-2025]
   - route: Siliguri - Sevoke - Bagrakote - Lava - Algarah - Rangpo - Gangtok (NH717A)
     for: Small vehicles (Aug 2025 advisory)
-    source: sikkimexpress-aug-2025
+    sources: [sikkimexpress-aug-2025]
   - route: Munsong - Lava - Gorubathan to Coronation Bridge
     for: Described as the only Siliguri to hills link during the Oct 2025 closure
-    source: eastmojo-oct-2025
+    sources: [eastmojo-oct-2025]
   - route: Via Darjeeling, Peshok and Melli (unconfirmed)
     for: Not found in any fetched source, so not recommended here
 review:

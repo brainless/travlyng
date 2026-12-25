@@ -4,7 +4,8 @@ places: [takdah, tinchuley]
 modes:
   - mode: reserved-taxi
     hours: null
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
+    note: "No source gives hours for this mode."
 notes:
   - A short hop of a few kilometres. Travellers usually hire a small private car from Takdah; shared jeeps and buses stop at Takdah.
   - Walking is not recorded because no source gives a walking time or route.

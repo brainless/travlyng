@@ -4,10 +4,10 @@ places: [darjeeling, tinchuley]
 modes:
   - mode: reserved-taxi
     hours: {min: 1.5, max: 2}
-    source: himalayanwheels
+    sources: [himalayanwheels]
   - mode: own-vehicle
     hours: {min: 1.5, max: 2}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
 notes:
   - Direct service is by reserved taxi or own vehicle. No direct shared jeep or bus is reported.
   - A reported alternative is a bus or shared jeep from Darjeeling to Takdah, then a short private taxi (about 3 km) to Tinchuley. No hours are given for that route; see the darjeeling--takdah and takdah--tinchuley links.

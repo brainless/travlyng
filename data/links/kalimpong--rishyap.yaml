@@ -4,10 +4,12 @@ places: [kalimpong, rishyap]
 modes:
   - mode: shared-jeep
     hours: null
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
+    note: "No source gives hours for this mode."
   - mode: reserved-taxi
     hours: null
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
+    note: "No source gives hours for this mode."
 notes:
   - Usual way is a shared jeep from the Kalimpong taxi stand, or two shared jeeps changing at Lava. The road passes Algarah and branches off at 6th Mile.
   - The last stretch is steep, rough gravel; a jeep-type vehicle is advised, small cars struggle.
@@ -16,11 +18,11 @@ constraints: []
 permits:
   indian:
     status: unconfirmed
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
     note: No source states a permit for the Kalimpong to Rishyap road; Neora Valley National Park rules may apply near Lava.
   foreign:
     status: unconfirmed
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
     note: Same as Indian visitors.
 review:
   status: draft

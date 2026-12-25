@@ -8,7 +8,7 @@ area:
 coords:
   lat: 26.937
   lon: 88.367
-  source: wikipedia-sittong
+  sources: [wikipedia-sittong]
 altitude_m:
   min: 610
   max: 1830
@@ -22,11 +22,11 @@ constraints: []
 permits:
   indian:
     status: unconfirmed
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
     note: No permit mentioned by sources; none confirmed either way for Sittong itself.
   foreign:
     status: unconfirmed
-    source: darjeeling-tourism-sittong
+    sources: [darjeeling-tourism-sittong]
     note: No permit mentioned by sources; none confirmed either way for Sittong itself.
 review:
   status: draft

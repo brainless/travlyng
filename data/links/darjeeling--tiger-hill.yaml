@@ -4,10 +4,10 @@ places: [darjeeling, tiger-hill]
 modes:
   - mode: reserved-taxi
     hours: {min: 0.67, max: 0.67}
-    source: darjeeling-tourism
+    sources: [darjeeling-tourism]
   - mode: walk
     hours: {min: 5, max: 5}
-    source: ixigo-trek
+    sources: [ixigo-trek]
 notes:
   - Sunrise excursion from Darjeeling and back. Taxis leave before dawn (about 3:30 am in high season, about 4:15 am in winter, per darjeeling-tourism); some drivers leave earlier.
   - Reserved taxi is the usual way. Taxis reportedly need a daily coupon issued the previous day, so book a day ahead. Self-driven cars and motorbikes are reportedly restricted.

@@ -12,7 +12,7 @@ applies_to:
   routes: [siliguri-gangtok-lachen]
 reported_on: 2026-12-24
 status:
-  value: open-with-restrictions
+  value: restricted
   detail: >
     Open to light tourist vehicles. Toong check post must be crossed by 4 PM in
     both directions (Mangan order of 10 Sep 2026, until further orders).
@@ -20,57 +20,57 @@ status:
     Lachen–Thangu–Gurudongmar without notice from Dec.
   sources: [dwd-gurudongmar, devdiscourse-sep2026]
 as_of: 2026-12-14
-history:
+events:
   - date: 2023-10
-    event: >
+    what: >
       South Lhonak glacial lake flood washed away bridges and roads around
       Chungthang; Lachen belt cut off for months and permits suspended.
-    source: eastmojo-mar2026
+    sources: [eastmojo-mar2026]
   - date: 2025-05
-    event: >
+    what: >
       North Sikkim tourism shut since May 2025 after floods and landslides.
       Lachung, Yumthang and Zero Point reopened 8 Sep 2025; Lachen stayed closed.
-    source: newsonair-sep2025
+    sources: [newsonair-sep2025]
   - date: 2026-01-27
-    event: >
+    what: >
       Toong–Naga road reopened; Lachen still closed pending a bridge over
       Taram Chu.
-    source: indiatodayne-jan2026
+    sources: [indiatodayne-jan2026]
   - date: 2026-02-26
-    event: >
+    what: >
       400-foot Bailey bridge over Taram Chu inaugurated, restoring the
       Chungthang–Lachen road for regulated one-vehicle-at-a-time traffic.
-    source: eastmojo-apr2026
+    sources: [eastmojo-apr2026]
   - date: 2026-03-09
-    event: Mangan district resumed tourist permits for Lachen and Gurudongmar.
-    source: indiatodayne-mar2026
+    what: Mangan district resumed tourist permits for Lachen and Gurudongmar.
+    sources: [indiatodayne-mar2026]
+  - date: 2026-03-09
+    what: >
+      Permits for Lachen and Gurudongmar resumed from 9 Mar 2026 via Mangan
+      collectorate or authorised operators. No later notice of suspension found,
+      but winter permits for Gurudongmar are often not issued.
+    sources: [indiatodayne-mar2026, dwd-gurudongmar]
   - date: 2026-04-05
-    event: >
+    what: >
       Approach road beside the Taram Chu bridge collapsed; Lachen cut off and
       over 1,000 tourists stranded, evacuated by 9 Apr via an Army footbridge.
-    source: eastmojo-apr2026
+    sources: [eastmojo-apr2026]
   - date: 2026-08-29
-    event: Taram Chu section reopened after about four months of repairs.
+    what: Taram Chu section reopened after about four months of repairs.
     sources: [devdiscourse-sep2026, dwd-gurudongmar]
   - date: 2026-09-10
-    event: >
+    what: >
       Traffic order: light and tourist vehicles must pass Toong check post by
       4 PM both ways, until further orders.
     sources: [devdiscourse-sep2026, dwd-gurudongmar]
   - date: 2026-11-24
-    event: >
+    what: >
       Bulletin reported by a travel blog: Chungthang–Lachen clear for light
       vehicles only; Lachen–Thangu and Thangu–Gurudongmar clear.
-    source: dwd-gurudongmar
+    sources: [dwd-gurudongmar]
   - date: 2026-12-14
-    event: Fresh snowfall reported in Lachen and Lachung.
-    source: dwd-gurudongmar
-permit_resumption:
-  value: >
-    Permits for Lachen and Gurudongmar resumed from 9 Mar 2026 via Mangan
-    collectorate or authorised operators. No later notice of suspension found,
-    but winter permits for Gurudongmar are often not issued.
-  sources: [indiatodayne-mar2026, dwd-gurudongmar]
+    what: Fresh snowfall reported in Lachen and Lachung.
+    sources: [dwd-gurudongmar]
 review:
   status: draft
   notes:

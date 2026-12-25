@@ -8,7 +8,7 @@ area:
 coords:
   lat: 26.99484
   lon: 88.28542
-  source: wikipedia
+  sources: [wikipedia]
 altitude_m:
   value: 2590
   sources: [incredible-india, wikipedia, darjeeling-tourism]

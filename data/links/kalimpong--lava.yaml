@@ -4,16 +4,18 @@ places: [kalimpong, lava]
 modes:
   - mode: shared-jeep
     hours: null
-    source: darjeeling-tourism-kalimpong
+    sources: [darjeeling-tourism-kalimpong]
+    note: "No source gives a journey time for the shared jeep."
   - mode: reserved-taxi
     hours: {min: 1.5, max: 1.5}
-    source: darjeeling-tourism-kalimpong
+    sources: [darjeeling-tourism-kalimpong]
   - mode: own-vehicle
     hours: {min: 1.5, max: 1.5}
-    source: darjeeling-tourism-kalimpong
+    sources: [darjeeling-tourism-kalimpong]
   - mode: bus
     hours: null
-    source: dheeraj-lava-guide
+    sources: [dheeraj-lava-guide]
+    note: "No source gives a bus journey time; buses are reported to run in the morning."
 notes:
   - Direct link, no intermediate stop needed. The road runs east from Kalimpong via Algarah.
   - Shared jeeps leave from the bus stand area in Kalimpong, usually in the daytime (about 7am to 3pm), and run less often later in the day.

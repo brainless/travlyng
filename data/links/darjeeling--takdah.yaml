@@ -4,16 +4,19 @@ places: [darjeeling, takdah]
 modes:
   - mode: reserved-taxi
     hours: {min: 1.33, max: 1.33}   # about 80 minutes by car
-    source: darjeeling-tourism-takdah
+    sources: [darjeeling-tourism-takdah]
   - mode: shared-jeep
     hours: null
-    source: taleof2-takdah
+    sources: [taleof2-takdah]
+    note: "Sources disagree on whether a shared jeep runs; no journey time sourced."
   - mode: bus
     hours: null
-    source: darjeeling-tourism-takdah
+    sources: [darjeeling-tourism-takdah]
+    note: "No bus journey time found; both sources mention an afternoon departure only."
   - mode: own-vehicle
     hours: null
-    source: darjeeling-tourism-takdah
+    sources: [darjeeling-tourism-takdah]
+    note: "No source gives own-vehicle hours; the reserved-taxi time is not assumed to apply."
 notes:
   - Direct road, about 28-30 km; leaves the Darjeeling-Peshoke road near 6th Mile after Jorebungalow.
   - Buses reportedly run from Darjeeling in the afternoon only; no journey time found.

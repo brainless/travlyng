@@ -8,10 +8,10 @@ area:
 coords:
   lat: 26.68111
   lon: 88.32861
-  source: wikipedia-ixb
+  sources: [wikipedia-ixb]
 altitude_m:
   value: 126
-  source: wikipedia-ixb
+  sources: [wikipedia-ixb]
 tags: [airport, gateway, iata-ixb]
 description: >
   The main airport for the Darjeeling, Kalimpong and Sikkim hills, on the

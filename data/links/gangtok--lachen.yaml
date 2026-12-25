@@ -4,10 +4,11 @@ places: [gangtok, lachen]
 modes:
   - mode: shared-jeep
     hours: null
-    source: wikivoyage-lachen
+    sources: [wikivoyage-lachen]
+    note: "The one source gives a road time but names no mode, so no shared-jeep hours are recorded."
   - mode: reserved-taxi
     hours: {min: 6, max: 6}
-    source: wikivoyage-lachen
+    sources: [wikivoyage-lachen]
 notes:
   - Road goes via Phodong, Mangan and Chungthang, where it forks; the left branch leads to Lachen and the right to Lachung.
   - Usually done as part of a North Sikkim permit tour package from Gangtok, in a reserved vehicle or a shared tour jeep, with permit and guide arranged by a registered operator.
@@ -18,7 +19,7 @@ permits:
   indian:
     status: required
     constraint: north-sikkim-permit
-    source: dheeraj-permits
+    sources: [dheeraj-permits]
     note: Protected Area Permit for travel beyond Toong check post, normally arranged by a registered Gangtok operator; a guide is compulsory per the blog.
   foreign:
     status: unconfirmed

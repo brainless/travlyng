@@ -8,7 +8,7 @@ area:
 coords:
   lat: 27.13361
   lon: 88.57556
-  source: wikipedia-icche-gaon
+  sources: [wikipedia-icche-gaon]
 altitude_m:
   value: 1768   # 5,800 ft converted
   sources: [wikipedia-icche-gaon, north-bengal-tourism, north-bengal-com]
