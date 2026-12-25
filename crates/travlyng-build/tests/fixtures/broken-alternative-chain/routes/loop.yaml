@@ -1,0 +1,29 @@
+slug: loop
+name: Loop
+start: alpha
+end: alpha
+summary: A loop.
+variants:
+  - kind: standard
+    summary: Standard.
+    stops:
+      - place: alpha
+        nights: 0
+      - place: beta
+        nights: 1
+        excursions:
+          - name: Gamma trip
+            sights: [gamma]
+        alternatives:
+          - delta
+      - place: alpha
+        nights: 0
+constraints: []
+review:
+  status: draft
+  notes: []
+sources:
+  - id: src
+    url: https://example.org/src
+    title: Example source
+    checked_on: 2026-12-01

@@ -1,0 +1,23 @@
+slug: perm
+name: Permit
+type: permit
+summary: A permit.
+applies_to:
+  places: [beta]
+  links: []
+  routes: []
+reported_on: 2026-12-01
+months_closed: {value: [jan, smarch], source: src}
+permits:
+  - who: indian
+    status: required
+  - who: foreign
+    status: unconfirmed
+review:
+  status: draft
+  notes: []
+sources:
+  - id: src
+    url: https://example.org/src
+    title: Example source
+    checked_on: 2026-12-01

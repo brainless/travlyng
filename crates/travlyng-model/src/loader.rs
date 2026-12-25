@@ -77,22 +77,39 @@ fn load_dir<T: DeserializeOwned>(
         let text = match std::fs::read_to_string(&path) {
             Ok(t) => t,
             Err(e) => {
-                errors.push(LoadError { file, message: format!("cannot read: {e}") });
+                errors.push(LoadError {
+                    file,
+                    message: format!("cannot read: {e}"),
+                });
                 continue;
             }
         };
         let raw: Value = match serde_yaml_ng::from_str(&text) {
             Ok(v) => v,
             Err(e) => {
-                errors.push(LoadError { file, message: format!("invalid YAML: {e}") });
+                errors.push(LoadError {
+                    file,
+                    message: format!("invalid YAML: {e}"),
+                });
                 continue;
             }
         };
         match serde_yaml_ng::from_value::<T>(raw.clone()) {
             Ok(data) => {
-                map.insert(stem.clone(), Item { file, stem, raw, data });
+                map.insert(
+                    stem.clone(),
+                    Item {
+                        file,
+                        stem,
+                        raw,
+                        data,
+                    },
+                );
             }
-            Err(e) => errors.push(LoadError { file, message: format!("wrong field type: {e}") }),
+            Err(e) => errors.push(LoadError {
+                file,
+                message: format!("wrong field type: {e}"),
+            }),
         }
     }
     map

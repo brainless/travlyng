@@ -18,7 +18,7 @@ fn string_list<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<String>, D::Error>
 
 /// Like `string_list`, but keeps `None` for an absent field.
 fn opt_string_list<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Vec<String>>, D::Error> {
-    Ok(Option::<Vec<String>>::deserialize(d)?)
+    Option::<Vec<String>>::deserialize(d)
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]

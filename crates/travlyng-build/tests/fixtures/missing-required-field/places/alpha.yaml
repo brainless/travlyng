@@ -1,0 +1,24 @@
+slug: alpha
+name: Alpha
+kind: hub
+within: null
+area: {district: D, state: S}
+coords: {lat: 27.0, lon: 88.0, source: src}
+altitude_m: {value: 1000, source: src}
+tags: [t]
+constraints: []
+permits:
+  indian:
+    status: not-required
+    source: src
+  foreign:
+    status: not-required
+    source: src
+review:
+  status: draft
+  notes: []
+sources:
+  - id: src
+    url: https://example.org/src
+    title: Example source
+    checked_on: 2026-12-01
