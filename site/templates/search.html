@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Search</h1>
+<form id="search-form" role="search" action="index.html" method="get">
+  <label for="q">Places, routes, sights and constraints</label>
+  <input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. Darjeeling, tea, permit" autofocus>
+  <button type="submit">Search</button>
+</form>
+<p id="search-status" class="meta" aria-live="polite"></p>
+<ul id="results" class="results"></ul>
+<noscript><p>Search needs JavaScript. Use the <a href="{{ layout.root }}index.html">overview</a> to browse instead.</p></noscript>
+<script src="{{ layout.root }}assets/search.js" data-root="{{ layout.root }}" defer></script>
+{% endblock %}

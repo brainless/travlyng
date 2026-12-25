@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<h1>{{ name }}</h1>
+<p class="meta"><span class="badge kind">{{ kind }}</span>{% if !reported_on.is_empty() %} · reported on {{ reported_on }}{% endif %}</p>
+<p class="lead">{{ summary }}</p>
+
+{% if let Some(r) = road %}
+<section>
+<h2>Road status</h2>
+<p>{% call m::badge(r.0) %} <span class="meta">as of {{ r.2 }}</span></p>
+{% if !r.1.is_empty() %}<p>{{ r.1 }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if !months.is_empty() %}
+<section>
+<h2>Months</h2>
+<dl class="facts">{% for mo in months %}<dt>{{ mo.0 }}</dt><dd>{{ mo.1 }}</dd>{% endfor %}</dl>
+</section>
+{% endif %}
+
+{% if !permits.is_empty() %}
+<section>
+<h2>Permit rules</h2>
+<div class="grid-2">
+{% for p in permits %}
+  <div class="card">
+    <h3>{{ p.who }}</h3>
+    <p>{% call m::badge(p.badge) %}</p>
+    {% if !p.note.is_empty() %}<p>{{ p.note }}</p>{% endif %}
+    <dl class="facts">{% for r in p.rows %}<dt>{{ r.0 }}</dt><dd>{{ r.1 }}</dd>{% endfor %}</dl>
+  </div>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% if !altitudes.is_empty() %}
+<section>
+<h2>Altitudes</h2>
+<ul>{% for a in altitudes %}<li><a href="{{ a.0.url }}">{{ a.0.name }}</a>: {{ a.1 }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if !detours.is_empty() %}
+<section>
+<h2>Detours</h2>
+<ul>{% for d in detours %}<li>{{ d.0 }}{% if !d.1.is_empty() %} <span class="meta">({{ d.1 }})</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if !events.is_empty() %}
+<section>
+<h2>Timeline</h2>
+<ol class="timeline">
+{% for e in events %}<li><span class="date">{{ e.date }}</span> {{ e.what }}{% if !e.sources.is_empty() %} <span class="meta">(source: {% for t in e.sources %}{{ t }}{% if !loop.last %}; {% endif %}{% endfor %})</span>{% endif %}</li>{% endfor %}
+</ol>
+</section>
+{% endif %}
+
+{% if !details.is_empty() %}
+<section>
+<h2>More details</h2>
+<dl class="facts">{% for d in details %}<dt>{{ d.label }}</dt><dd>{{ d.value }}{% if !d.sources.is_empty() %} <span class="meta">(source: {% for t in d.sources %}{{ t }}{% if !loop.last %}; {% endif %}{% endfor %})</span>{% endif %}</dd>{% endfor %}</dl>
+</section>
+{% endif %}
+
+<section>
+<h2>Applies to</h2>
+{% for g in applies %}
+<p><strong>{{ g.0 }}:</strong> {% for n in g.1 %}{% if n.url.is_empty() %}{{ n.name }}{% else %}<a href="{{ n.url }}">{{ n.name }}</a>{% endif %}{% if !loop.last %}, {% endif %}{% endfor %}</p>
+{% endfor %}
+</section>
+
+{% call m::sources(cite) %}
+{% endblock %}

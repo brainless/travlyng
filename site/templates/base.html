@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ layout.title }} · travlyng</title>
+<link rel="stylesheet" href="{{ layout.root }}assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ layout.root }}index.html">travlyng</a>
+  <nav aria-label="Main">
+    <a href="{{ layout.root }}index.html">Overview</a>
+    <a href="{{ layout.root }}search/index.html">Search</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  {% if layout.draft %}<p><strong>Draft data — not yet reviewed.</strong> Times, permits and seasons may be wrong or out of date. Check official sources before you travel.</p>{% endif %}
+  {% if !layout.last_checked.is_empty() %}<p>Most recent source check: {{ layout.last_checked }}.</p>{% endif %}
+</footer>
+</body>
+</html>

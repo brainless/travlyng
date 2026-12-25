@@ -32,7 +32,7 @@ CREATE TABLE variants (route TEXT NOT NULL, pos INTEGER NOT NULL, kind TEXT, sum
 CREATE TABLE stops (route TEXT NOT NULL, variant_pos INTEGER NOT NULL, pos INTEGER NOT NULL, place TEXT NOT NULL, nights INTEGER, PRIMARY KEY (route, variant_pos, pos));
 CREATE TABLE via (route TEXT NOT NULL, variant_pos INTEGER NOT NULL, stop_pos INTEGER NOT NULL, pos INTEGER NOT NULL, place TEXT NOT NULL, PRIMARY KEY (route, variant_pos, stop_pos, pos));
 CREATE TABLE alternatives (route TEXT NOT NULL, variant_pos INTEGER NOT NULL, stop_pos INTEGER NOT NULL, pos INTEGER NOT NULL, place TEXT NOT NULL,
-  via_from_prev_given INTEGER NOT NULL, via_to_next_given INTEGER NOT NULL, PRIMARY KEY (route, variant_pos, stop_pos, pos));
+  via_from_prev_given INTEGER NOT NULL, via_to_next_given INTEGER NOT NULL, plain INTEGER NOT NULL, PRIMARY KEY (route, variant_pos, stop_pos, pos));
 CREATE TABLE alternative_via (route TEXT NOT NULL, variant_pos INTEGER NOT NULL, stop_pos INTEGER NOT NULL, alt_pos INTEGER NOT NULL, direction TEXT NOT NULL, pos INTEGER NOT NULL, place TEXT NOT NULL,
   PRIMARY KEY (route, variant_pos, stop_pos, alt_pos, direction, pos));
 CREATE TABLE excursions (route TEXT NOT NULL, variant_pos INTEGER NOT NULL, stop_pos INTEGER NOT NULL, pos INTEGER NOT NULL, name TEXT, hours_min REAL, hours_max REAL,
@@ -266,7 +266,7 @@ fn insert_all(tx: &Transaction, l: &Loaded) -> Res<()> {
                         } => (via_from_prev.clone(), via_to_next.clone()),
                     };
                     tx.execute(
-                        "INSERT INTO alternatives VALUES (?,?,?,?,?,?,?)",
+                        "INSERT INTO alternatives VALUES (?,?,?,?,?,?,?,?)",
                         params![
                             slug,
                             vi,
@@ -274,7 +274,8 @@ fn insert_all(tx: &Transaction, l: &Loaded) -> Res<()> {
                             ai,
                             a.place(),
                             from.is_some() as i64,
-                            to.is_some() as i64
+                            to.is_some() as i64,
+                            matches!(a, Alternative::Plain(_)) as i64
                         ],
                     )?;
                     for (dir, list) in [("from_prev", from), ("to_next", to)] {
@@ -369,7 +370,13 @@ fn insert_all(tx: &Transaction, l: &Loaded) -> Res<()> {
                     params![slug, name, i as i64, mo],
                 )?;
             }
-            fact(tx, "constraint", slug, &format!("months_{name}"), &m.sources)?;
+            fact(
+                tx,
+                "constraint",
+                slug,
+                &format!("months_{name}"),
+                &m.sources,
+            )?;
         }
         for (i, e) in c.events.iter().enumerate() {
             tx.execute(
@@ -498,13 +505,7 @@ fn insert_all(tx: &Transaction, l: &Loaded) -> Res<()> {
                         "INSERT INTO constraint_altitudes VALUES (?,?,?,?,?)",
                         params![slug, i as i64, a.place, a.min, a.max],
                     )?;
-                    fact(
-                        tx,
-                        "constraint",
-                        slug,
-                        &format!("altitude:{i}"),
-                        &a.sources,
-                    )?;
+                    fact(tx, "constraint", slug, &format!("altitude:{i}"), &a.sources)?;
                 }
             }
             ConstraintBody::SeasonalClosure | ConstraintBody::Unknown => {}
