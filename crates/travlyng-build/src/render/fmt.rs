@@ -115,3 +115,24 @@ pub fn excerpt(text: &str, max: usize) -> String {
     let cut = cut.rsplit_once(' ').map(|x| x.0).unwrap_or(&cut);
     format!("{cut}\u{2026}")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn maps_url_encodes_waypoints() {
+        let u = maps_url((26.7, 88.4), (27.0, 88.2), &[(26.9, 88.3), (26.95, 88.25)]);
+        assert_eq!(
+            u,
+            "https://www.google.com/maps/dir/?api=1&origin=26.7%2C88.4&destination=27%2C88.2&waypoints=26.9%2C88.3%7C26.95%2C88.25&travelmode=driving"
+        );
+    }
+
+    #[test]
+    fn hours_formats() {
+        assert_eq!(hours(Some(2.0), Some(3.0)).unwrap(), "2\u{2013}3 h");
+        assert_eq!(hours(Some(2.5), Some(2.5)).unwrap(), "2.5 h");
+        assert!(hours(None, None).is_none());
+    }
+}
