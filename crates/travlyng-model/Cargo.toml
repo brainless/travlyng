@@ -1,0 +1,9 @@
+[package]
+name = "travlyng-model"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_yaml_ng.workspace = true
