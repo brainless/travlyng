@@ -1,5 +1,6 @@
 # Regenerates tests/fixtures/*. Run from crates/travlyng-build: python3 tests/make-fixtures.py
-# Each fixture is the `valid` data set with one deliberate edit. The generated folders are committed.import os, shutil, copy
+# Each fixture is the `valid` data set with one deliberate edit. The generated folders are committed.
+import os, shutil, copy
 root = 'tests/fixtures'
 SRC = """sources:
   - id: src
