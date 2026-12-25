@@ -3,11 +3,8 @@ name: Darjeeling to Sittong
 places: [darjeeling, sittong]
 modes:
   - mode: reserved-taxi
-    hours: {min: 1.75, max: 2.2}
-    source: darjeeling-tourism-sittong
-  - mode: reserved-taxi
-    hours: {min: 1, max: 1}
-    source: himalayan-wheels
+    hours: {min: 1, max: 2.2}
+    sources: [darjeeling-tourism-sittong, himalayan-wheels]
   - mode: own-vehicle
     hours: {min: 1.75, max: 2.2}
     source: darjeeling-tourism-sittong
@@ -27,6 +24,7 @@ permits:
 review:
   status: draft
   notes:
+    - "The two sources for reserved-taxi hours disagree (one gives 1.75-2.2 h, the other about 1 h); the single reserved-taxi entry records the range 1 to 2.2 h, which covers both."
     - "Hours disagree: darjeeling-tourism-sittong gives about 1h45 (main route, ~35 km) to 2h10 (forest route, ~40 km) by car; himalayan-wheels says about 1 hour (16 km via Lat-Mahaldiram Road, but its intro also says ~33 km). The 1 hour figure looks too short for the distance and is probably wrong; both recorded, range 1 to 2.2 h."
     - "Shared-jeep mode is not recorded because no hours exist for a through service. The Dilaram shared taxi plus private taxi option is described in notes only; Rs 200-250 plus Rs 800-1,000 and Rs 3,000-3,500 for a direct small car were quoted in Aug 2022, so likely outdated and not stored."
     - "Himalayan Wheels says no shared cars or buses run Darjeeling to Sittong, which fits the tourism guide's picture of a two-step journey."

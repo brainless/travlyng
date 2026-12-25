@@ -13,15 +13,15 @@ reported_on: 2026-12-25
 permits:
   - who: indian
     status: required
-    issuer: {value: Tourism and Civil Aviation Department, Sikkim; online permits via 3rd Mile Police Check Post, source: sikkim-gov-permit}
-    where_to_get: {value: Registered Sikkim travel agent or tour operator (online, 3rd Mile office), source: sikkim-gov-permit}
+    issuer: {value: "Tourism and Civil Aviation Department, Sikkim; online permits via 3rd Mile Police Check Post", source: sikkim-gov-permit}
+    where_to_get: {value: "Registered Sikkim travel agent or tour operator (online, 3rd Mile office)", source: sikkim-gov-permit}
     cost: {value: "Free for Indian nationals; agents reportedly charge Rs 500-1,000 (blog, unverified)", source: dheeraj-guide}
     documents: {value: null, source: sikkim-gov-permit}
     validity: {value: null, source: sikkim-gov-permit}
   - who: foreign
     status: unconfirmed
     issuer: {value: "Permit Cell HQ, Gangtok (Tourism and Civil Aviation Department); Protected Area Permit on top of a Restricted Area Permit", source: sikkim-gov-permit}
-    where_to_get: {value: Government-registered travel agency or tour operator only, with a certified guide, source: sikkim-gov-permit}
+    where_to_get: {value: "Government-registered travel agency or tour operator only, with a certified guide", source: sikkim-gov-permit}
     cost: {value: null, source: sikkim-gov-permit}
     documents: {value: [passport, endorsed-visa, restricted-area-permit-copy, passport-photos, signed-application-form], source: sikkim-gov-permit}
     validity: {value: "Pass for Lachen/Lachung/Thangu area: 3 to 5 days; none stated for Gurudongmar", source: sikkim-gov-permit}

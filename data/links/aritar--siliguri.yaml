@@ -30,6 +30,7 @@ review:
     - "Distances quoted by search snippets vary (114-141 km); not recorded here on purpose."
     - "No shared-jeep or bus service found for Siliguri to Aritar. tourmyindia says buses run from major cities but gives no departure points. Local check needed (Siliguri Sikkim stand, Rhenock/Rongli jeeps). Likely shared jeeps run in hops via Rongli or Rhenock."
     - "Rather than rely on a direct link, the route may need links aritar--kalimpong or aritar--rhenock; maintainer to decide."
+    - "Indian permit unconfirmed: no official source was found saying whether Indian visitors need a permit for Aritar, so the status stays unconfirmed (see the note on the permit entry and aritar.yaml)."
     - "Permit sources are not re-fetched here; see aritar.yaml and sikkim-foreigner-permit.yaml."
     - "Landslide risk on the Kalimpong-side hill roads was mentioned in one traveller account (tripoto, snippet only, not fetched); not cited."
 sources:

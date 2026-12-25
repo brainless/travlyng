@@ -41,6 +41,7 @@ review:
     - "Shared-jeep and bus hours left null: no total journey time found. Kalimpong to Lava 1.5 h comes only from a search snippet of darjeeling-tourism.com/darj_000129.htm, not fetched, so it is not recorded as a mode."
     - "Fare and schedule details are from a page last updated March 2022 (fares) with later comments; frequency and Kalimpong-Lava services reported scarce after 3 pm. Check locally."
     - "Gorubathan route is reported (comments, one 2021 answer) as better in monsoon and avoiding Kalimpong traffic, which is why monsoon-landslides is attached to both; NH10 applies to the Kalimpong route only. Current road state on the Gorubathan route not found."
+    - "Foreign permit unconfirmed: no clear source covers this West Bengal route, and Sikkim permits do not apply to it, so the status stays unconfirmed."
     - "permits.indian.constraint: null is set explicitly because no permit constraint applies; remove if the validator dislikes it."
     - "Links kalimpong--siliguri and kalimpong--lava are not yet written; a via-Kalimpong chain would need them."
     - "Consistency pass: nh10-road is attached because one of the two usual routes (via Kalimpong) uses NH10; the Gorubathan route avoids it. Constraint pairing is partial."
