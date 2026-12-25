@@ -9,8 +9,8 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fmt;
 use std::path::Path;
 use travlyng_model::{
-    Alternative, Hours, Item, Link, Loaded, Mode, Permit, Permits, Place, Review, Route, Source,
-    load,
+    Alternative, ConstraintBody, Hours, Item, Link, Loaded, Mode, MonthsFact, Permit, Permits,
+    Place, Review, Route, Source, load,
 };
 
 pub const PLACE_KINDS: &[&str] = &["hub", "town", "village", "sight"];
@@ -24,6 +24,7 @@ pub const MODES: &[&str] = &[
 ];
 pub const PERMIT_STATUSES: &[&str] = &["required", "not-required", "unconfirmed"];
 pub const CONSTRAINT_TYPES: &[&str] = &["permit", "seasonal-closure", "road-condition", "altitude"];
+pub const ROAD_STATUSES: &[&str] = &["open", "restricted", "closed"];
 pub const VARIANT_KINDS: &[&str] = &["standard", "offbeat"];
 pub const MONTHS: &[&str] = &[
     "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
@@ -334,38 +335,31 @@ impl<'a> Validator<'a> {
         for (field, msg) in found {
             self.err(file, &field, &msg);
         }
-        let mut month_errs = vec![];
-        let mut month_warns = vec![];
-        walk_months(&it.raw, "", &mut month_errs, &mut month_warns);
-        for (f, m) in month_errs {
-            self.err(file, &f, &m);
-        }
-        for (f, m) in month_warns {
-            self.warn(file, &f, &m);
-        }
         let mut date_errs = vec![];
-        let mut date_warns = vec![];
-        walk_dates(&it.raw, "", &mut date_errs, &mut date_warns);
+        walk_dates(&it.raw, "", &mut date_errs);
         for (f, m) in date_errs {
             self.err(file, &f, &m);
-        }
-        for (f, m) in date_warns {
-            self.warn(file, &f, &m);
         }
         notes
     }
 
-    fn unknown_warning<T>(&mut self, it: &Item<T>, kind: FileKind) {
+    /// Every key must be part of the schema (`data/README.md`). Unknown keys are errors:
+    /// `file: path.key: unknown field`.
+    fn unknown_fields<T>(&mut self, it: &Item<T>, schema: &Sch) {
         let mut out = vec![];
-        unknown_fields(kind, &it.raw, &mut out);
-        if !out.is_empty() {
-            self.warn(
-                &it.file,
-                "(schema)",
-                &format!(
-                    "unknown or provisional fields (error after Scope 4): {}",
-                    out.join(", ")
-                ),
+        check_schema(&it.raw, schema, "", &mut out);
+        for path in out {
+            self.err(&it.file, &path, "unknown field");
+        }
+    }
+
+    /// A hard fact needs at least one source id.
+    fn need_sources(&mut self, file: &str, field: &str, sources: &[String]) {
+        if sources.is_empty() {
+            self.err(
+                file,
+                &format!("{field}.sources"),
+                "needs at least one source id",
             );
         }
     }
@@ -376,7 +370,7 @@ impl<'a> Validator<'a> {
         let p = &it.data;
         let file = it.file.as_str();
         let notes = self.common(it, &p.slug, &p.name, &p.review, &p.sources, false);
-        self.unknown_warning(it, FileKind::Place);
+        self.unknown_fields(it, &PLACE_SCHEMA);
 
         match p.kind.as_deref() {
             None => self.err(file, "kind", "missing required field"),
@@ -428,8 +422,10 @@ impl<'a> Validator<'a> {
             Some(_) => {
                 let c = p.coords.clone().unwrap_or_default();
                 self.check_coords(file, "coords", &c);
+                self.need_sources(file, "coords", &c.sources);
                 if let Some(alt) = &c.alternative {
                     self.check_coords(file, "coords.alternative", alt);
+                    self.need_sources(file, "coords.alternative", &alt.sources);
                 }
             }
         }
@@ -446,8 +442,12 @@ impl<'a> Validator<'a> {
                     (None, None, None) => {
                         self.null_fact(file, "altitude_m", &notes, &["altitude", "elevation"])
                     }
-                    (Some(v), None, None) => self.check_alt_range(file, "altitude_m.value", v),
+                    (Some(v), None, None) => {
+                        self.check_alt_range(file, "altitude_m.value", v);
+                        self.need_sources(file, "altitude_m", &a.sources);
+                    }
                     (None, Some(lo), Some(hi)) => {
+                        self.need_sources(file, "altitude_m", &a.sources);
                         self.check_alt_range(file, "altitude_m.min", lo);
                         self.check_alt_range(file, "altitude_m.max", hi);
                         if lo > hi {
@@ -459,7 +459,7 @@ impl<'a> Validator<'a> {
             }
         }
 
-        self.permits(file, &it.raw, &p.permits, &notes);
+        self.permits(file, &p.permits, &notes);
     }
 
     fn null_fact(&mut self, file: &str, field: &str, notes: Notes, keywords: &[&str]) {
@@ -497,7 +497,7 @@ impl<'a> Validator<'a> {
 
     // ---- permits (places and links) -----------------------------------------
 
-    fn permits(&mut self, file: &str, raw: &Value, permits: &Option<Permits>, notes: Notes) {
+    fn permits(&mut self, file: &str, permits: &Option<Permits>, notes: Notes) {
         let Some(perms) = permits else {
             self.err(
                 file,
@@ -510,20 +510,12 @@ impl<'a> Validator<'a> {
             let field = format!("permits.{group}");
             match p {
                 None => self.err(file, &field, "missing required field"),
-                Some(p) => self.permit_entry(file, raw, &field, group, p, notes),
+                Some(p) => self.permit_entry(file, &field, group, p, notes),
             }
         }
     }
 
-    fn permit_entry(
-        &mut self,
-        file: &str,
-        raw: &Value,
-        field: &str,
-        group: &str,
-        p: &Permit,
-        notes: Notes,
-    ) {
+    fn permit_entry(&mut self, file: &str, field: &str, group: &str, p: &Permit, notes: Notes) {
         let status = p.status.as_deref();
         match status {
             None => self.err(file, &format!("{field}.status"), "missing required field"),
@@ -546,11 +538,7 @@ impl<'a> Validator<'a> {
                 );
             }
         }
-        let has_source = raw
-            .get("permits")
-            .and_then(|v| v.get(group))
-            .and_then(|v| v.get("source"))
-            .is_some_and(|s| !s.is_null());
+        let has_source = !p.sources.is_empty();
         match status {
             Some("required") | Some("not-required") if !has_source => self.err(
                 file,
@@ -572,7 +560,7 @@ impl<'a> Validator<'a> {
         let l = &it.data;
         let file = it.file.as_str();
         let notes = self.common(it, &l.slug, &l.name, &l.review, &l.sources, true);
-        self.unknown_warning(it, FileKind::Link);
+        self.unknown_fields(it, &LINK_SCHEMA);
 
         match l.places.as_slice() {
             [a, b] => {
@@ -613,19 +601,12 @@ impl<'a> Validator<'a> {
         }
         let mut seen = BTreeSet::new();
         for (i, m) in l.modes.iter().enumerate() {
-            self.mode(it, i, m, &notes, &mut seen);
+            self.mode(it, i, m, &mut seen);
         }
-        self.permits(file, &it.raw, &l.permits, &notes);
+        self.permits(file, &l.permits, &notes);
     }
 
-    fn mode(
-        &mut self,
-        it: &Item<Link>,
-        i: usize,
-        m: &Mode,
-        notes: Notes,
-        seen: &mut BTreeSet<String>,
-    ) {
+    fn mode(&mut self, it: &Item<Link>, i: usize, m: &Mode, seen: &mut BTreeSet<String>) {
         let file = it.file.as_str();
         let p = format!("modes[{i}]");
         let raw_mode = it.raw.get("modes").and_then(|v| v.get(i));
@@ -658,27 +639,22 @@ impl<'a> Validator<'a> {
         }
         match &m.hours {
             None => {
-                let mode_name = m.mode.as_deref().unwrap_or("");
-                if !hours_null_explained(m, mode_name, notes) {
-                    self.warn(
+                if m.note.as_deref().is_none_or(|n| n.trim().is_empty()) {
+                    self.err(
                         file,
-                        &format!("{p}.hours"),
-                        &format!(
-                            "null with no explaining note (mode note or review.notes mentioning '{mode_name}')"
-                        ),
+                        &format!("{p}.note"),
+                        "hours is null, so the mode needs a note saying why",
                     );
                 }
             }
             Some(h) => {
                 self.check_hours(file, &format!("{p}.hours"), h);
-                let has_src = raw_mode
-                    .map(|v| {
-                        v.get("source").is_some_and(|s| !s.is_null())
-                            || v.get("sources").is_some_and(|s| !s.is_null())
-                    })
-                    .unwrap_or(false);
-                if !has_src {
-                    self.err(file, &format!("{p}.source"), "hours need a source");
+                if m.sources.is_empty() {
+                    self.err(
+                        file,
+                        &format!("{p}.sources"),
+                        "hours need at least one source id",
+                    );
                 }
             }
         }
@@ -722,7 +698,7 @@ impl<'a> Validator<'a> {
         let r = &it.data;
         let file = it.file.as_str();
         self.common(it, &r.slug, &r.name, &r.review, &r.sources, false);
-        self.unknown_warning(it, FileKind::Route);
+        self.unknown_fields(it, &ROUTE_SCHEMA);
         if r.summary.as_deref().is_none_or(|t| t.trim().is_empty()) {
             self.err(file, "summary", "missing required field");
         }
@@ -890,6 +866,13 @@ impl<'a> Validator<'a> {
                 }
                 if let Some(h) = &e.hours {
                     self.check_hours(file, &format!("{ep}.hours"), h);
+                    if e.sources.is_empty() {
+                        self.err(
+                            file,
+                            &format!("{ep}.sources"),
+                            "hours need at least one source id",
+                        );
+                    }
                 }
                 for (xi, sight) in e.sights.iter().enumerate() {
                     let xp = format!("{ep}.sights[{xi}]");
@@ -997,7 +980,16 @@ impl<'a> Validator<'a> {
             ),
             _ => {}
         }
-        self.unknown_warning(it, FileKind::Constraint(ty.unwrap_or("").to_string()));
+        self.unknown_fields(
+            it,
+            match ty {
+                Some("permit") => &PERMIT_CONSTRAINT_SCHEMA,
+                Some("seasonal-closure") => &SEASONAL_CONSTRAINT_SCHEMA,
+                Some("road-condition") => &ROAD_CONSTRAINT_SCHEMA,
+                Some("altitude") => &ALTITUDE_CONSTRAINT_SCHEMA,
+                _ => &COMMON_CONSTRAINT_SCHEMA,
+            },
+        );
         if c.summary.as_deref().is_none_or(|t| t.trim().is_empty()) {
             self.err(file, "summary", "missing required field");
         }
@@ -1013,58 +1005,211 @@ impl<'a> Validator<'a> {
                 self.ref_list(file, "applies_to.routes", RefKind::Route, &a.routes);
             }
         }
-        let has = |k: &str| it.raw.get(k).is_some();
-        match ty {
-            Some("permit") => {
-                if c.permits.is_empty() {
+
+        // fields every type may have
+        for (name, f) in [
+            ("months_closed", &c.months_closed),
+            ("months_open", &c.months_open),
+            ("months_high_risk", &c.months_high_risk),
+        ] {
+            if let Some(m) = f {
+                self.months_fact(it, name, m);
+            }
+        }
+        for (i, e) in c.events.iter().enumerate() {
+            let p = format!("events[{i}]");
+            match e.date.as_deref() {
+                None => self.err(file, &format!("{p}.date"), "missing required field"),
+                Some(d) if !valid_event_date(d) => self.err(
+                    file,
+                    &format!("{p}.date"),
+                    &format!("'{d}' is not YYYY-MM-DD or YYYY-MM"),
+                ),
+                _ => {}
+            }
+            if e.what.as_deref().is_none_or(|t| t.trim().is_empty()) {
+                self.err(file, &format!("{p}.what"), "missing required field");
+            }
+            self.need_sources(file, &p, &e.sources);
+        }
+        for (i, d) in c.details.iter().enumerate() {
+            let p = format!("details[{i}]");
+            for (n, v) in [("label", &d.label), ("value", &d.value)] {
+                if v.as_deref().is_none_or(|t| t.trim().is_empty()) {
+                    self.err(file, &format!("{p}.{n}"), "missing required field");
+                }
+            }
+            self.need_sources(file, &p, &d.sources);
+        }
+
+        // type-specific fields
+        match &c.body {
+            ConstraintBody::Permit(b) => {
+                if b.permits.is_empty() {
                     self.err(
                         file,
                         "permits",
                         "permit constraints need a non-empty permits list",
                     );
                 }
-                for (i, p) in c.permits.iter().enumerate() {
-                    let pp = format!("permits[{i}]");
-                    match p.who.as_deref() {
-                        None => self.err(file, &format!("{pp}.who"), "missing required field"),
-                        Some("indian") | Some("foreign") => {}
-                        Some(o) => self.err(
-                            file,
-                            &format!("{pp}.who"),
-                            &format!("'{o}' is not one of indian, foreign"),
-                        ),
-                    }
-                    match p.status.as_deref() {
-                        None => self.err(file, &format!("{pp}.status"), "missing required field"),
-                        Some(s) if !PERMIT_STATUSES.contains(&s) => self.err(
-                            file,
-                            &format!("{pp}.status"),
-                            &format!("'{s}' is not one of {}", PERMIT_STATUSES.join(", ")),
-                        ),
-                        _ => {}
-                    }
+                for (i, p) in b.permits.iter().enumerate() {
+                    self.constraint_permit(file, i, p);
                 }
             }
-            Some("seasonal-closure") if !has("months_closed") && !has("months_open") => self.err(
+            ConstraintBody::SeasonalClosure => {
+                if c.months_closed.is_none() && c.months_open.is_none() {
+                    self.err(
+                        file,
+                        "months_closed",
+                        "seasonal-closure needs months_closed or months_open",
+                    );
+                }
+            }
+            ConstraintBody::RoadCondition(b) => {
+                match &b.status {
+                    None => self.err(file, "status", "road-condition needs this field"),
+                    Some(s) => {
+                        match s.value.as_deref() {
+                            None => self.err(file, "status.value", "missing required field"),
+                            Some(v) if !ROAD_STATUSES.contains(&v) => self.err(
+                                file,
+                                "status.value",
+                                &format!("'{v}' is not one of {}", ROAD_STATUSES.join(", ")),
+                            ),
+                            _ => {}
+                        }
+                        self.need_sources(file, "status", &s.sources);
+                    }
+                }
+                if b.as_of.is_none() {
+                    self.err(file, "as_of", "road-condition needs this field");
+                }
+                for (i, d) in b.detours.iter().enumerate() {
+                    let p = format!("detours[{i}]");
+                    for (n, v) in [("route", &d.route), ("for", &d.applies_for)] {
+                        if v.as_deref().is_none_or(|t| t.trim().is_empty()) {
+                            self.err(file, &format!("{p}.{n}"), "missing required field");
+                        }
+                    }
+                    // `sources` is optional here: a detour can be recorded as unconfirmed.
+                }
+            }
+            ConstraintBody::Altitude(b) => {
+                if b.altitudes.is_empty() {
+                    self.err(
+                        file,
+                        "altitudes",
+                        "altitude constraints need a non-empty altitudes list",
+                    );
+                }
+                for (i, a) in b.altitudes.iter().enumerate() {
+                    let p = format!("altitudes[{i}]");
+                    match a.place.as_deref() {
+                        None => self.err(file, &format!("{p}.place"), "missing required field"),
+                        Some(pl) => {
+                            self.ref_place(file, &format!("{p}.place"), pl);
+                        }
+                    }
+                    match (a.min, a.max) {
+                        (Some(lo), Some(hi)) => {
+                            self.check_alt_range(file, &format!("{p}.min"), lo);
+                            self.check_alt_range(file, &format!("{p}.max"), hi);
+                            if lo > hi {
+                                self.err(file, &p, &format!("min {lo} > max {hi}"));
+                            }
+                        }
+                        _ => self.err(file, &p, "needs numeric min and max"),
+                    }
+                    self.need_sources(file, &p, &a.sources);
+                }
+            }
+            ConstraintBody::Unknown => {}
+        }
+    }
+
+    /// `{value: [jan..dec] | null, note?, sources}`.
+    fn months_fact(&mut self, it: &Item<travlyng_model::Constraint>, name: &str, m: &MonthsFact) {
+        let file = it.file.as_str();
+        match it.raw.get(name).and_then(|v| v.get("value")) {
+            None => self.err(
                 file,
-                "months_closed",
-                "seasonal-closure needs months_closed or months_open",
+                &format!("{name}.value"),
+                "missing required field (use null if unknown)",
             ),
-            Some("road-condition") => {
-                for f in ["status", "as_of"] {
-                    if !has(f) {
-                        self.err(file, f, "road-condition needs this field");
-                    }
+            Some(Value::Null) | Some(Value::Sequence(_)) => {}
+            Some(_) => self.err(
+                file,
+                &format!("{name}.value"),
+                "must be a list of jan..dec or null; put free text in note",
+            ),
+        }
+        if let Some(list) = &m.value {
+            for (i, mo) in list.iter().enumerate() {
+                if !MONTHS.contains(&mo.as_str()) {
+                    self.err(
+                        file,
+                        &format!("{name}.value[{i}]"),
+                        &format!("'{mo}' is not a month name jan..dec"),
+                    );
                 }
             }
-            Some("altitude") => {
-                for f in ["altitude_m", "advice"] {
-                    if !has(f) {
-                        self.err(file, f, "altitude constraint needs this field");
-                    }
-                }
-            }
+        }
+        self.need_sources(file, name, &m.sources);
+    }
+
+    fn constraint_permit(&mut self, file: &str, i: usize, p: &travlyng_model::ConstraintPermit) {
+        let pp = format!("permits[{i}]");
+        match p.who.as_deref() {
+            None => self.err(file, &format!("{pp}.who"), "missing required field"),
+            Some("indian") | Some("foreign") => {}
+            Some(o) => self.err(
+                file,
+                &format!("{pp}.who"),
+                &format!("'{o}' is not one of indian, foreign"),
+            ),
+        }
+        match p.status.as_deref() {
+            None => self.err(file, &format!("{pp}.status"), "missing required field"),
+            Some(s) if !PERMIT_STATUSES.contains(&s) => self.err(
+                file,
+                &format!("{pp}.status"),
+                &format!("'{s}' is not one of {}", PERMIT_STATUSES.join(", ")),
+            ),
             _ => {}
+        }
+        for (n, f) in [
+            ("issuer", p.issuer.as_ref().map(|f| f.sources.as_slice())),
+            (
+                "where_to_get",
+                p.where_to_get.as_ref().map(|f| f.sources.as_slice()),
+            ),
+            ("cost", p.cost.as_ref().map(|f| f.sources.as_slice())),
+            (
+                "documents",
+                p.documents.as_ref().map(|f| f.sources.as_slice()),
+            ),
+            (
+                "validity",
+                p.validity.as_ref().map(|f| f.sources.as_slice()),
+            ),
+            (
+                "group_size",
+                p.group_size.as_ref().map(|f| f.sources.as_slice()),
+            ),
+        ] {
+            if let Some(src) = f {
+                self.need_sources(file, &format!("{pp}.{n}"), src);
+            }
+        }
+        if let Some(v) = &p.validity
+            && let Some(travlyng_model::ValidityValue::Days { min_days, max_days }) = &v.value
+            && min_days > max_days
+        {
+            self.err(
+                file,
+                &format!("{pp}.validity.value"),
+                &format!("min_days {min_days} > max_days {max_days}"),
+            );
         }
     }
 
@@ -1214,28 +1359,6 @@ fn unconfirmed_explained(notes: Notes, group: &str) -> bool {
     })
 }
 
-/// Why is `hours: null` acceptable? The mode's own `note`, or a review note that
-/// mentions the mode name, or says hours are null for every/all/each mode.
-fn hours_null_explained(m: &Mode, mode_name: &str, notes: Notes) -> bool {
-    if m.note.as_deref().is_some_and(|n| !n.trim().is_empty()) {
-        return true;
-    }
-    notes.iter().any(|n| {
-        let n = n.to_lowercase();
-        (!mode_name.is_empty() && n.contains(mode_name))
-            || (n.contains("hours")
-                && [
-                    "every mode",
-                    "all modes",
-                    "each mode",
-                    "all three modes",
-                    "both modes",
-                ]
-                .iter()
-                .any(|p| n.contains(p)))
-    })
-}
-
 fn join(path: &str, key: &str) -> String {
     if path.is_empty() {
         key.to_string()
@@ -1244,8 +1367,8 @@ fn join(path: &str, key: &str) -> String {
     }
 }
 
-/// Every `source: id` and `sources: [ids]` anywhere in the tree, except the top-level
-/// `sources` list, must name an id from the file's own `sources`.
+/// Every `sources: [ids]` list anywhere in the tree, except the top-level `sources`
+/// list of source records, must name ids from the file's own `sources`.
 fn walk_source_refs(
     v: &Value,
     path: &str,
@@ -1262,9 +1385,6 @@ fn walk_source_refs(
                     continue;
                 }
                 match (key, val) {
-                    ("source", Value::String(s)) => check_id(&p, s, ids, out),
-                    ("source", Value::Null) => {}
-                    ("source", _) => out.push((p, "source must be a single id string".into())),
                     ("sources", Value::Sequence(seq)) => {
                         for (i, e) in seq.iter().enumerate() {
                             let ep = format!("{p}[{i}]");
@@ -1297,274 +1417,275 @@ fn check_id(path: &str, id: &str, ids: &BTreeSet<String>, out: &mut Vec<(String,
     }
 }
 
-/// Months: lists under a key containing `months` (directly or under `value`) must hold
-/// jan..dec. Free text is accepted with a warning; `null` is accepted.
-fn walk_months(
-    v: &Value,
-    path: &str,
-    errs: &mut Vec<(String, String)>,
-    warns: &mut Vec<(String, String)>,
-) {
+/// `as_of` and `reported_on` must be ISO dates (`YYYY-MM-DD`), wherever they appear.
+fn walk_dates(v: &Value, path: &str, errs: &mut Vec<(String, String)>) {
     match v {
         Value::Mapping(m) => {
             for (k, val) in m {
                 let Some(key) = k.as_str() else { continue };
                 let p = join(path, key);
-                if key.contains("months") {
-                    let (target, tp) = match val {
-                        Value::Mapping(inner) => match inner.get("value") {
-                            Some(x) => (x, format!("{p}.value")),
-                            None => continue,
-                        },
-                        other => (other, p.clone()),
-                    };
-                    match target {
-                        Value::Sequence(seq) => {
-                            for (i, e) in seq.iter().enumerate() {
-                                match e.as_str() {
-                                    Some(s) if MONTHS.contains(&s) => {}
-                                    other => errs.push((
-                                        format!("{tp}[{i}]"),
-                                        format!(
-                                            "{:?} is not a month name jan..dec",
-                                            other.unwrap_or("non-string")
-                                        ),
-                                    )),
-                                }
-                            }
-                        }
-                        Value::String(_) => warns.push((
-                            tp,
-                            "months given as free text, not a list of jan..dec".into(),
-                        )),
-                        _ => {}
-                    }
-                } else {
-                    walk_months(val, &p, errs, warns);
-                }
-            }
-        }
-        Value::Sequence(seq) => {
-            for (i, e) in seq.iter().enumerate() {
-                walk_months(e, &format!("{path}[{i}]"), errs, warns);
-            }
-        }
-        _ => {}
-    }
-}
-
-/// `as_of` and `reported_on` must be ISO dates (errors). A `date` field (provisional,
-/// e.g. in `recent_events`) that is not a full ISO date is only a warning.
-fn walk_dates(
-    v: &Value,
-    path: &str,
-    errs: &mut Vec<(String, String)>,
-    warns: &mut Vec<(String, String)>,
-) {
-    match v {
-        Value::Mapping(m) => {
-            for (k, val) in m {
-                let Some(key) = k.as_str() else { continue };
-                let p = join(path, key);
-                if matches!(key, "as_of" | "reported_on" | "date") {
+                if matches!(key, "as_of" | "reported_on") {
                     let ok = match val {
                         Value::Null => true,
                         Value::String(s) => date::parse_iso(s).is_some(),
                         _ => false,
                     };
                     if !ok {
-                        if key == "date" {
-                            warns.push((p, "not a full ISO date (YYYY-MM-DD)".into()));
-                        } else {
-                            errs.push((p, "not an ISO date (YYYY-MM-DD)".into()));
-                        }
+                        errs.push((p, "not an ISO date (YYYY-MM-DD)".into()));
                     }
                 } else if key != "sources" || !path.is_empty() {
-                    walk_dates(val, &p, errs, warns);
+                    walk_dates(val, &p, errs);
                 }
             }
         }
         Value::Sequence(seq) => {
             for (i, e) in seq.iter().enumerate() {
-                walk_dates(e, &format!("{path}[{i}]"), errs, warns);
+                walk_dates(e, &format!("{path}[{i}]"), errs);
             }
         }
         _ => {}
     }
 }
 
-// ---- unknown / provisional fields ---------------------------------------------------
-
-#[derive(Clone)]
-enum FileKind {
-    Place,
-    Link,
-    Route,
-    Constraint(String),
-}
-
-fn check_keys(v: Option<&Value>, allowed: &[&str], path: &str, out: &mut Vec<String>) {
-    if let Some(Value::Mapping(m)) = v {
-        for k in m.keys() {
-            if let Some(k) = k.as_str()
-                && !allowed.contains(&k)
-            {
-                out.push(join(path, k));
-            }
-        }
+/// `YYYY-MM-DD` (a real date) or `YYYY-MM`.
+fn valid_event_date(s: &str) -> bool {
+    if date::parse_iso(s).is_some() {
+        return true;
     }
+    let b = s.as_bytes();
+    b.len() == 7
+        && b[4] == b'-'
+        && b[..4].iter().all(u8::is_ascii_digit)
+        && b[5..].iter().all(u8::is_ascii_digit)
+        && matches!(s[5..].parse::<u32>(), Ok(1..=12))
 }
 
-fn each(v: Option<&Value>) -> impl Iterator<Item = (usize, &Value)> {
-    v.and_then(Value::as_sequence)
-        .into_iter()
-        .flatten()
-        .enumerate()
-}
+// ---- schema: the allowed keys of every file type ----------------------------------------
 
-/// Fields outside the README layout. Reported as warnings until Scope 4 settles them.
-fn unknown_fields(kind: FileKind, raw: &Value, out: &mut Vec<String>) {
-    let top = |extra: &[&'static str]| -> Vec<&'static str> {
-        let mut v: Vec<&'static str> = vec!["slug", "name", "review", "sources"];
-        v.extend_from_slice(extra);
-        v
-    };
-    check_keys(raw.get("review"), &["status", "notes"], "review", out);
-    let permits = |out: &mut Vec<String>| {
-        check_keys(raw.get("permits"), &["indian", "foreign"], "permits", out);
-        for g in ["indian", "foreign"] {
-            check_keys(
-                raw.get("permits").and_then(|p| p.get(g)),
-                &["status", "constraint", "source", "note"],
-                &format!("permits.{g}"),
-                out,
-            );
-        }
-    };
-    match kind {
-        FileKind::Place => {
-            check_keys(
-                Some(raw),
-                &top(&[
-                    "kind",
-                    "within",
-                    "area",
-                    "coords",
-                    "altitude_m",
-                    "tags",
-                    "description",
-                    "constraints",
-                    "permits",
-                ]),
-                "",
-                out,
-            );
-            check_keys(raw.get("area"), &["district", "state"], "area", out);
-            check_keys(raw.get("coords"), &["lat", "lon", "source"], "coords", out);
-            check_keys(
-                raw.get("altitude_m"),
-                &["value", "min", "max", "source"],
-                "altitude_m",
-                out,
-            );
-            permits(out);
-        }
-        FileKind::Link => {
-            check_keys(
-                Some(raw),
-                &top(&["places", "modes", "notes", "constraints", "permits"]),
-                "",
-                out,
-            );
-            for (i, m) in each(raw.get("modes")) {
-                check_keys(
-                    Some(m),
-                    &["mode", "hours", "source"],
-                    &format!("modes[{i}]"),
-                    out,
-                );
-            }
-            permits(out);
-        }
-        FileKind::Route => {
-            check_keys(
-                Some(raw),
-                &top(&["start", "end", "summary", "variants", "constraints"]),
-                "",
-                out,
-            );
-            for (vi, v) in each(raw.get("variants")) {
-                let vp = format!("variants[{vi}]");
-                check_keys(Some(v), &["kind", "summary", "stops"], &vp, out);
-                for (si, s) in each(v.get("stops")) {
-                    let sp = format!("{vp}.stops[{si}]");
-                    check_keys(
-                        Some(s),
-                        &["place", "nights", "via", "alternatives", "excursions"],
-                        &sp,
-                        out,
-                    );
-                    for (ai, a) in each(s.get("alternatives")) {
-                        check_keys(
-                            Some(a),
-                            &["place", "via_from_prev", "via_to_next"],
-                            &format!("{sp}.alternatives[{ai}]"),
-                            out,
-                        );
-                    }
-                    for (ei, e) in each(s.get("excursions")) {
-                        check_keys(
-                            Some(e),
-                            &["name", "sights", "hours", "source", "notes"],
-                            &format!("{sp}.excursions[{ei}]"),
-                            out,
-                        );
-                    }
+/// The shape of a file: which keys may appear where. Values of `Leaf` are not inspected.
+enum Sch {
+    Leaf,
+    Map(&'static [(&'static str, &'static Sch)]),
+    List(&'static Sch),
+}
+use Sch::{Leaf, List, Map};
+
+fn check_schema(v: &Value, s: &Sch, path: &str, out: &mut Vec<String>) {
+    match (s, v) {
+        (Map(fields), Value::Mapping(m)) => {
+            for (k, val) in m {
+                let Some(key) = k.as_str() else { continue };
+                let p = join(path, key);
+                match fields.iter().find(|(n, _)| *n == key) {
+                    None => out.push(p),
+                    Some((_, sub)) => check_schema(val, sub, &p, out),
                 }
             }
         }
-        FileKind::Constraint(ty) => {
-            let extra: &[&'static str] = match ty.as_str() {
-                "permit" => &["permits"],
-                "seasonal-closure" => &["months_closed", "months_open"],
-                "road-condition" => &["status", "as_of"],
-                "altitude" => &["altitude_m", "advice"],
-                _ => &[],
-            };
-            let mut allowed = top(&["type", "summary", "applies_to", "reported_on"]);
-            allowed.extend_from_slice(extra);
-            check_keys(Some(raw), &allowed, "", out);
-            check_keys(
-                raw.get("applies_to"),
-                &["places", "links", "routes"],
+        (List(sub), Value::Sequence(seq)) => {
+            for (i, e) in seq.iter().enumerate() {
+                check_schema(e, sub, &format!("{path}[{i}]"), out);
+            }
+        }
+        _ => {}
+    }
+}
+
+static LEAF: Sch = Leaf;
+static REVIEW: Sch = Map(&[("status", &LEAF), ("notes", &LEAF)]);
+static FILE_SOURCES: Sch = List(&Map(&[
+    ("id", &LEAF),
+    ("url", &LEAF),
+    ("title", &LEAF),
+    ("checked_on", &LEAF),
+]));
+static HOURS: Sch = Map(&[("min", &LEAF), ("max", &LEAF)]);
+static FACT: Sch = Map(&[("value", &LEAF), ("sources", &LEAF)]);
+static COST_FACT: Sch = Map(&[
+    ("value", &Map(&[("amount_inr", &LEAF)])),
+    ("sources", &LEAF),
+]);
+static VALIDITY_FACT: Sch = Map(&[
+    ("value", &Map(&[("min_days", &LEAF), ("max_days", &LEAF)])),
+    ("sources", &LEAF),
+]);
+static PERMIT_ENTRY: Sch = Map(&[
+    ("status", &LEAF),
+    ("constraint", &LEAF),
+    ("sources", &LEAF),
+    ("note", &LEAF),
+]);
+static PERMITS: Sch = Map(&[("indian", &PERMIT_ENTRY), ("foreign", &PERMIT_ENTRY)]);
+
+static PLACE_SCHEMA: Sch = Map(&[
+    ("slug", &LEAF),
+    ("name", &LEAF),
+    ("review", &REVIEW),
+    ("sources", &FILE_SOURCES),
+    ("kind", &LEAF),
+    ("within", &LEAF),
+    ("area", &Map(&[("district", &LEAF), ("state", &LEAF)])),
+    (
+        "coords",
+        &Map(&[
+            ("lat", &LEAF),
+            ("lon", &LEAF),
+            ("sources", &LEAF),
+            (
+                "alternative",
+                &Map(&[("lat", &LEAF), ("lon", &LEAF), ("sources", &LEAF)]),
+            ),
+        ]),
+    ),
+    (
+        "altitude_m",
+        &Map(&[
+            ("value", &LEAF),
+            ("min", &LEAF),
+            ("max", &LEAF),
+            ("sources", &LEAF),
+        ]),
+    ),
+    ("tags", &LEAF),
+    ("description", &LEAF),
+    ("constraints", &LEAF),
+    ("permits", &PERMITS),
+]);
+
+static LINK_SCHEMA: Sch = Map(&[
+    ("slug", &LEAF),
+    ("name", &LEAF),
+    ("review", &REVIEW),
+    ("sources", &FILE_SOURCES),
+    ("places", &LEAF),
+    (
+        "modes",
+        &List(&Map(&[
+            ("mode", &LEAF),
+            ("hours", &HOURS),
+            ("sources", &LEAF),
+            ("note", &LEAF),
+        ])),
+    ),
+    ("notes", &LEAF),
+    ("constraints", &LEAF),
+    ("permits", &PERMITS),
+]);
+
+static STOP: Sch = Map(&[
+    ("place", &LEAF),
+    ("nights", &LEAF),
+    ("via", &LEAF),
+    (
+        "alternatives",
+        &List(&Map(&[
+            ("place", &LEAF),
+            ("via_from_prev", &LEAF),
+            ("via_to_next", &LEAF),
+        ])),
+    ),
+    (
+        "excursions",
+        &List(&Map(&[
+            ("name", &LEAF),
+            ("sights", &LEAF),
+            ("hours", &HOURS),
+            ("sources", &LEAF),
+            ("notes", &LEAF),
+        ])),
+    ),
+]);
+
+static ROUTE_SCHEMA: Sch = Map(&[
+    ("slug", &LEAF),
+    ("name", &LEAF),
+    ("review", &REVIEW),
+    ("sources", &FILE_SOURCES),
+    ("start", &LEAF),
+    ("end", &LEAF),
+    ("summary", &LEAF),
+    (
+        "variants",
+        &List(&Map(&[
+            ("kind", &LEAF),
+            ("summary", &LEAF),
+            ("stops", &List(&STOP)),
+        ])),
+    ),
+    ("constraints", &LEAF),
+]);
+
+static MONTHS_FACT: Sch = Map(&[("value", &LEAF), ("note", &LEAF), ("sources", &LEAF)]);
+
+/// Keys every constraint type shares, then the type's own keys.
+macro_rules! constraint_schema {
+    ($($extra:tt)*) => {
+        Map(&[
+            ("slug", &LEAF),
+            ("name", &LEAF),
+            ("review", &REVIEW),
+            ("sources", &FILE_SOURCES),
+            ("type", &LEAF),
+            ("summary", &LEAF),
+            (
                 "applies_to",
-                out,
-            );
-            for f in ["months_closed", "months_open", "status", "altitude_m"] {
-                if extra.contains(&f) {
-                    check_keys(raw.get(f), &["value", "source"], f, out);
-                }
-            }
-            for (i, p) in each(raw.get("permits")) {
-                let pp = format!("permits[{i}]");
-                check_keys(
-                    Some(p),
-                    &[
-                        "who",
-                        "status",
-                        "issuer",
-                        "where_to_get",
-                        "cost",
-                        "documents",
-                        "validity",
-                    ],
-                    &pp,
-                    out,
-                );
-                for f in ["issuer", "where_to_get", "cost", "documents", "validity"] {
-                    check_keys(p.get(f), &["value", "source"], &format!("{pp}.{f}"), out);
-                }
-            }
-        }
-    }
+                &Map(&[("places", &LEAF), ("links", &LEAF), ("routes", &LEAF)]),
+            ),
+            ("reported_on", &LEAF),
+            ("months_closed", &MONTHS_FACT),
+            ("months_open", &MONTHS_FACT),
+            ("months_high_risk", &MONTHS_FACT),
+            (
+                "events",
+                &List(&Map(&[("date", &LEAF), ("what", &LEAF), ("sources", &LEAF)])),
+            ),
+            (
+                "details",
+                &List(&Map(&[("label", &LEAF), ("value", &LEAF), ("sources", &LEAF)])),
+            ),
+            $($extra)*
+        ])
+    };
 }
+
+static COMMON_CONSTRAINT_SCHEMA: Sch = constraint_schema!();
+static SEASONAL_CONSTRAINT_SCHEMA: Sch = constraint_schema!();
+static PERMIT_CONSTRAINT_SCHEMA: Sch = constraint_schema!((
+    "permits",
+    &List(&Map(&[
+        ("who", &LEAF),
+        ("status", &LEAF),
+        ("sources", &LEAF),
+        ("note", &LEAF),
+        ("issuer", &FACT),
+        ("where_to_get", &FACT),
+        ("cost", &COST_FACT),
+        ("documents", &FACT),
+        ("validity", &VALIDITY_FACT),
+        ("group_size", &FACT),
+    ])),
+));
+static ROAD_CONSTRAINT_SCHEMA: Sch = constraint_schema!(
+    (
+        "status",
+        &Map(&[("value", &LEAF), ("detail", &LEAF), ("sources", &LEAF)]),
+    ),
+    ("as_of", &LEAF),
+    (
+        "detours",
+        &List(&Map(&[
+            ("route", &LEAF),
+            ("for", &LEAF),
+            ("sources", &LEAF)
+        ])),
+    ),
+);
+static ALTITUDE_CONSTRAINT_SCHEMA: Sch = constraint_schema!((
+    "altitudes",
+    &List(&Map(&[
+        ("place", &LEAF),
+        ("min", &LEAF),
+        ("max", &LEAF),
+        ("sources", &LEAF),
+    ])),
+));

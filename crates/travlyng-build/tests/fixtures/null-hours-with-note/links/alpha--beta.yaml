@@ -1,0 +1,21 @@
+slug: alpha--beta
+name: alpha to beta
+places: [alpha, beta]
+modes:
+  - mode: shared-jeep
+    hours: null
+    sources: [src]
+    note: No source gives hours for this mode.
+notes: []
+constraints: []
+permits:
+  indian: {status: not-required, sources: [src]}
+  foreign: {status: not-required, sources: [src]}
+review:
+  status: draft
+  notes: []
+sources:
+  - id: src
+    url: https://example.org/src
+    title: Example source
+    checked_on: 2026-12-01

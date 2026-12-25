@@ -4,12 +4,12 @@ places: [alpha, gamma]
 modes:
   - mode: shared-jeep
     hours: {min: 1, max: 2}
-    source: src
+    sources: [src]
 notes: []
 constraints: []
 permits:
-  indian: {status: not-required, source: src}
-  foreign: {status: not-required, source: src}
+  indian: {status: not-required, sources: [src]}
+  foreign: {status: not-required, sources: [src]}
 review:
   status: draft
   notes: []

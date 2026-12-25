@@ -7,7 +7,7 @@ applies_to:
   links: []
   routes: []
 reported_on: 2026-12-01
-months_closed: {value: [jan, smarch], source: src}
+months_closed: {value: [jan, smarch], sources: [src]}
 permits:
   - who: indian
     status: required

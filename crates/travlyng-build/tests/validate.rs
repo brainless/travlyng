@@ -37,7 +37,7 @@ const ERROR_CASES: &[(&str, &str)] = &[
     ),
     (
         "missing-source-id",
-        "places/gamma.yaml: coords.source: source id 'ghost'",
+        "places/gamma.yaml: coords.sources[0]: source id 'ghost'",
     ),
     (
         "required-permit-without-source",
@@ -89,6 +89,42 @@ const ERROR_CASES: &[(&str, &str)] = &[
     ),
     ("bad-month", "constraints/perm.yaml: months_closed.value[1]"),
     (
+        "months-free-text",
+        "constraints/perm.yaml: months_closed.value: must be a list of jan..dec or null",
+    ),
+    (
+        "unknown-field",
+        "places/alpha.yaml: coords.source: unknown field",
+    ),
+    (
+        "unknown-field-in-constraint",
+        "constraints/perm.yaml: foreigner_access: unknown field",
+    ),
+    (
+        "null-hours-without-note",
+        "links/alpha--beta.yaml: modes[0].note: hours is null, so the mode needs a note",
+    ),
+    (
+        "bad-road-status",
+        "constraints/perm.yaml: status.value: 'open-with-restrictions' is not one of open, restricted, closed",
+    ),
+    (
+        "bad-event-date",
+        "constraints/perm.yaml: events[0].date: '2026-13' is not YYYY-MM-DD or YYYY-MM",
+    ),
+    (
+        "fact-without-sources",
+        "constraints/perm.yaml: permits[0].cost.sources: needs at least one source id",
+    ),
+    (
+        "altitude-unknown-place",
+        "constraints/perm.yaml: altitudes[0].place: unknown place 'nowhere'",
+    ),
+    (
+        "via-rule-missing-link",
+        "routes/loop.yaml: variants[0].stops[1].alternatives[0] (to next stop): broken chain delta -> gamma -> alpha",
+    ),
+    (
         "coords-out-of-range",
         "places/alpha.yaml: coords.lat: 127 outside -90..90",
     ),
@@ -125,40 +161,51 @@ const WARNING_CASES: &[(&str, &str)] = &[
         "places/alpha.yaml: sources[0].checked_on: 2020-01-01 is more than 365 days old",
     ),
     (
-        "warn-null-hours-no-note",
-        "links/alpha--beta.yaml: modes[0].hours: null with no explaining note",
-    ),
-    (
         "warn-sight-via-chain",
         "sight 'gamma' is reached from 'beta' only through a chain",
     ),
 ];
 
+/// Fixtures that must produce no errors and no warnings.
+const CLEAN_CASES: &[&str] = &[
+    "valid",
+    "null-hours-with-note",
+    "road-condition-valid",
+    "altitude-valid",
+    // An alternative without via_to_next uses the next stop's own via.
+    "via-rule-defaults",
+];
+
 #[test]
-fn valid_fixture_passes_cleanly() {
-    let r = run("valid");
-    assert!(
-        r.errors.is_empty(),
-        "{:?}",
-        r.errors.iter().map(|e| e.to_string()).collect::<Vec<_>>()
-    );
-    assert!(
-        r.warnings.is_empty(),
-        "{:?}",
-        r.warnings.iter().map(|e| e.to_string()).collect::<Vec<_>>()
-    );
+fn clean_fixtures_pass_cleanly() {
+    for name in CLEAN_CASES {
+        let r = run(name);
+        assert!(
+            r.errors.is_empty(),
+            "fixture {name}: {:?}",
+            r.errors.iter().map(|e| e.to_string()).collect::<Vec<_>>()
+        );
+        assert!(
+            r.warnings.is_empty(),
+            "fixture {name}: {:?}",
+            r.warnings.iter().map(|e| e.to_string()).collect::<Vec<_>>()
+        );
+    }
 }
 
 #[test]
 fn each_error_fixture_fails_with_expected_message() {
+    let mut problems = vec![];
     for (name, expected) in ERROR_CASES {
         let r = run(name);
         let lines: Vec<String> = r.errors.iter().map(|e| e.to_string()).collect();
-        assert!(
-            lines.iter().any(|l| l.contains(expected)),
-            "fixture {name}: expected an error containing {expected:?}, got {lines:#?}"
-        );
+        if !lines.iter().any(|l| l.contains(expected)) {
+            problems.push(format!(
+                "fixture {name}: expected an error containing {expected:?}, got {lines:#?}"
+            ));
+        }
     }
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
 }
 
 #[test]
@@ -184,7 +231,7 @@ fn every_fixture_folder_is_covered_by_a_case() {
         .iter()
         .chain(WARNING_CASES)
         .map(|(n, _)| *n)
-        .chain(["valid"])
+        .chain(CLEAN_CASES.iter().copied())
         .collect();
     let on_disk: BTreeSet<String> = std::fs::read_dir(fixture_dir(""))
         .unwrap()

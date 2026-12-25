@@ -3,8 +3,8 @@ name: Alpha
 kind: hub
 within: null
 area: {district: D, state: S}
-coords: {lat: 27.0, lon: 88.0, source: src}
-altitude_m: {value: 1000, source: src}
+coords: {lat: 27.0, lon: 88.0, sources: [src]}
+altitude_m: {value: 1000, sources: [src]}
 tags: [t]
 description: Short text.
 constraints: []
@@ -13,7 +13,7 @@ permits:
     status: unconfirmed
   foreign:
     status: not-required
-    source: src
+    sources: [src]
 review:
   status: draft
   notes: []
