@@ -1,0 +1,51 @@
+slug: kalimpong--rishyap
+name: Kalimpong to Rishyap
+places: [kalimpong, rishyap]
+modes:
+  - mode: shared-jeep
+    hours: null
+    source: darjeeling-tourism
+  - mode: reserved-taxi
+    hours: null
+    source: darjeeling-tourism
+notes:
+  - Usual way is a shared jeep from the Kalimpong taxi stand, or two shared jeeps changing at Lava. The road passes Algarah and branches off at 6th Mile.
+  - The last stretch is steep, rough gravel; a jeep-type vehicle is advised, small cars struggle.
+  - Same hours assumed in both directions.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    source: darjeeling-tourism
+    note: No source states a permit for the Kalimpong to Rishyap road; Neora Valley National Park rules may apply near Lava.
+  foreign:
+    status: unconfirmed
+    source: darjeeling-tourism
+    note: Same as Indian visitors.
+review:
+  status: draft
+  notes:
+    - "Hours are null: none of the fetched pages gives a Kalimpong to Rishyap travel time (darjeeling-tourism.com, northbengaltourism.com, himalayanwheels.com, Wikipedia). Not guessed."
+    - "Indirect hints only: Lava to Rishyap by jeep about 35 min for 10 km (darjeeling-tourism.com, undated); NJP to Rishop about 4 h (darjeeling-tourism.com) or more than 3 h via Kalimpong (himalayanwheels.com). A Kalimpong to Lava time is still needed; consider a link kalimpong--lava and lava--rishyap instead."
+    - "Distance differs: about 28 km (darjeeling-tourism.com, northbengaltourism.com, Wikipedia) vs 32 km (himalayanwheels.com). Not stored as distance."
+    - "Mode availability is uncertain: darjeeling-tourism.com says check for a direct shared jeep, otherwise change at Lava; search snippets conflicted on whether shared jeeps run at all. Reserved fare Rs 2,700 for Rishop to Kalimpong was listed in March 2022, outdated and not stored."
+    - "Permits unconfirmed for both groups: no fetched page mentions one. Ask the Kalimpong Forest Division about Neora Valley National Park and Rishyap."
+    - "Road condition reported poor on the Lava to Rishyap part; no report date found. NH10 delays may affect the approach from Siliguri, not this link."
+    - "Spelling: Rishyap (Wikipedia, North Bengal Tourism) and Rishop (darjeeling-tourism.com, himalayanwheels.com) are the same village."
+sources:
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_000176.htm
+    title: Tour of Rishyap or Rishop
+    checked_on: 2026-12-25
+  - id: north-bengal-tourism
+    url: https://northbengaltourism.com/rishyap
+    title: Rishyap - North Bengal Tourism
+    checked_on: 2026-12-25
+  - id: himalayan-wheels
+    url: https://himalayanwheels.com/njp-to-rishop-taxi
+    title: Book a Taxi from New Jalpaiguri (NJP) to Rishop
+    checked_on: 2026-12-25
+  - id: wikipedia-rishyap
+    url: https://en.wikipedia.org/wiki/Rishyap
+    title: Rishyap - Wikipedia
+    checked_on: 2026-12-25

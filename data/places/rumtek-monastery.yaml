@@ -1,0 +1,64 @@
+slug: rumtek-monastery
+name: Rumtek Monastery
+kind: sight
+within: null
+area:
+  district: East Sikkim
+  state: Sikkim
+coords:
+  lat: 27.28861
+  lon: 88.56139
+  source: wikipedia-rumtek
+  alternative:
+    lat: 27.2959
+    lon: 88.5519
+    source: sikkim-monasteries
+altitude_m:
+  min: 1500
+  max: 1550
+  sources: [wikipedia-rumtek, sikkim-monasteries]
+tags: [monastery, buddhist, kagyu, day-trip]
+description: >
+  A large hillside monastery west of Gangtok, seat of the Karma Kagyu school in Sikkim.
+  Usually visited as a half-day trip out of Gangtok.
+constraints: [sikkim-foreigner-permit]
+permits:
+  indian:
+    status: unconfirmed
+    note: No source found that states the rule for Rumtek. Restricted Area Permits are described as foreigners-only; Protected Area Permits cover other named areas.
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    source: tourmyindia-entry
+    note: Foreigners need a Sikkim permit (applied online via e-FRRO from Jan 2026 per India Today NE). Not confirmed whether Rumtek has a separate gate check.
+review:
+  status: draft
+  notes:
+    - "Coordinates disagree between sources (about 1.5 km apart); Wikipedia value used, other kept under coords.alternative. Neither is an official survey."
+    - "Altitude disagrees (1500 vs 1550 m); range recorded. No official source found for either value."
+    - "Indian permit status is unconfirmed: no source states it for Rumtek. A search summary suggested Indians need none, and RAP is foreigners-only per tourmyindia-rap, but this was not confirmed by an official page."
+    - "Foreign requirement rests on tourmyindia-entry (travel site, undated, old rules: ILP free, 30 days). India Today NE (2026-01-08) reports physical RAP/PAP stopped and e-FRRO online only; it mentions neither Rumtek nor Gangtok and gives conflicting timing advice. Check the official Sikkim tourism / FRRO page."
+    - "Gate ID/passport check at the monastery is unsourced (one search summary mentioned carrying ID or passport + permit, not found on a fetched page). Not recorded as fact."
+    - "Entry fee 20 INR and hours 09:00-18:00 appear on one small site (sikkim-monasteries) only; not recorded. Official Sikkim Tourism Rumtek page returned no usable content."
+    - "Distance from Gangtok about 24 km (Wikipedia, Rough Guides); link hours to be researched separately."
+sources:
+  - id: wikipedia-rumtek
+    url: https://en.wikipedia.org/wiki/Rumtek_Monastery
+    title: Rumtek Monastery - Wikipedia
+    checked_on: 2026-12-25
+  - id: sikkim-monasteries
+    url: https://sikkimmonestries.vercel.app/monasteries/rumtek-monastery
+    title: Sikkim Monasteries - Rumtek Monastery
+    checked_on: 2026-12-25
+  - id: tourmyindia-entry
+    url: https://tourmyindia.com/states/sikkim/entry-formalities.html
+    title: Sikkim entry formalities - Tour My India
+    checked_on: 2026-12-25
+  - id: tourmyindia-rap
+    url: https://www.tourmyindia.com/states/sikkim/restricted-area-and-permit.html
+    title: Sikkim Restricted Area Permit and Protected Area Permit - Tour My India
+    checked_on: 2026-12-25
+  - id: indiatodayne-permits
+    url: https://www.indiatodayne.in/amp/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance - India Today NE
+    checked_on: 2026-12-25

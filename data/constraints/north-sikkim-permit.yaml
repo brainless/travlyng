@@ -1,0 +1,88 @@
+slug: north-sikkim-permit
+name: North Sikkim permit
+type: permit
+summary: >
+  Travel beyond the Toong checkpost to Lachen and Gurudongmar needs a Protected Area Permit,
+  normally arranged by a registered Gangtok operator. Indian visitors can get it; whether
+  foreigners can reach Lachen or Gurudongmar at all is unclear in the sources.
+applies_to:
+  places: [lachen, gurudongmar-lake]
+  links: [gangtok--lachen, gurudongmar-lake--lachen]
+  routes: [siliguri-gangtok-lachen]
+reported_on: 2026-03-08   # latest dated official-style report found (permit issuance resumed); see review.notes
+permits:
+  - who: indian
+    status: required
+    issuer:
+      value: "Sikkim Tourism Department / Mangan district administration (Permit Cell at Gangtok, district tourism offices); police check post also involved"
+      sources: [indiatodayne-resume, dheeraj-permits, holidify-pap]
+    where_to_get:
+      value: "Through a registered Gangtok tour operator, or at the Mangan district collectorate / tourism offices"
+      sources: [indiatodayne-resume, dheeraj-permits, holidify-pap]
+    cost:
+      value: null
+      source: dheeraj-permits
+    documents:
+      value: [government-photo-id, passport-photo]
+      sources: [dheeraj-permits, holidify-pap]
+    validity:
+      value: {min_days: 3, max_days: 5}
+      sources: [dheeraj-permits, holidify-pap]
+  - who: foreign
+    status: unconfirmed
+    issuer:
+      value: "Tourism Department (Gangtok); applications now online via the e-FRRO portal per a Jan 2026 report"
+      sources: [indiatodayne-foreign-online, holidify-pap]
+    where_to_get:
+      value: "Through a Sikkim-registered travel agent or tour operator; online application"
+      sources: [indiatodayne-foreign-online, holidify-pap]
+    cost:
+      value: {amount_inr: 300}
+      source: holidify-pap
+    documents:
+      value: [passport, indian-visa, passport-photo]
+      source: holidify-pap
+    validity:
+      value: {min_days: 3, max_days: 5}
+      source: holidify-pap
+    group_size:
+      value: "At least 2 people with an authorised guide (Lachung/Lachen valley route)"
+      source: holidify-pap
+review:
+  status: draft
+  notes:
+    - "Foreigner access is UNCONFIRMED. Two travel sites say foreigners may not visit Gurudongmar Lake (dheeraj-permits, holidify-pap's 'not allowed' list), but holidify-pap's own North Sikkim table lists Gurudongmar as a PAP region. dheeraj-permits does not clearly confirm Lachen for foreigners; holidify-pap covers Lachen only via the Lachen-Lachung-Yumthang-Thangu route rules. An older guide (found via search snippet only, not fetched) says foreigners are permitted only as far as Thangu. Treat Gurudongmar as probably closed to foreigners, Lachen as unclear."
+    - "No official Sikkim government permit page was fetched. Rules come from news reports and travel sites; confirm with Sikkim Tourism Department / Mangan district administration."
+    - "Cost disagrees: dheeraj-permits says no government fee (only operator service charge); holidify-pap (page updated Nov 2024) says INR 50-100 for Indians. Indian cost left null; foreigner INR 300 from holidify-pap only, possibly outdated."
+    - "Indian documents: dheeraj-permits says Aadhaar is generally accepted but not always; holidify-pap says Aadhaar is not accepted. Photo ID such as voter ID or driving licence is the safe choice. Children under 18 may need a birth certificate (holidify-pap)."
+    - "Validity: both travel sites say 3-5 days. dheeraj-permits also says a guide is compulsory and (via search summary, unverified) that 1-night permits are no longer issued."
+    - "Jan 2026 report (indiatodayne-foreign-online): foreigners' PAP/RAP are no longer issued physically and must be applied for online via e-FRRO. Group size, documents and covered areas are not stated there, so holidify-pap's older figures may be outdated."
+    - "Digital QR permits for Lachen, Lachung, Nathu La etc. were reported as being trialled in Nov 2025 (outlook-qr). Not confirmed whether live; the application route for Indians may have changed."
+    - "Permit issuance for Lachen resumed after suspension since the Oct 2023 flood. Dates differ: Sikkim Express says 8 Mar 2026 ('from today'), India Today NE (published 8 Mar) says 9 Mar 2026. Sikkim Express does not mention Gurudongmar; India Today NE refers to Lachen and Gurudongmar. A Bailey bridge on the Chungthang-Lachen road has a 12-tonne, one-vehicle-at-a-time advisory."
+    - "reported_on is 2026-03-08, the resumption report. The dheeraj-permits page is dated 18 Dec 2026 (last verified Sep 2026) but is a travel blog."
+    - "Consistency pass, UNRESOLVED DISAGREEMENT on foreigner access to Lachen/Gurudongmar, not resolved here: lachen.yaml says required (RAP plus PAP, from the Sikkim government general-info page, Lachen pass 3-5 days); north-sikkim-permit.yaml, gurudongmar-lake.yaml, gurudongmar-lake-access.yaml and the links gangtok--lachen and gurudongmar-lake--lachen say unconfirmed (travel sites say foreigners are barred beyond Thangu or from the lake). Maintainer to settle with the Sikkim Tourism Permit Cell."
+sources:
+  - id: indiatodayne-resume
+    url: https://www.indiatodayne.in/sikkim/story/permits-for-tourists-to-visit-north-sikkims-lachen-gurudongmar-lake-to-resume-from-march-9-1356421-2026-03-08
+    title: Permits for tourists to visit North Sikkim's Lachen, Gurudongmar Lake to resume from March 9
+    checked_on: 2026-12-25
+  - id: sikkimexpress-resume
+    url: https://www.sikkimexpress.com/news-details/permits-for-lachen-to-resume-from-today
+    title: Permits for Lachen to resume from today
+    checked_on: 2026-12-25
+  - id: indiatodayne-foreign-online
+    url: https://www.indiatodayne.in/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance
+    checked_on: 2026-12-25
+  - id: outlook-qr
+    url: https://www.outlooktraveller.com/News/sikkim-set-to-launch-qr-based-permits-for-high-altitude-areas-like-nathula-and-lachen
+    title: Sikkim set to launch QR-based permits for high-altitude areas like Nathula and Lachen
+    checked_on: 2026-12-25
+  - id: dheeraj-permits
+    url: https://discoverwithdheeraj.com/sikkim-permits-rap-pap-ilp-guide/
+    title: Sikkim permits (RAP, PAP, ILP) guide
+    checked_on: 2026-12-25
+  - id: holidify-pap
+    url: https://www.holidify.com/pages/protected-area-permit-sikkim-6666.html
+    title: "Protected Area Permits in Sikkim: Guidelines for Indians & Foreign Tourists"
+    checked_on: 2026-12-25

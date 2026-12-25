@@ -1,0 +1,41 @@
+slug: kalimpong--lamahatta
+name: Kalimpong to Lamahatta
+places: [kalimpong, lamahatta]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 2, max: 2}
+    source: darjeeling-tourism
+notes:
+  - Sources say about 2 hours by road via the Kalimpong-Darjeeling state highway; none names the intermediate stops.
+  - A local bus is mentioned by one source (savaari) with no hours, so it is not listed as a mode.
+  - No source found for a shared jeep on this leg; ask locally.
+constraints: [nh10-road, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: No source covers this leg; Lamahatta itself is also unconfirmed.
+  foreign:
+    status: unconfirmed
+    note: No official source found; see lamahatta place file.
+review:
+  status: draft
+  notes:
+    - "Hours: darjeeling-tourism says 41 km, about 2 hours; swarnabdutta says about 2 hours (text 43 km, table 48 km); savaari says about 30 km (probably measured from the bus station) with no hours. Recorded 2 hours as a single value, no range."
+    - "Via Peshok / Teesta Bazar is NOT confirmed by any fetched source. darjeeling-tourism mentions Peshok Road and Teesta Bazar only in relation to Lamahatta and Jorebungalow, and says nothing of the Kalimpong journey. Sources say 'Kalimpong-Darjeeling state highway'. Check a map; if the road runs via Teesta Bazar, consider a via chain with a kalimpong--teesta-bazar link."
+    - "Constraints nh10-road and monsoon-landslides are attached as a precaution since the route probably uses the Teesta valley road; this is unverified."
+    - "Permits unconfirmed for both groups: no official source found."
+    - "No current road status for this leg found; none of the pages carries a date."
+    - "Consistency pass: nh10-road added to the constraint's applies_to to match this link; the pairing is unverified (see earlier note)."
+sources:
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_0000ed.htm
+    title: "Lamahatta: A Romantic Place Near Darjeeling"
+    checked_on: 2026-12-25
+  - id: swarnabdutta
+    url: https://swarnabdutta.com/lamahatta-darjeeling-west-bengal
+    title: Lamahatta Darjeeling West Bengal
+    checked_on: 2026-12-25
+  - id: savaari
+    url: https://www.savaari.com/blog/things-to-do-in-kalimpong/
+    title: Top Things to Do in Kalimpong
+    checked_on: 2026-12-25

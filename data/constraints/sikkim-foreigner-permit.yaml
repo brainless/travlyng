@@ -1,0 +1,74 @@
+slug: sikkim-foreigner-permit
+name: Sikkim permit for foreign nationals
+type: permit
+summary: >
+  Foreign nationals need a Restricted Area Permit (RAP, sometimes called an Inner Line Permit)
+  to enter Sikkim. As of January 2026 it is applied for and issued online only; physical permits
+  are no longer issued. Indian citizens need no permit to enter Sikkim itself.
+applies_to:
+  places: [gangtok, lachen, aritar, rolep, rumtek-monastery, gurudongmar-lake, bagdogra-airport]
+  links: [aritar--gangtok, gangtok--siliguri, aritar--rolep, gangtok--rolep, gangtok--rumtek-monastery, aritar--siliguri]
+  routes: [siliguri-gangtok-lachen]
+reported_on: 2026-01-13
+permits:
+  - who: foreign
+    status: required
+    issuer:
+      value: Department of Tourism and Civil Aviation, Government of Sikkim, via the e-FRRO portal (Indian immigration, under Ministry of Home Affairs directions)
+      sources: [india-today-ne, newsdrum-pti]
+    where_to_get:
+      value: Online only, on the e-FRRO portal (indianfrro.gov.in/efrro/home). Physical issue is discontinued; older guides list Rangpo and Melli check posts and Sikkim Tourism offices, which may no longer apply.
+      sources: [india-today-ne, eoi-bogota, tourmyindia]
+    cost:
+      value: null
+      source: sikkim-tourism-org
+    documents:
+      value: null
+      source: eoi-bogota
+    validity:
+      value: null
+      source: tourmyindia
+  - who: indian
+    status: not-required
+    source: sikkim-tourism-org
+    issuer: {value: null, source: sikkim-tourism-org}
+    where_to_get: {value: null, source: sikkim-tourism-org}
+    cost: {value: null, source: sikkim-tourism-org}
+    documents: {value: [valid-photo-id], source: sikkim-tourism-org}
+    validity: {value: null, source: sikkim-tourism-org}
+review:
+  status: draft
+  notes:
+    - "Main source for the January 2026 change is news reports (India Today NE, PTI via NewsDrum, 8 and 13 Jan 2026). No official Sikkim government page was fetched; confirm on the Sikkim tourism department site and the e-FRRO portal."
+    - "Timing conflict: India Today NE says foreigners apply after arriving in India but before entering Sikkim; the Indian embassy page (Bogota) says apply at least 15 days ahead if living in India, at least 30 days ahead if coming from abroad. Not reconciled."
+    - "Cost: sikkim-tourism-org says the RAP is free; tourmyindia (older, undated) also says free. Left null because neither covers the new online system. Likely free; confirm."
+    - "Validity: only tourmyindia (undated, pre-2026) gives 15 days, extendable to 60 days in Gangtok. Left null for the current system."
+    - "Documents: not stated for the online system. Older guides list passport and passport photo plus Indian visa; sikkim-tourism-org mentions passport and Indian visa. Left null."
+    - "Rangpo and Melli check posts: older guides say RAP could be obtained there; no 2026 source confirms or denies. Do not tell travellers to rely on getting it at the border."
+    - "Nationals of China, Myanmar, Pakistan, Bangladesh need prior written approval from the Ministry of Home Affairs (tourmyindia, older, unconfirmed)."
+    - "Indian status: sikkim-tourism-org says Indians need only a valid photo ID to enter Sikkim and PAPs are for specific areas (Lachen, Gurudongmar etc.), covered by north-sikkim-permit. Source is a tour operator page, not official."
+    - "This permit covers entry to Sikkim only. North Sikkim areas (lachen, gurudongmar-lake) need a further permit; see north-sikkim-permit and gurudongmar-lake-access."
+    - "Routes placeholder: applies to the Siliguri-Gangtok-Lachen route (slug to be set when the route file exists), plus any offbeat variant using aritar or rolep."
+    - "Foreign nationals are said to be barred from Nathu La (sikkim-tourism-org); not relevant to the sample routes."
+    - "eoi-bogota page shows 'last updated December 22, 2026'; treat its date with caution."
+sources:
+  - id: india-today-ne
+    url: https://www.indiatodayne.in/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance
+    checked_on: 2026-12-25
+  - id: newsdrum-pti
+    url: https://www.newsdrum.in/national/sikkim-discontinues-physical-permits-for-foreign-tourists-10994831
+    title: Sikkim discontinues physical permits for foreign tourists (PTI)
+    checked_on: 2026-12-25
+  - id: eoi-bogota
+    url: https://www.eoibogota.gov.in/page/issuance-of-pap-rap-through-e-frro-portal/
+    title: Issuance of PAP/RAP through e-FRRO portal (Embassy of India, Bogota)
+    checked_on: 2026-12-25
+  - id: sikkim-tourism-org
+    url: https://sikkimtourism.org/?p=10224
+    title: Sikkim Tourism permits page
+    checked_on: 2026-12-25
+  - id: tourmyindia
+    url: https://www.tourmyindia.com/states/sikkim/restricted-area-and-permit.html
+    title: Sikkim Restricted Area Permit and Protected Area Permit (TourMyIndia)
+    checked_on: 2026-12-25

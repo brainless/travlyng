@@ -1,0 +1,40 @@
+slug: siliguri--sittong
+name: Siliguri to Sittong
+places: [siliguri, sittong]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 2.5, max: 3}
+    source: darjeeling-tourism-sittong
+  - mode: own-vehicle
+    hours: {min: 2.5, max: 3}
+    source: darjeeling-tourism-sittong
+notes:
+  - "Usual route: Rohini Road to Kurseong, Hill Cart Road to Dilaram, then uphill on Bagora Road to Sittong. Alternative via Sevoke Road (NH10): uphill at Kalijhora (via Latpanchar and Ahaldara), Birik Dara or Rambi Bazaar."
+  - No through shared jeep from Siliguri/NJP. A budget option is a shared jeep towards Darjeeling, getting off at Dilaram, then a local taxi up to Sittong.
+  - Same hours assumed in both directions.
+constraints: [nh10-road, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    source: darjeeling-tourism-sittong
+    note: No permit mentioned by sources for this trip; Sittong is in West Bengal.
+  foreign:
+    status: unconfirmed
+    source: darjeeling-tourism-sittong
+    note: No permit mentioned by sources; none confirmed either way for this link.
+review:
+  status: draft
+  notes:
+    - "Hours come from one source's car estimates (NJP: via Dilaram about 2h40; Kalijhora about 2h30; Birik Dara about 2h45; Rambi Bazaar about 3h; Bagdogra via Rohini about 2h40). Stored as 2.5-3 h. These are NJP/Bagdogra times, not Siliguri town; Siliguri town is close to NJP. The east-himalaya page gives distances only and says time depends on road conditions."
+    - "Single source for hours and fares; the page's fares were last updated Aug 2022. No second source for travel time found. Shared-jeep hours to Dilaram and the local taxi leg are not sourced, so no shared-jeep mode is recorded."
+    - "Sevoke/NH10 routes: the source says the Kalijhora and Birik Dara roads are often in poor condition and Sevoke Road can have landslides; see nh10-road for current closures. The Hill Cart Road route via Rohini is the usual choice."
+    - "Permits unconfirmed: sources do not mention any permit for Sittong. Check with the Darjeeling district or tourism office."
+sources:
+  - id: darjeeling-tourism-sittong
+    url: https://www.darjeeling-tourism.com/darj_00024e.htm
+    title: "Sittong: A Complete Travel Guide"
+    checked_on: 2026-12-25
+  - id: east-himalaya-sittong
+    url: https://east-himalaya.com/sittong.php
+    title: East Himalaya Sittong page
+    checked_on: 2026-12-25

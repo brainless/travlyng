@@ -1,0 +1,56 @@
+slug: kalimpong--lava
+name: Kalimpong to Lava
+places: [kalimpong, lava]
+modes:
+  - mode: shared-jeep
+    hours: null
+    source: darjeeling-tourism-kalimpong
+  - mode: reserved-taxi
+    hours: {min: 1.5, max: 1.5}
+    source: darjeeling-tourism-kalimpong
+  - mode: own-vehicle
+    hours: {min: 1.5, max: 1.5}
+    source: darjeeling-tourism-kalimpong
+  - mode: bus
+    hours: null
+    source: dheeraj-lava-guide
+notes:
+  - Direct link, no intermediate stop needed. The road runs east from Kalimpong via Algarah.
+  - Shared jeeps leave from the bus stand area in Kalimpong, usually in the daytime (about 7am to 3pm), and run less often later in the day.
+  - Road is reported as rough; a larger vehicle (Sumo or Scorpio type) is advised over a small car.
+  - Same hours assumed in both directions.
+constraints: [monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit rule found for the road itself. Both ends are in West Bengal; entry to Neora Valley National Park from Lava is separate (see place lava).
+  foreign:
+    status: unconfirmed
+    note: No permit rule found for this road. Sikkim permits do not apply (West Bengal), but this was not confirmed from an official source.
+review:
+  status: draft
+  notes:
+    - "Hours: the only figure found is 'about 1.5 hours by car' for about 34 km, on darjeeling-tourism.com. maverickbird.com gives the same wording and is probably copied from it, so it is not an independent check. Wikipedia and the Dheeraj guide give about 30 to 35 km but no time."
+    - "Shared-jeep and bus hours are null: no source gives a journey time for them. Expect them to be longer than a car because of stops, but this is not recorded as a number."
+    - "Bus: Dheeraj guide says buses run in the morning, cheaper and less frequent, with no times. Wikipedia lists buses between Lava and Kalimpong."
+    - "Jeep hours 7am to 3pm are stated on the darjeeling-tourism page for jeeps from Darjeeling, and repeated in a search summary for Kalimpong; not specific to this route. Confirm locally."
+    - "Permits unconfirmed for both groups: no official source found. Page checks were of travel sites only."
+    - "Monsoon-landslides attached as a general hazard for the Kalimpong hills (Oct 2025 landslides in Kalimpong district). No specific closure of this road was found; not searched for 2026."
+    - "Sources are dated: darjeeling-tourism fare table March 2022, reader comments 2015 to 2016. Road quality may have changed."
+sources:
+  - id: darjeeling-tourism-kalimpong
+    url: https://www.darjeeling-tourism.com/darj_000129.htm
+    title: Darjeeling and Sikkim Travel Guide, Kalimpong transport page
+    checked_on: 2026-12-25
+  - id: maverickbird-kalimpong
+    url: https://maverickbird.com/india/east/west-bengal/kalimpong-travel-guide/
+    title: Kalimpong Travel Guide (Maverick Bird)
+    checked_on: 2026-12-25
+  - id: wikipedia-lava
+    url: https://en.wikipedia.org/wiki/Lava,_West_Bengal
+    title: Lava, West Bengal (Wikipedia)
+    checked_on: 2026-12-25
+  - id: dheeraj-lava-guide
+    url: https://discoverwithdheeraj.com/tranquil-lava-aritar-a-travel-guide/
+    title: Tranquil Lava and Aritar travel guide (Discover with Dheeraj)
+    checked_on: 2026-12-25

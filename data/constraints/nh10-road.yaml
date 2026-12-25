@@ -1,0 +1,94 @@
+slug: nh10-road
+name: NH10 road condition (Sevoke to Rangpo)
+type: road-condition
+summary: >
+  NH10 follows the Teesta valley from Siliguri to Sikkim and is also the usual road to Kalimpong.
+  Since the 2023 Teesta flood the Sevoke to Rangpo stretch has had repeated landslides, cave-ins and planned repair closures, so expect delays and check live advisories before travelling.
+applies_to:
+  places: []
+  links: [gangtok--siliguri, kalimpong--siliguri, aritar--siliguri, siliguri--takdah, kalimpong--lamahatta, kalimpong--takdah, kalimpong--sittong, siliguri--sittong, lava--siliguri]
+  routes: [siliguri-gangtok-lachen]
+reported_on: 2026-11-21
+status:
+  value: open-with-restrictions
+  source: etv-nov-2026
+as_of: 2026-11-21
+current:
+  restriction:
+    value: >
+      Nightly closure to all traffic from 9 pm to 6 am between Coronation Bridge (Sevoke) and Rangpo,
+      announced until 13 Dec 2026. Daytime travel open. Funded slope-stabilisation works are expected
+      to bring more periodic night restrictions or closures; no start date given.
+    source: etv-nov-2026
+  funding:
+    value: MoRTH approved Rs 192.65 crore for eight landslide-prone stretches (about 2.2 km) between Sevoke and Rangpo.
+    source: etv-nov-2026
+recurring_closures:
+  - date: 2024-05-06
+    note: Closed 6 May to 9 May 2024 between Rabi Jhora and 29th Mile for road surfacing.
+    source: sikkimexpress-may-2024
+  - date: 2024-08-04
+    note: After landslides, Kalimpong administration limited NH10 between Teesta and Siliguri to private, government and emergency vehicles; taxis and heavy vehicles told to avoid it.
+    source: sikkimexpress-aug-2024
+  - date: 2025-08-03
+    note: Closed to all vehicles 3 Aug to 6 Aug 2025 between Coronation Bridge and Chitrey after cracks and cave-ins; heavy vehicles barred between Siliguri and Gangtok.
+    source: indiatodayne-aug-2025
+  - date: 2025-08-17
+    note: Reopened 17 Aug 2025 after a six-day closure from landslides; road collapse near 9th Mile and slides at Selfie Dara.
+    source: newsonair-aug-2025
+  - date: 2025-10-13
+    note: Closed 13 Oct to 16 Oct 2025 (Sevoke to Rangpo) for repairs; road at mile 38 sunk about 2 m, repeated slides at 27th and 29th Mile. Officials tie the recurring damage to the 2023 flood.
+    source: eastmojo-oct-2025
+alternatives:
+  - route: Siliguri - Jorebungalow - Teesta Bazaar - Rangpo - Gangtok
+    for: Light and small vehicles only (Aug 2025 advisory)
+    source: sikkimexpress-aug-2025
+  - route: Siliguri - Sevoke - Damdim - Gorubathan - Lava - Algarah - Rangpo - Gangtok
+    for: Small vehicles (Aug 2025 advisory); a long detour
+    source: sikkimexpress-aug-2025
+  - route: Siliguri - Sevoke - Bagrakote - Lava - Algarah - Rangpo - Gangtok (NH717A)
+    for: Small vehicles (Aug 2025 advisory)
+    source: sikkimexpress-aug-2025
+  - route: Munsong - Lava - Gorubathan to Coronation Bridge
+    for: Described as the only Siliguri to hills link during the Oct 2025 closure
+    source: eastmojo-oct-2025
+  - route: Via Darjeeling, Peshok and Melli (unconfirmed)
+    for: Not found in any fetched source, so not recommended here
+review:
+  status: draft
+  notes:
+    - "Latest evidence is ETV Bharat, 21 Nov 2026 (about 5 weeks old). The nightly closure was announced until 13 Dec 2026; I found no report on whether it ended or was extended. Current status after 13 Dec is unknown."
+    - "Alternatives via Darjeeling/Peshok/Melli were not confirmed by any fetched source. A 2024 NIT Sikkim advisory (seen only in search results, not fetched) listed Siliguri-Gorubathan-Lava-Kalimpong-Melli-Namchi-Ravangla; it is not cited."
+    - "Lava/Gorubathan detours are tied to 2024 and 2025 advisories for small vehicles and may change per order. Shared jeeps and buses use them at the police's discretion."
+    - "The theprint.in report of the nightly closure and a Wikipedia page returned a security page or were not fetched; the Nov 2026 closure is cited only to ETV Bharat. SEO blogs on the same closure were not used."
+    - "The 2023 flood link comes from an Oct 2025 news article quoting officials; no official NHIDCL notice was found."
+    - "No applies_to place slugs set, as the road belongs to the links. Which of the three links are affected for aritar--siliguri and kalimpong--siliguri is assumed from NH10 being the main road; Kalimpong can also be reached via the Lava road."
+sources:
+  - id: etv-nov-2026
+    url: https://www.etvbharat.com/en/state/central-funds-for-nh10-works-set-to-breathe-new-life-into-tourism-in-darjeeling-hills-sikkim-enn26112104793
+    title: Central funds for NH10 works set to breathe new life into tourism in Darjeeling hills, Sikkim (ETV Bharat, 21 Nov 2026)
+    checked_on: 2026-12-25
+  - id: eastmojo-oct-2025
+    url: https://eastmojo.com/free-digest/2025/10/13/sikkim-nh-10-to-remain-shut-till-october-16-as-nhidcl-begins-repair/
+    title: Sikkim NH 10 to remain shut till October 16 as NHIDCL begins repair (EastMojo, 13 Oct 2025)
+    checked_on: 2026-12-25
+  - id: newsonair-aug-2025
+    url: https://www.newsonair.gov.in/nh-10-reopens-after-six-days-of-landslide-disruption-in-sikkim-and-kalimpong
+    title: NH-10 reopens after six days of landslide disruption (AIR News, 17 Aug 2025)
+    checked_on: 2026-12-25
+  - id: indiatodayne-aug-2025
+    url: https://www.indiatodayne.in/sikkim/story/nh10-closed-three-days-landslides-crack-kalimpong-highway-repair-1255587-2025-08-04
+    title: Sikkim's NH-10 shut for three days as monsoon landslides trigger major repairs (India Today NE, 4 Aug 2025)
+    checked_on: 2026-12-25
+  - id: sikkimexpress-aug-2025
+    url: https://www.sikkimexpress.com/news-details/nh-10-closed-light-vehicles-allowed-via-teesta-jorebungalow-and-nh-717a
+    title: NH 10 closed, light vehicles allowed via Teesta-Jorebungalow and NH 717A (Sikkim Express, 4 Aug 2025)
+    checked_on: 2026-12-25
+  - id: sikkimexpress-aug-2024
+    url: https://www.sikkimexpress.com/news-details/nh10-crumbles-again-restrictions-alternative-routes-directed
+    title: NH10 crumbles again, restrictions and alternative routes directed (Sikkim Express, 5 Aug 2024)
+    checked_on: 2026-12-25
+  - id: sikkimexpress-may-2024
+    url: https://www.sikkimexpress.com/news-details/nh10-to-remain-closed-for-three-days-traffic-diverted-to-alternative-routes
+    title: NH10 to remain closed for three days, traffic diverted to alternative routes (Sikkim Express, 4 May 2024)
+    checked_on: 2026-12-25

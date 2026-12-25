@@ -1,0 +1,65 @@
+slug: monsoon-landslides
+name: Monsoon landslides and road blocks
+type: seasonal-closure
+summary: >
+  Heavy rain from about May to early October (July usually wettest) triggers landslides
+  that block hill roads, mainly NH10 and the North Sikkim roads. No standing monsoon ban
+  was found; closures and permit suspensions are issued case by case and lifted when roads reopen.
+applies_to:
+  places: [darjeeling, kalimpong, gangtok, lachen, aritar, rolep]
+  links: [gangtok--siliguri, kalimpong--siliguri, gangtok--lachen, siliguri--takdah, aritar--gangtok, kalimpong--lamahatta, darjeeling--sittong, darjeeling--siliguri, aritar--rolep, gangtok--rolep, kalimpong--takdah, aritar--siliguri, darjeeling--kalimpong, kalimpong--sittong, kalimpong--lava, siliguri--sittong, lava--siliguri]
+  routes: [siliguri-darjeeling-kalimpong, siliguri-gangtok-lachen]
+reported_on: 2025-10-05
+months_closed:
+  value: null
+  source: sikkim-before-you-travel
+# Non-standard field (see review.notes): months of heavy rain, not closure months.
+months_high_risk:
+  value: [may, jun, jul, aug, sep, oct]
+  note: Rain heavy May to early October; south-west monsoon Jun to Sep; July usually wettest.
+  source: sikkim-before-you-travel
+recent_events:
+  - date: 2025-04-24
+    what: Sikkim Police Tourist Permit Cell stopped issuing North Sikkim tourist permits until further notice and cancelled permits for 25 April, after landslides on the Lachen-Chungthang and Lachung-Chungthang roads.
+    source: indiatodayne-permits-apr-2025
+  - date: 2025-06-03
+    what: Sikkim Tourism and Civil Aviation Department advised against travel to Lachen and Lachung after landslides closed roads; said the rest of Sikkim was open.
+    source: indiatodayne-advisory-jun-2025
+  - date: 2025-09-12
+    what: Tourism reported resumed in Mangan district (Lachung, Yumthang, Zero) after suspension since June; Lachen reportedly to resume in January; no travel after sunset.
+    source: newsonair-mangan-sep-2025
+  - date: 2025-10-05
+    what: About 100 landslides in Darjeeling and Kalimpong districts (35 major) after about 270 mm rain in Darjeeling in one night; NH10 and Rohini Road closed; Sikkim largely cut off; at least 17 deaths reported.
+    source: downtoearth-oct-2025
+review:
+  status: draft
+  notes:
+    - "Poor type fit: this is a recurring hazard, not a fixed closure. months_closed is null (no standing closure found). months_high_risk and recent_events are non-standard fields added to hold the useful facts; the maintainer should decide whether to add them to the README schema or move to road-condition."
+    - "months_high_risk Oct comes from 'early October' rain on the Sikkim page and the Oct 2025 event; the Sikkim IPR 'Reach Sikkim' page (not fetched, undated) reportedly advises against Jul-Sep travel. Not cited."
+    - "The Sikkim page says nothing about landslides or travel advice; the landslide link to rainfall months rests on the news items."
+    - "News sources are secondary (India Today NE, Down To Earth, All India Radio). No official advisory text was fetched; the Sikkim Police Permit Cell and Tourism Department notices were only seen via news reports."
+    - "indiatodayne Jun 2025 article says the statement was released 'May 3', probably a typo; 2025-06-03 used."
+    - "Mangan resumption: Lachen reopening 'January' is as reported on 2025-09-12; current (Dec 2026) status unknown. Check north-sikkim-permit and north-sikkim-road."
+    - "No monsoon rainfall figures for Darjeeling or Kalimpong from IMD were found; Darjeeling/Kalimpong coverage relies on the Oct 2025 event only. Events from 2023 and 2024 (stranded tourists) were seen in search snippets but not fetched, so not cited."
+    - "No 2026 monsoon-season events checked."
+sources:
+  - id: sikkim-before-you-travel
+    url: https://www.sikkim.gov.in/department/departmentmenudetails?url=Menu%3Dtourism-civil-aviation-department%2Fbefore-you-travel
+    title: Government of Sikkim, Tourism and Civil Aviation Department, Before you travel
+    checked_on: 2026-12-25
+  - id: indiatodayne-permits-apr-2025
+    url: https://www.indiatodayne.in/sikkim/story/tourist-permits-for-north-sikkim-cancelled-due-to-heavy-rain-and-landslides-1204068-2025-04-24
+    title: Tourist permits for North Sikkim cancelled due to heavy rain and landslides (India Today NE)
+    checked_on: 2026-12-25
+  - id: indiatodayne-advisory-jun-2025
+    url: https://www.indiatodayne.in/sikkim/story/sikkim-landslides-close-roads-lachen-lachung-tourist-advisory-1223706-2025-06-03
+    title: Landslides disrupt travel to North Sikkim; tourism department issues advisory (India Today NE)
+    checked_on: 2026-12-25
+  - id: newsonair-mangan-sep-2025
+    url: https://www.newsonair.gov.in/tourism-resumes-in-mangan-district-of-north-sikkim-after-floods-and-landslides/
+    title: Tourism resumes in Mangan district of North Sikkim after floods and landslides (All India Radio)
+    checked_on: 2026-12-25
+  - id: downtoearth-oct-2025
+    url: https://www.downtoearth.org.in/amp/story/climate-change/extreme-rainfall-nearly-100-landslides-cause-17-deaths-in-north-bengal-sikkim-almost-cut-off
+    title: Extreme rainfall, nearly 100 landslides cause 17 deaths in north Bengal (Down To Earth)
+    checked_on: 2026-12-25

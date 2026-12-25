@@ -1,0 +1,44 @@
+slug: takdah--tinchuley
+name: Takdah to Tinchuley
+places: [takdah, tinchuley]
+modes:
+  - mode: reserved-taxi
+    hours: null
+    source: darjeeling-tourism
+notes:
+  - A short hop of a few kilometres. Travellers usually hire a small private car from Takdah; shared jeeps and buses stop at Takdah.
+  - Walking is not recorded because no source gives a walking time or route.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No source mentions a permit for this hop; no official rule found.
+  foreign:
+    status: unconfirmed
+    note: See the foreign-visitor note on the Takdah and Tinchuley place files; no official source found.
+review:
+  status: draft
+  notes:
+    - "No source gives travel hours for this leg, so hours are null. It is described as a short drive; do not guess. Verify on Google Maps."
+    - "Road distance is quoted as about 3 km (darjeeling-tourism, east-himalaya, darjeelingyatra: 'more than 3 km') and 2 km (north-bengal). Not stored, since links hold no distances."
+    - "Walking is plausible for 2-3 km but no source describes it, so no walk mode is recorded. Maintainer may add one from local knowledge."
+    - "Permits unconfirmed for both groups: no page mentions a permit for this leg. Both places are in Darjeeling district, West Bengal. Check official foreign-visitor rules for the Darjeeling hills."
+    - "Sources are tourism and travel sites; none is official. Taxi mention comes from an older reader-reply page; its date is unknown."
+    - "Both places are reached from Darjeeling via Takdah; the Darjeeling to Tinchuley route runs through Takdah, so a darjeeling--takdah link plus this one covers it."
+sources:
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_000120.htm
+    title: Tinchuley - Visit & Stay (darjeeling-tourism.com)
+    checked_on: 2026-12-25
+  - id: east-himalaya
+    url: https://east-himalaya.com/tinchuley.php
+    title: Tinchuley (east-himalaya.com)
+    checked_on: 2026-12-25
+  - id: north-bengal
+    url: https://north-bengal.com/tinchuley-darjeeling.php
+    title: Explore Tinchuley (north-bengal.com)
+    checked_on: 2026-12-25
+  - id: darjeelingyatra
+    url: https://darjeelingyatra.com/tinchuley
+    title: Tinchuley (Darjeeling Yatra)
+    checked_on: 2026-12-25

@@ -1,0 +1,69 @@
+slug: lachen
+name: Lachen
+kind: town
+within: null
+area:
+  district: Mangan
+  state: Sikkim
+coords:
+  lat: 27.7167
+  lon: 88.5578
+  sources: [wikipedia-lachen, wikivoyage-lachen]
+altitude_m:
+  min: 2600
+  max: 2694
+  sources: [wikipedia-lachen, wikivoyage-lachen]
+tags: [mountain-village, north-sikkim, gurudongmar-base, monastery, permit-area]
+description: >
+  A small Bhutia mountain settlement in North Sikkim where the Lachen and
+  Lachung rivers meet. Travellers stay here overnight before the early drive
+  to Gurudongmar Lake.
+constraints:
+  - north-sikkim-permit
+  - north-sikkim-road
+  - north-sikkim-altitude
+  - sikkim-foreigner-permit
+  - monsoon-landslides
+permits:
+  indian:
+    status: required
+    constraint: north-sikkim-permit
+    source: sikkim-gov-general-info
+    note: Protected Area Permit; applied for via registered operator or Mangan collectorate (permits resumed 2026-03-09).
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    source: sikkim-gov-general-info
+    note: RAP plus PAP, certified guide and registered operator; pass for Lachen valid min 3, max 5 days. Gurudongmar itself is reported closed to foreigners (blog/Wikivoyage only).
+review:
+  status: draft
+  notes:
+    - "Altitude differs: Wikipedia infobox 2600 m, Wikipedia intro ~2900 m, Wikivoyage 8838 ft (~2694 m). Range 2600-2694 recorded; the 2900 m figure is excluded as an outlier. Needs a survey/official value."
+    - "Coordinates: Wikipedia and Wikivoyage agree (~27.717, 88.558); both are community sources, no official coordinate found."
+    - "Foreign access to Lachen: official Sikkim govt page lists Lachen with a 3-5 day foreigner pass, but the page has no date and the minimum group size text was garbled. Whether foreigners can currently go beyond Lachen to Chopta Valley/Gurudongmar rests only on Wikivoyage and blogs."
+    - "Status of Lachen after the Oct 2023 flood: Sikkim govt (7 Sep 2025) said Lachen not yet open; India Today NE (8 Mar 2026) reports Lachen permits resumed 9 Mar 2026. Taram Chhu bridge on the Chungthang-Lachen road is a 12-tonne-limit Bailey bridge, one vehicle at a time. A blog claims the road was cut again 5 Apr 2026 and reopened 29 Aug 2026; not verified against a primary source. Nothing found confirming conditions in Dec 2026."
+    - "Govt announcement of 19 Aug 2026 proposes an integrated online permit system (not yet in effect, no date); outside-state vehicles may be barred from regulated routes. Re-check before relying on permit process."
+    - "A blog says 2-night minimum for North Sikkim permits as of 2026; unverified."
+    - "Distance from Gangtok quoted as 121 km (Wikivoyage) vs 129 km (Wikipedia); not stored (no distances in data)."
+    - "Consistency pass, UNRESOLVED DISAGREEMENT on foreigner access to Lachen/Gurudongmar, not resolved here: lachen.yaml says required (RAP plus PAP, from the Sikkim government general-info page, Lachen pass 3-5 days); north-sikkim-permit.yaml, gurudongmar-lake.yaml, gurudongmar-lake-access.yaml and the links gangtok--lachen and gurudongmar-lake--lachen say unconfirmed (travel sites say foreigners are barred beyond Thangu or from the lake). Maintainer to settle with the Sikkim Tourism Permit Cell."
+sources:
+  - id: wikipedia-lachen
+    url: https://en.wikipedia.org/wiki/Lachen,_Sikkim
+    title: Lachen, Sikkim (Wikipedia)
+    checked_on: 2026-12-25
+  - id: wikivoyage-lachen
+    url: https://en.wikivoyage.org/wiki/Lachen
+    title: Lachen (Wikivoyage)
+    checked_on: 2026-12-25
+  - id: sikkim-gov-general-info
+    url: https://www.sikkim.gov.in/department/departmentmenudetails?url=Menu%3Dtourism-civil-aviation-department%2Fgeneral-info
+    title: Tourism and Civil Aviation Department, Government of Sikkim - permit general info
+    checked_on: 2026-12-25
+  - id: sikkim-gov-reopening-2025
+    url: https://www.sikkim.gov.in/media/news-announcement/news-info?name=Tourism+Resumes+in+North+Sikkim+with+Key+Destinations+Welcoming+Visitors+from+September
+    title: Tourism resumes in North Sikkim (Government of Sikkim, Sep 2025)
+    checked_on: 2026-12-25
+  - id: indiatodayne-permits-2026
+    url: https://www.indiatodayne.in/sikkim/story/permits-for-tourists-to-visit-north-sikkims-lachen-gurudongmar-lake-to-resume-from-march-9-1356421-2026-03-08
+    title: Permits for Lachen, Gurudongmar to resume from March 9 (India Today NE, 8 Mar 2026)
+    checked_on: 2026-12-25

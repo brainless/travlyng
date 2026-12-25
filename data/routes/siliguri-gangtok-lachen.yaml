@@ -1,0 +1,72 @@
+slug: siliguri-gangtok-lachen
+name: Siliguri, Gangtok, Lachen
+start: siliguri
+end: siliguri
+summary: >
+  A trip up to Gangtok and on to Lachen for Gurudongmar Lake, returning via Gangtok.
+  Permits are arranged in Gangtok.
+variants:
+  - kind: standard
+    summary: Gangtok, two nights in Lachen, then a night back in Gangtok before Siliguri.
+    stops:
+      - place: siliguri
+        nights: 0
+      - place: gangtok
+        nights: 2
+        excursions:
+          - name: Rumtek day trip
+            sights: [rumtek-monastery]
+        # permits for North Sikkim are arranged here
+      - place: lachen
+        nights: 2
+        excursions:
+          - name: Gurudongmar Lake
+            sights: [gurudongmar-lake]
+            notes: [Very early start.]
+      - place: gangtok
+        nights: 1
+        alternatives:
+          - place: aritar
+            via_from_prev: [gangtok]
+          - place: rolep
+            via_from_prev: [gangtok]
+            via_to_next: [aritar]
+      - place: siliguri
+        nights: 0
+  - kind: offbeat
+    summary: A short Gangtok stop, Lachen, then a village stay in the east before Siliguri.
+    stops:
+      - place: siliguri
+        nights: 0
+      - place: gangtok
+        nights: 1
+      - place: lachen
+        nights: 2
+        excursions:
+          - name: Gurudongmar Lake
+            sights: [gurudongmar-lake]
+            notes: [Very early start.]
+      - place: aritar
+        nights: 2
+        via: [gangtok]
+        alternatives:
+          - place: rolep
+            via_from_prev: [gangtok]
+            via_to_next: [aritar]
+      - place: siliguri
+        nights: 0
+constraints:
+  - sikkim-foreigner-permit
+  - north-sikkim-permit
+  - gurudongmar-lake-access
+  - north-sikkim-road
+  - north-sikkim-altitude
+  - nh10-road
+  - monsoon-landslides
+review:
+  status: draft
+  notes:
+    - "Nights are suggested, maintainer to confirm."
+    - "Route file holds no hard facts; leg hours live in link files."
+    - "Excursion hours omitted: schema would require a source, and the hours live in link files."
+sources: []

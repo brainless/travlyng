@@ -1,0 +1,40 @@
+slug: njp-station
+name: New Jalpaiguri Junction (NJP)
+kind: hub
+within: siliguri
+area:
+  district: Jalpaiguri
+  state: West Bengal
+coords:
+  lat: 26.6825
+  lon: 88.4439
+  source: wikipedia-njp
+altitude_m:
+  value: 114
+  source: wikipedia-njp
+tags: [railway, gateway, transport-hub]
+description: >
+  The main railway junction of North Bengal and the usual rail arrival point for the hills.
+  Taxis, auto-rickshaws and app cabs operate outside, and private cabs can be booked for Darjeeling and Gangtok.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit rule checked for this place; none is expected in Siliguri but nothing is sourced.
+  foreign:
+    status: unconfirmed
+    note: No permit rule checked for this place; Sikkim entry rules are in sikkim-foreigner-permit.
+review:
+  status: draft
+  notes:
+    - "Single source (Wikipedia, tertiary). Coordinates and altitude not cross-checked with Indian Railways or survey data."
+    - "Wikipedia lists the station in Siliguri, Jalpaiguri district; the 'area' district follows that. Verify."
+    - "Taxi availability is from Wikipedia only; it does not mention shared jeeps. Jeep stand locations (e.g. Siliguri Tenzing Norgay bus terminus) not researched."
+    - "Only first ~100k characters of the page were read."
+    - "Permits omitted: not checked (no permit applies in Siliguri in practice, but unsourced)."
+    - "Consistency pass: permits unconfirmed for both groups; no source checked a permit rule for this place itself (see earlier notes)."
+sources:
+  - id: wikipedia-njp
+    url: https://en.wikipedia.org/wiki/New_Jalpaiguri_Junction_railway_station
+    title: New Jalpaiguri Junction railway station - Wikipedia
+    checked_on: 2026-12-25

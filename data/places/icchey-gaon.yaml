@@ -1,0 +1,54 @@
+slug: icchey-gaon
+name: Icchey Gaon
+kind: village
+within: null
+area:
+  district: Kalimpong
+  state: West Bengal
+coords:
+  lat: 27.13361
+  lon: 88.57556
+  source: wikipedia-icche-gaon
+altitude_m:
+  value: 1768   # 5,800 ft converted
+  sources: [wikipedia-icche-gaon, north-bengal-tourism, north-bengal-com]
+tags: [village, homestay, birdwatching, kanchenjunga-views, short-treks]
+description: >
+  A hilltop hamlet of homestays above Kalimpong, set among cinchona and pine
+  forest. Visitors come for mountain views, birdwatching and short walks to
+  nearby viewpoints and villages.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit found for the village itself; no official statement either way.
+  foreign:
+    status: unconfirmed
+    note: No permit found for the village itself; no official statement either way.
+review:
+  status: draft
+  notes:
+    - "Permits unconfirmed for both groups: no official source states a rule. Only a tour-operator FAQ (not fetched as a citable page) says no special permission is needed, with government photo ID at check-in. Sikkim permits do not apply as the village is in West Bengal. Please confirm with Kalimpong district tourism."
+    - "Alternate spellings: Icche Gaon (Wikipedia, North Bengal Tourism), Echey Gaon, Ichhe Gaon, Ichche Gaon, Icchegaon (north-bengal.com), Icchye Gaon (Kalimpong district site), Ichhey Gaon. Display name set to Icchey Gaon."
+    - "Coordinates come from Wikipedia only; no second source found. Check on a map."
+    - "Altitude: about 5,800 ft (about 1,768 m) in three sources. Some sites give 5,700 ft or 4,100 ft; treated as outliers and not recorded."
+    - "Distance from Kalimpong quoted as 16 to 18 km by road (district site says 17 km); no travel hours found. The Kalimpong link needs its own research."
+    - "Number of homestays is reported inconsistently (district site says only a few; other sites say many). Not recorded."
+    - "Official district page (kalimpong.gov.in) was used for description and distance only; it gives no altitude or coordinates."
+sources:
+  - id: wikipedia-icche-gaon
+    url: https://en.wikipedia.org/wiki/Icche_Gaon
+    title: Icche Gaon - Wikipedia
+    checked_on: 2026-12-25
+  - id: north-bengal-tourism
+    url: https://northbengaltourism.com/offbeat-destinations/darjeeling/icchey-gaon
+    title: Icchey Gaon - North Bengal Tourism
+    checked_on: 2026-12-25
+  - id: north-bengal-com
+    url: https://north-bengal.com/icche-gaon-kalimpong.php
+    title: Explore Icchegaon - north-bengal.com
+    checked_on: 2026-12-25
+  - id: kalimpong-district
+    url: https://kalimpong.gov.in/tourist-place/icchye-gaon/
+    title: Icchye Gaon - Kalimpong district tourist places
+    checked_on: 2026-12-25

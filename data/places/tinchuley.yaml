@@ -1,0 +1,56 @@
+slug: tinchuley
+name: Tinchuley
+kind: village
+within: null
+area:
+  district: Darjeeling
+  state: West Bengal
+coords:
+  lat: 27.0284
+  lon: 88.3657
+  source: mapsofindia-pin
+altitude_m:
+  min: 1615
+  max: 1829
+  sources: [darjeeling-tourism, northbengaltourism]
+tags: [village, homestay, tea-garden, forest, mountain-views, quiet]
+description: >
+  A small hamlet a few kilometres above Takdah, set among tea gardens and forest.
+  Lodging is mostly family-run homestays, and it suits slow stays and short walks
+  with views toward the high Himalaya on clear days.
+constraints: []
+permits:
+  indian:
+    status: not-required
+    source: travelsetu-faq
+    note: A travel FAQ says no special permit is needed. Not an official source.
+  foreign:
+    status: unconfirmed
+    note: Sources disagree on whether foreign nationals need FRO registration or an MHA restricted-area permit for the Darjeeling hills.
+review:
+  status: draft
+  notes:
+    - "Altitude range converted from feet: the two cited pages give about 5,800 ft (about 1,768 m); other travel sites give 5,300 to 6,000 ft (1,615 to 1,829 m), so the range is recorded. No official or survey source found."
+    - "Coordinates disagree: India Post PIN 734222 listing gives 27.0284, 88.3657 (used); another directory gives 26.8974, 88.2326, which looks too far south-west. A third source gives only latitude 27.0521. Please check on a map."
+    - "Coordinates and altitude both rest on tourism or directory sites; no second independent source for the used coordinates."
+    - "Foreign-visitor permit is unconfirmed: a travel FAQ says foreigners might need FRO registration in parts of Darjeeling district; a tour operator page contradicts itself on an MHA restricted-area permit. No official source found. Check with the Darjeeling District Magistrate or MHA."
+    - "Indian-visitor not-required rests on a travel FAQ only, not an official source."
+    - "Homestays exist (named on darjeeling-tourism.com: Gurung's Guesthouse, Abiraj Homestay, Tinchulay Rai Resort), and northbengaltourism.com says homestays are the only lodging. Rates and availability not recorded; they may be outdated."
+    - "northbengaltourism.com reports about 32 km / 1.5 h by car from Darjeeling; not recorded here, belongs in link files."
+sources:
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_000120.htm
+    title: Tinchuley - Visit & Stay (darjeeling-tourism.com)
+    checked_on: 2026-12-25
+  - id: northbengaltourism
+    url: https://northbengaltourism.com/tinchuley
+    title: Tinchuley (northbengaltourism.com)
+    checked_on: 2026-12-25
+  - id: mapsofindia-pin
+    url: https://www.mapsofindia.com/pincode/india/west-bengal/darjeeling/tinchuley.html
+    title: Tinchuley pin code, Darjeeling (Maps of India)
+    checked_on: 2026-12-25
+  - id: travelsetu-faq
+    url: https://travelsetu.com/guide/tinchuley-village-tourism/tinchuley-village-faqs
+    title: Tinchuley village FAQs (Travelsetu)
+    checked_on: 2026-12-25

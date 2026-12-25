@@ -1,0 +1,45 @@
+slug: darjeeling--tinchuley
+name: Darjeeling to Tinchuley
+places: [darjeeling, tinchuley]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 1.5, max: 2}
+    source: himalayanwheels
+  - mode: own-vehicle
+    hours: {min: 1.5, max: 2}
+    source: darjeeling-tourism
+notes:
+  - Direct service is by reserved taxi or own vehicle. No direct shared jeep or bus is reported.
+  - A reported alternative is a bus or shared jeep from Darjeeling to Takdah, then a short private taxi (about 3 km) to Tinchuley. No hours are given for that route; see the darjeeling--takdah and takdah--tinchuley links.
+  - Hours are assumed the same in both directions.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No official source found; the Tinchuley place file records a travel FAQ saying no permit is needed.
+  foreign:
+    status: unconfirmed
+    note: Sources disagree on FRO registration or a restricted-area permit for the Darjeeling hills.
+review:
+  status: draft
+  notes:
+    - "Sources agree on a private car or taxi taking about 1.5 to 2 hours: darjeeling-tourism and northbengaltourism say about 1.5 h; himalayanwheels says about 2 h. Range recorded."
+    - "Distance reported inconsistently (26 km or 32 km); not recorded, as links carry no distances."
+    - "himalayanwheels is a taxi-booking site and says shared taxis or buses do not run Darjeeling to Tinchuley. Treat as commercial and cross-check locally."
+    - "The Takdah route (bus in the afternoon, or shared jeep from the Chowk Bazaar stand with no fixed time, mostly until about 3 pm) comes from darjeeling-tourism and rests on older reader comments (a 2014 fare is mentioned). Hours for it are missing, left unrecorded."
+    - "Hours are from Darjeeling town, not NJP or Bagdogra."
+    - "Permits for both groups are unconfirmed: no official source found. The Indian not-required answer in tinchuley.yaml rests on a travel FAQ only. Check with the Darjeeling District Magistrate."
+    - "Usually travellers go via Takdah (the places are adjacent); if the maintainer wants that modelled, use the darjeeling--takdah and takdah--tinchuley links."
+sources:
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_000120.htm
+    title: Tinchuley - Visit & Stay (darjeeling-tourism.com)
+    checked_on: 2026-12-25
+  - id: northbengaltourism
+    url: https://northbengaltourism.com/tinchuley
+    title: Tinchuley (northbengaltourism.com)
+    checked_on: 2026-12-25
+  - id: himalayanwheels
+    url: https://himalayanwheels.com/darjeeling-to-tinchuley-taxi
+    title: Darjeeling to Tinchuley taxi (Himalayan Wheels)
+    checked_on: 2026-12-25

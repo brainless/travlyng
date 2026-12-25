@@ -1,0 +1,86 @@
+slug: north-sikkim-altitude
+name: North Sikkim altitude
+type: altitude
+summary: >
+  The Lachen to Gurudongmar day trip climbs from roughly 2,700 m to over 5,000 m in a few hours,
+  so altitude sickness is a real risk. Spend a night in Lachen first, keep time at the lake short
+  and check with a doctor beforehand if you have heart or lung conditions.
+applies_to:
+  places: [lachen, gurudongmar-lake]
+  links: [gurudongmar-lake--lachen]
+  routes: [siliguri-gangtok-lachen]
+reported_on: 2026-12-25
+altitude_m:
+  lachen:
+    min: 2600
+    max: 2900
+    sources: [wikipedia-lachen]
+  gurudongmar_lake:
+    min: 5154
+    max: 5430
+    sources: [wikipedia-gurudongmar, outlook-gurudongmar]
+advice:
+  acclimatise:
+    value: >
+      Sleep a night in Lachen before the lake rather than driving up from Gangtok in one go.
+      General medical guidance: avoid going from low altitude straight to a sleeping altitude
+      above about 2,750 m in one day, and above 3,000 m raise the sleeping altitude by no more than
+      about 500 m a night with an extra night per 1,000 m gained. A day trip that returns to a lower
+      sleeping altitude the same evening is much easier on the body than staying high overnight.
+    sources: [cdc-yellow-book, nhs-altitude, outlook-gurudongmar]
+  time_at_lake:
+    value: Keep time at the lake short (travel guides suggest about an hour). Start very early; entry is reported to stop late morning.
+    sources: [outlook-gurudongmar]
+  symptoms_and_descent:
+    value: >
+      Headache, nausea, dizziness, tiredness and poor sleep usually start 6 to 10 hours after
+      arriving high. Go down if symptoms worsen or do not improve after a day, and descend at once
+      and seek help for confusion, loss of balance, breathlessness at rest, a frothy or bloody cough,
+      or blue or grey lips.
+    sources: [nhs-altitude]
+  children:
+    value: Children are about as susceptible to altitude illness as adults. Young children may only show vague signs such as poor appetite or fussiness.
+    sources: [cdc-yellow-book]
+  elderly:
+    value: Age alone does not add much risk (over 50 is slightly lower risk), but fitness and any health conditions matter.
+    sources: [cdc-yellow-book]
+  heart_lung:
+    value: >
+      Well-controlled asthma, mild COPD and controlled hypertension usually add no extra risk.
+      Stable angina, moderate COPD and compensated heart failure need caution. Unstable angina,
+      severe COPD, decompensated heart failure and recent heart attack or stroke are listed as
+      contraindications. See a doctor experienced in high-altitude medicine before going.
+    sources: [cdc-yellow-book]
+  medication:
+    value: Ask a doctor or travel clinic about preventive medicine before the trip; do not self-prescribe.
+    sources: [nhs-altitude, outlook-gurudongmar]
+review:
+  status: draft
+  notes:
+    - "No official Sikkim Tourism or government altitude advisory found; official Sikkim/India tourism pages (rural.tourism.gov.in, ffo.gov.in) could not be fetched. Advice rests on CDC and NHS general guidance plus one travel article."
+    - "Lachen altitude disagrees: Wikipedia gives 2,600 m (infobox) and 2,900 m (text); travel guides give about 8,800 to 9,000 ft (about 2,700 m). Range recorded; the guide figures were seen only in search snippets, not fetched."
+    - "Gurudongmar altitude disagrees: 5,430 m (17,800 ft, attributed to Government of Sikkim) vs 5,154 m (Wikipedia infobox) and terrain maps under 5,150 m. Range recorded."
+    - "The 'about an hour at the lake' figure comes from a travel guide seen in a search snippet, not fetched or official; Outlook Traveller (fetched) gives no duration, only an early-start and late-morning entry cutoff."
+    - "Altitude fields in this file use named sub-blocks (lachen, gurudongmar_lake) and advice is a map, extending the README's single altitude_m/advice example; Epic 002 may need to settle the shape."
+    - "CDC page is general travel medicine, not specific to Sikkim. Intermediate stop altitudes (e.g. Thangu) not recorded: no fetched source."
+sources:
+  - id: cdc-yellow-book
+    url: https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html
+    title: CDC Yellow Book - High-Altitude Travel and Altitude Illness
+    checked_on: 2026-12-25
+  - id: nhs-altitude
+    url: https://www.nhs.uk/conditions/altitude-sickness/
+    title: NHS - Altitude sickness
+    checked_on: 2026-12-25
+  - id: outlook-gurudongmar
+    url: https://www.outlooktraveller.com/destinations/india/all-you-need-to-know-about-sikkims-gurudongmar-lake
+    title: Outlook Traveller - All You Need To Know About Sikkim's Gurudongmar Lake (updated 12 Jul 2023)
+    checked_on: 2026-12-25
+  - id: wikipedia-gurudongmar
+    url: https://en.wikipedia.org/wiki/Gurudongmar_Lake
+    title: Wikipedia - Gurudongmar Lake
+    checked_on: 2026-12-25
+  - id: wikipedia-lachen
+    url: https://en.wikipedia.org/wiki/Lachen,_Sikkim
+    title: Wikipedia - Lachen, Sikkim
+    checked_on: 2026-12-25

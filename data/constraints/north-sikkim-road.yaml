@@ -1,0 +1,113 @@
+slug: north-sikkim-road
+name: North Sikkim road (Gangtok to Lachen and Gurudongmar)
+type: road-condition
+summary: >
+  The Gangtok–Mangan–Chungthang–Lachen road reopened to tourists in March 2026
+  after the Oct 2023 flood, was cut again at Taram Chu on 5 Apr 2026, and was
+  reopened on 29 Aug 2026. Light tourist vehicles are open with a 4 PM Toong
+  check-post deadline; Gurudongmar is often shut by snow from December.
+applies_to:
+  places: [lachen, gurudongmar-lake]
+  links: [gangtok--lachen, gurudongmar-lake--lachen]
+  routes: [siliguri-gangtok-lachen]
+reported_on: 2026-12-24
+status:
+  value: open-with-restrictions
+  detail: >
+    Open to light tourist vehicles. Toong check post must be crossed by 4 PM in
+    both directions (Mangan order of 10 Sep 2026, until further orders).
+    Single-lane Bailey bridge at Taram Chu with load limit. Snow can close
+    Lachen–Thangu–Gurudongmar without notice from Dec.
+  sources: [dwd-gurudongmar, devdiscourse-sep2026]
+as_of: 2026-12-14
+history:
+  - date: 2023-10
+    event: >
+      South Lhonak glacial lake flood washed away bridges and roads around
+      Chungthang; Lachen belt cut off for months and permits suspended.
+    source: eastmojo-mar2026
+  - date: 2025-05
+    event: >
+      North Sikkim tourism shut since May 2025 after floods and landslides.
+      Lachung, Yumthang and Zero Point reopened 8 Sep 2025; Lachen stayed closed.
+    source: newsonair-sep2025
+  - date: 2026-01-27
+    event: >
+      Toong–Naga road reopened; Lachen still closed pending a bridge over
+      Taram Chu.
+    source: indiatodayne-jan2026
+  - date: 2026-02-26
+    event: >
+      400-foot Bailey bridge over Taram Chu inaugurated, restoring the
+      Chungthang–Lachen road for regulated one-vehicle-at-a-time traffic.
+    source: eastmojo-apr2026
+  - date: 2026-03-09
+    event: Mangan district resumed tourist permits for Lachen and Gurudongmar.
+    source: indiatodayne-mar2026
+  - date: 2026-04-05
+    event: >
+      Approach road beside the Taram Chu bridge collapsed; Lachen cut off and
+      over 1,000 tourists stranded, evacuated by 9 Apr via an Army footbridge.
+    source: eastmojo-apr2026
+  - date: 2026-08-29
+    event: Taram Chu section reopened after about four months of repairs.
+    sources: [devdiscourse-sep2026, dwd-gurudongmar]
+  - date: 2026-09-10
+    event: >
+      Traffic order: light and tourist vehicles must pass Toong check post by
+      4 PM both ways, until further orders.
+    sources: [devdiscourse-sep2026, dwd-gurudongmar]
+  - date: 2026-11-24
+    event: >
+      Bulletin reported by a travel blog: Chungthang–Lachen clear for light
+      vehicles only; Lachen–Thangu and Thangu–Gurudongmar clear.
+    source: dwd-gurudongmar
+  - date: 2026-12-14
+    event: Fresh snowfall reported in Lachen and Lachung.
+    source: dwd-gurudongmar
+permit_resumption:
+  value: >
+    Permits for Lachen and Gurudongmar resumed from 9 Mar 2026 via Mangan
+    collectorate or authorised operators. No later notice of suspension found,
+    but winter permits for Gurudongmar are often not issued.
+  sources: [indiatodayne-mar2026, dwd-gurudongmar]
+review:
+  status: draft
+  notes:
+    - "No official Mangan/Sikkim government notice was found for 2026; evidence is news reports and one travel blog (dwd-gurudongmar)."
+    - "Latest evidence is 14 Dec 2026 (snowfall) via a blog updated 24 Dec 2026; I did not confirm whether Gurudongmar is open now. Winter often closes the lake and stops permits."
+    - "Reopening date of Taram Chu: 29 Aug 2026 (blog, devdiscourse) vs 31 Aug for local movement (setmytrip, not cited, undated updates)."
+    - "Stranded counts after 5 Apr breach vary between reports (about 1,000 to 1,500); not recorded as a hard fact."
+    - "Sources conflict on whether permit issuing was fully running on 9 Mar 2026: the Lachen hotel association hoped the Tourism Department would 'start issuing soon'."
+    - "Pre-2026 closures (2024, 2025 landslides) were not individually researched beyond the Sep 2025 reopening report. Mid-2025 Lachen reopening date unconfirmed."
+    - "Permit rules for foreign visitors are in north-sikkim-permit; blogs say Gurudongmar is Indians only but this was not confirmed officially."
+    - "Reading of the Sep 2025 newsonair page and the Mar 2026 report was via summaries; maintainer may want to re-read."
+sources:
+  - id: indiatodayne-mar2026
+    url: https://www.indiatodayne.in/sikkim/story/permits-for-tourists-to-visit-north-sikkims-lachen-gurudongmar-lake-to-resume-from-march-9-1356421-2026-03-08
+    title: Permits for tourists to visit North Sikkim's Lachen, Gurudongmar Lake to resume from March 9
+    checked_on: 2026-12-25
+  - id: eastmojo-mar2026
+    url: https://eastmojo.com/sikkim/2026/03/09/sikkim-gurudongmar-lake-tourism-resumes-after-887-days-since-glof/
+    title: Gurudongmar Lake tourism resumes after 887 days since GLOF
+    checked_on: 2026-12-25
+  - id: eastmojo-apr2026
+    url: https://eastmojo.com/sikkim/2026/04/09/north-sikkim-landslide-tourists-evacuated-after-five-days/
+    title: North Sikkim landslide, tourists evacuated after five days
+    checked_on: 2026-12-25
+  - id: indiatodayne-jan2026
+    url: https://www.indiatodayne.in/sikkim/story/north-sikkim-tourism-back-on-track-as-key-road-reopens-rehabilitation-enters-next-phase-1337011-2026-01-27
+    title: North Sikkim tourism back on track as key road reopens
+    checked_on: 2026-12-25
+  - id: newsonair-sep2025
+    url: https://www.newsonair.gov.in/tourism-in-north-sikkim-to-resume-tomorrow-after-four-month-closure
+    title: Tourism in North Sikkim to resume tomorrow after four-month closure
+    checked_on: 2026-12-25
+  - id: devdiscourse-sep2026
+    url: https://www.devdiscourse.com/article/headlines/3975788-safe-travels-sikkims-lachen-reopens-with-new-timings
+    title: Safe Travels, Sikkim's Lachen Reopens with New Timings
+    checked_on: 2026-12-25
+  - id: dwd-gurudongmar
+    url: https://discoverwithdheeraj.com/gurudongmar-lake-chopta-valley/
+    title: Gurudongmar Lake travel guide (travel blog, updated 24 Dec 2026)
+    checked_on: 2026-12-25

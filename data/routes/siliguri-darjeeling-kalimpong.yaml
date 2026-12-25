@@ -1,0 +1,82 @@
+slug: siliguri-darjeeling-kalimpong
+name: Siliguri, Darjeeling, Kalimpong
+start: siliguri
+end: siliguri
+summary: >
+  A loop from the plains through the Darjeeling and Kalimpong hills and back to Siliguri.
+  The off-beat variant swaps the two towns for quiet village stays.
+variants:
+  - kind: standard
+    summary: Two nights each in Darjeeling and Kalimpong, with village stays offered as swaps.
+    stops:
+      - place: siliguri
+        nights: 0
+      - place: darjeeling
+        nights: 2
+        alternatives:
+          - takdah
+          - place: lamahatta
+            via_from_prev: [darjeeling]
+          - place: tinchuley
+            via_from_prev: [takdah]
+            via_to_next: [takdah]
+          - sittong
+        excursions:
+          - name: Sunrise at Tiger Hill
+            sights: [tiger-hill]
+            notes: [Early start before dawn.]
+      - place: kalimpong
+        nights: 2
+        alternatives:
+          - place: lava
+            via_from_prev: [kalimpong]
+          - place: icchey-gaon
+            via_from_prev: [kalimpong]
+            via_to_next: [kalimpong]
+          - place: sillery-gaon
+            via_from_prev: [kalimpong]
+            via_to_next: [kalimpong]
+          - place: rishyap
+            via_from_prev: [kalimpong, lava]
+            via_to_next: [lava]
+      - place: siliguri
+        nights: 0
+  - kind: offbeat
+    summary: Village stays near Darjeeling and Kalimpong instead of the towns.
+    stops:
+      - place: siliguri
+        nights: 0
+      - place: takdah
+        nights: 2
+        alternatives:
+          - place: lamahatta
+            via_from_prev: [darjeeling]
+            via_to_next: [kalimpong]
+          - place: tinchuley
+            via_from_prev: [takdah]
+            via_to_next: [takdah, kalimpong]
+          - place: sittong
+            via_to_next: [kalimpong]
+      - place: lava
+        nights: 2
+        via: [kalimpong]
+        alternatives:
+          - place: rishyap
+            via_from_prev: [kalimpong]
+            via_to_next: [lava]
+          - place: icchey-gaon
+            via_from_prev: [kalimpong]
+            via_to_next: [kalimpong]
+          - place: sillery-gaon
+            via_from_prev: [kalimpong]
+            via_to_next: [kalimpong]
+      - place: siliguri
+        nights: 0
+constraints: [monsoon-landslides]
+review:
+  status: draft
+  notes:
+    - "Nights are suggested, maintainer to confirm."
+    - "Route file holds no hard facts; leg hours live in link files."
+    - "Excursion hours omitted: schema would require a source, and the hours live in the darjeeling--tiger-hill link."
+sources: []

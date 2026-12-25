@@ -1,0 +1,48 @@
+slug: aritar--rolep
+name: Aritar to Rolep
+places: [aritar, rolep]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 0.67, max: 0.67}
+    source: tripoto-silky-silk-route
+notes:
+  - Travellers usually drive via Rongli Bazar, then turn off towards Rolep; there is no known direct shared-jeep service on this leg.
+  - Same hours assumed in both directions.
+constraints: [sikkim-foreigner-permit, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: Aritar is listed as permit-free for Indians and the Silk Route PAP applies beyond Lingtam, but no source covers Rolep or the Rongli stretch. One blog reports an entry pass (ID copy and photo) at Rishi Khola on the way to Rolep.
+    source: dheeraj-permit-guide
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    source: india-today-ne
+    note: Foreign nationals need the online permit to enter Sikkim; no separate Aritar-Rolep permit found.
+review:
+  status: draft
+  notes:
+    - "Hours rest on one blog (Tripoto, undated, driver pre-booked): 'From Aritar, Rolep is a 40 mins drive'. A homestay site claim of ~40 min was the brief's lead; no second source found. Other sources only give Siliguri/NJP to Rolep (about 5 h, riddhimart) and Gangtok to Rolep (about 4 h), not Aritar to Rolep. 40 minutes looks short if the route really goes via Rongli Bazar; treat as weak."
+    - "Hours recorded as a single value (0.67 = 40 min); no range available."
+    - "Shared jeep: a homestay listing reportedly quotes shared cars Siliguri-Rongli and Rongli-Rolep (fare ~150 INR per head), seen only in a search snippet and not fetched. So Aritar to Rolep by shared jeep likely means a change at Rongli; not recorded as a mode."
+    - "Indian permit unconfirmed: dheeraj-permit-guide (updated 18 Dec 2026, last verified Sep 2026) says Aritar needs no permit for Indians, Silk Route PAPs are issued at Rongli district tourism office with the gate at Lingtam, and it does not mention Rolep. Tripoto (undated, older) mentions an entry pass at Rishi Khola with ID photocopies and photos on the way to Rolep. Riddhimart tour page says its driver collects photo IDs and spends about an hour arranging a Silk Route permit, but does not say which permit or where. Need an official Sikkim Tourism or Rongli source; ask a Rolep homestay."
+    - "Foreign status rests on a news report (India Today NE, 2026-01-08), not an official page; see sikkim-foreigner-permit."
+    - "Road status for this leg not found; landslide closures in Darjeeling/Kalimpong/East Sikkim in Oct 2025 are in monsoon-landslides. Check recent road conditions with homestays."
+    - "Times quoted by sources elsewhere are from NJP/Siliguri or Gangtok; none of those are used here."
+sources:
+  - id: tripoto-silky-silk-route
+    url: https://www.tripoto.com/sikkim/trips/silky-silk-route-597f7782a2c6a
+    title: Tripoto - Silky Silk Route
+    checked_on: 2026-12-25
+  - id: riddhimart-silk-route
+    url: https://www.riddhimart.com/travel-blogs/silk-route-tour-package-for-2-nights-3-days/28
+    title: Riddhimart - Silk Route tour package, 2 nights 3 days
+    checked_on: 2026-12-25
+  - id: dheeraj-permit-guide
+    url: https://discoverwithdheeraj.com/sikkim-permits-rap-pap-ilp-guide/
+    title: Sikkim permits (RAP, PAP, ILP) guide
+    checked_on: 2026-12-25
+  - id: india-today-ne
+    url: https://www.indiatodayne.in/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance
+    checked_on: 2026-12-25

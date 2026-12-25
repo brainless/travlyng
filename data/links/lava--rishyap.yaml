@@ -1,0 +1,50 @@
+slug: lava--rishyap
+name: Lava to Rishyap
+places: [lava, rishyap]
+modes:
+  - mode: shared-jeep
+    hours: {min: 0.6, max: 0.6}
+    source: darjeeling-tourism
+  - mode: reserved-taxi
+    hours: {min: 0.6, max: 0.6}
+    source: darjeeling-tourism
+  - mode: own-vehicle
+    hours: {min: 0.6, max: 0.6}
+    source: darjeeling-tourism
+  - mode: trek
+    hours: {min: 1.5, max: 3}
+    sources: [east-himalaya, darjeeling-tourism]
+notes:
+  - Rough gravel road of about 10 to 12 km (a shorter forest road of about 5 km is also reported). A jeep-type vehicle is advised. Same hours assumed in both directions for the road.
+  - The old forest trail is about 4 to 5 km and mostly uphill from Lava. Downhill (Rishyap to Lava) is quicker.
+  - Travellers normally reach Lava first, from Kalimpong, and then continue to Rishyap.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: Neither page about this stretch mentions a permit. Neora Valley National Park entry is a separate forest permission and it is unclear whether this road or trail falls under it.
+  foreign:
+    status: unconfirmed
+    note: Same as Indian visitors. No official source found.
+review:
+  status: draft
+  notes:
+    - "Road time of about 35 minutes comes from one source (darjeeling-tourism.com, undated, fare data March 2022), described from the Rishyap side. Stored as 0.6 h for all road modes. No separate time for shared jeep vs taxi; shared jeeps are said to be run by local syndicates (frequency unknown)."
+    - "Trek time disagrees: east-himalaya.com says about 1.5 to 2 h; darjeeling-tourism.com says about 3 h uphill and about 2.5 h downhill. Range 1.5 to 3 recorded."
+    - "Distance and route disagree (10 km, 11 km or 12 km by road; 4 or 5 km on foot or by forest road). Distances are not stored per the data rules. east-himalaya.com says the main road runs 7 km towards Kalimpong and then turns off; the forest road is said to be motorable but with changing conditions. Check locally which road is usable."
+    - "Road condition is reported as steep, bumpy and broken in places, worse after the monsoon. No dated closure report found for this stretch; evidence is undated. Not linked to monsoon-landslides because no source ties it to that constraint."
+    - "Permits unconfirmed for both groups: no fetched page states a rule for this stretch. The Neora Valley park permission is not yet a constraint file, so no constraint slug is set. See notes on places/lava.yaml and places/rishyap.yaml."
+    - "Times are for the Lava to Rishyap leg only. Times from Kalimpong to Lava are on a separate link file."
+sources:
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_000176.htm
+    title: Tour of Rishyap or Rishop
+    checked_on: 2026-12-25
+  - id: east-himalaya
+    url: https://www.east-himalaya.com/rishop.php
+    title: Rishop - East Himalaya
+    checked_on: 2026-12-25
+  - id: riddhimart
+    url: https://www.riddhimart.com/rishop-lava-lolegaon-kalimpong
+    title: Rishop, Lava, Lolegaon, Kalimpong - Riddhimart
+    checked_on: 2026-12-25

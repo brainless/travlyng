@@ -1,0 +1,54 @@
+slug: sillery-gaon
+name: Sillery Gaon
+kind: village
+within: null
+area:
+  district: Kalimpong
+  state: West Bengal
+coords:
+  lat: 27.14
+  lon: 88.58
+  source: wikipedia-sillery-gaon
+altitude_m:
+  value: 1830
+  source: darjeeling-tourism-sillery
+tags: [village, homestay, lepcha, viewpoint, kanchenjunga-views, offbeat]
+description: >
+  A quiet Lepcha village in forested hills above Pedong, with old wooden houses, prayer flags and homestays.
+  Known for Kanchenjunga views and short walks to a nearby viewpoint and monastery.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: Village is in West Bengal (Kalimpong district); no permit expected but no source states it.
+  foreign:
+    status: unconfirmed
+    note: Village is in West Bengal (Kalimpong district); no permit expected but no source states it.
+review:
+  status: draft
+  notes:
+    - "Permits unconfirmed for both groups: none of the fetched pages mention permits. Likely not-required (West Bengal side, not near a restricted border area per sources), but needs an official source."
+    - "Altitude: all sources say about 6,000 ft; 1,830 m is a conversion of that rounded figure by darjeeling-tourism.com. Treat as approximate. Incredible India page gives no altitude."
+    - "Coordinates only from Wikipedia and rounded to 0.01 deg (27 08 N, 88 35 E); no second source found. Check on a map."
+    - "Spellings seen: Sillery Gaon (most sources, used here), SilleryGaon / Sillerygaon (naturewings), Sillari Gaon (alias on naturewings), Sillerigaon (Wikipedia citation title), 'Silary' not seen."
+    - "Distance from Pedong disagrees: 6 km / about 0.5 h (naturewings), about 4.7 km uphill from a junction 3 km before Pedong (darjeeling-tourism). Distance from Kalimpong: 25 km about 1 h (naturewings), 23 km over 1 h (darjeeling-tourism). Not recorded as link hours here; for the link file."
+    - "Pedong altitude also varies between sources (about 4,000-5,000 ft); not needed here."
+    - "Incredible India lists Zuluk and Aritar as day trips; Zuluk is out of scope for the sample."
+    - "Homestay and amenity details not researched; sources are tourism/promotional pages only."
+sources:
+  - id: wikipedia-sillery-gaon
+    url: https://en.wikipedia.org/wiki/Sillery_Gaon
+    title: Sillery Gaon - Wikipedia
+    checked_on: 2026-12-25
+  - id: darjeeling-tourism-sillery
+    url: https://www.darjeeling-tourism.com/darj_0001fe.htm
+    title: Tour Of Sillery Gaon - darjeeling-tourism.com
+    checked_on: 2026-12-25
+  - id: naturewings-sillery
+    url: https://naturewings.com/destinations/sillerygaon
+    title: Sillery Gaon - NatureWings
+    checked_on: 2026-12-25
+  - id: incredible-india-sillery
+    url: https://incredibleindia.gov.in/en/west-bengal/kalimpong/sillery-gaon
+    title: Sillery Gaon, Kalimpong - Incredible India
+    checked_on: 2026-12-25

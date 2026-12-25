@@ -1,0 +1,48 @@
+slug: siliguri--takdah
+name: Siliguri to Takdah
+places: [siliguri, takdah]
+modes:
+  - mode: shared-jeep
+    hours: null
+    source: swarnab-takdah
+  - mode: reserved-taxi
+    hours: {min: 2, max: 3}
+    source: darjeeling-tourism-takdah
+  - mode: own-vehicle
+    hours: {min: 2, max: 3}
+    source: darjeeling-tourism-takdah
+notes:
+  - Direct from Siliguri, NJP or Bagdogra, not via Darjeeling. The usual road is Sevoke Road (NH10) through Rambi Bazaar and Teesta Bazaar, then a climbing side road through Bara Mangwa and Chota Mangwa.
+  - Via Darjeeling is possible but longer; Darjeeling to Takdah is about 1.3 hours by car, with afternoon buses and no shared taxi.
+  - Shared jeeps leave from Sevoke Road in Siliguri and are infrequent; one source says they usually stop by about 2:30 pm. There is no shared jeep from NJP, so get to Siliguri first.
+  - Same hours assumed in both directions.
+constraints: [nh10-road, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit mentioned by any source for this route; no official rule found.
+  foreign:
+    status: unconfirmed
+    note: No official source found; Takdah is in West Bengal (Darjeeling district), not Sikkim.
+review:
+  status: draft
+  notes:
+    - "Hours are for Siliguri/NJP/Bagdogra roughly alike: darjeeling-tourism says about 2.5 h by car from NJP/Bagdogra (about 52 km from Siliguri town, about 60 km from NJP); swarnab-takdah says 2-3 h from NJP, Bagdogra, Siliguri bus stand or Darjeeling. Distances differ (52/60/64/75 km across sources); not stored."
+    - "No source gives a separate shared-jeep journey time. Shared-jeep hours reuse the car range (upper end) and are an assumption; check locally. Wait time at the stand is extra and can be long."
+    - "Both travel pages are old (darjeeling-tourism fares from 2017-2018 reader comments; taleof2backpackers last updated Oct 2016). Fares not stored."
+    - "Permits unconfirmed for both groups: no official West Bengal or MHA source found. Maintainer to check."
+    - "Road status: a search snippet mentioned an older landslide near Tindharia and flooding on NH10 between Teesta Bazaar and Kalijhora, undated and unfetched, so not cited. See nh10-road for current NH10 status (reported 2026-11-21, applies to Sevoke-Rangpo; this link uses only the lower NH10 stretch to Teesta Bazaar). Road to Takdah itself reported in poor condition by Wikipedia (undated)."
+    - "Consistency pass: shared-jeep hours set to null; they reused the car range and no source gives a separate shared-jeep time. Mode kept."
+sources:
+  - id: darjeeling-tourism-takdah
+    url: https://www.darjeeling-tourism.com/darj_00011f.htm
+    title: Darjeeling & Sikkim Travel Guide (Takdah)
+    checked_on: 2026-12-25
+  - id: swarnab-takdah
+    url: https://swarnabdutta.com/takdah-darjeeling-west-bengal
+    title: Takdah, Darjeeling, West Bengal
+    checked_on: 2026-12-25
+  - id: taleof2-takdah
+    url: https://taleof2backpackers.com/takdah/
+    title: Takdah - How to Reach, Where to Stay and Why to Visit
+    checked_on: 2026-12-25

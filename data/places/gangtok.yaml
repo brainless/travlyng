@@ -1,0 +1,52 @@
+slug: gangtok
+name: Gangtok
+kind: town
+within: null
+area:
+  district: Gangtok
+  state: Sikkim
+coords:
+  lat: 27.33
+  lon: 88.62
+  sources: [wikipedia-gangtok, wikivoyage-gangtok]
+altitude_m:
+  value: 1650
+  source: wikipedia-gangtok
+tags: [capital, hill-town, monasteries, markets, gateway]
+description: >
+  The hilly capital of Sikkim and its main town for visitors, with monasteries, markets and viewpoints.
+  A natural stop between the plains and the higher parts of the state.
+constraints: [sikkim-foreigner-permit, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit is expected for the town itself, but no source found that says so.
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    source: indiatodayne-permit
+    note: Foreign nationals need a permit to enter Sikkim, now applied for online only (reported Jan 2026).
+review:
+  status: draft
+  notes:
+    - "Indian-visitor permit status unconfirmed: no fetched source states whether Gangtok town needs none. Likely not-required; maintainer to confirm or supply a source."
+    - "Foreign permit: India Today NE (8 Jan 2026) reports physical PAP/RAP ended and online application via e-FRRO/IVFRT only. The article is unclear on whether to apply before or after arriving in India; see the sikkim-foreigner-permit constraint. Not an official page; an official Sikkim Tourism source is still wanted."
+    - "Altitude 1650 m comes from Wikipedia only. Other sources seen in search snippets range from about 1437 to 1800 m; not fetched, so not recorded. Wikivoyage gives no altitude for the town."
+    - "Coordinates (27.33 N, 88.62 E) agree between Wikipedia and Wikivoyage; both approximate town-centre values."
+    - "District: Wikipedia says the district was renamed Gangtok (from East Sikkim) in 2021, when Pakyong district was split off."
+    - "Gangtok's role as the base for arranging North Sikkim tours and permits is not stated in any fetched source, so it is left out of the description. Needs a source if we want to say it."
+    - "Monsoon landslides: Wikivoyage only mentions the main highway being closed by frequent landslides, without naming the monsoon. Constraint file should carry the proper source."
+    - "gangtok.nic.in could not be reached (DNS failure), so no district-administration source."
+sources:
+  - id: wikipedia-gangtok
+    url: https://en.wikipedia.org/wiki/Gangtok
+    title: Gangtok - Wikipedia
+    checked_on: 2026-12-25
+  - id: wikivoyage-gangtok
+    url: https://en.wikivoyage.org/wiki/Gangtok
+    title: Gangtok - Wikivoyage
+    checked_on: 2026-12-25
+  - id: indiatodayne-permit
+    url: https://www.indiatodayne.in/amp/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance - India Today NE
+    checked_on: 2026-12-25

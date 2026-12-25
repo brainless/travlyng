@@ -1,0 +1,40 @@
+slug: siliguri
+name: Siliguri
+kind: hub
+within: null
+area:
+  district: Darjeeling and Jalpaiguri (city spans both)
+  state: West Bengal
+coords:
+  lat: 26.71
+  lon: 88.43
+  source: wikipedia-siliguri
+altitude_m:
+  value: 122
+  source: wikipedia-siliguri
+tags: [hub, plains, gateway, transport]
+description: >
+  A busy plains city at the foot of the hills and the usual starting point for Darjeeling, Kalimpong and Sikkim.
+  Travellers arrive by train at New Jalpaiguri or by air at Bagdogra, then move on by road from the city's bus terminals.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit is expected for the city itself, but no source found.
+  foreign:
+    status: unconfirmed
+    note: No permit is expected for the city itself, but no source found.
+review:
+  status: draft
+  notes:
+    - "Permits unconfirmed for both groups: no source found that explicitly says none is needed in Siliguri. Likely not-required; maintainer to confirm or supply source."
+    - "Altitude is a city average (122 m; range 114-140 m per Wikipedia), single source only."
+    - "Coordinates are approximate city-centre values from Wikipedia (26 43 N, 88 26 E)."
+    - "Shared jeep/taxi stands not described here: only seen in search snippets of darjeeling-tourism.com (Darjeeling and Kalimpong jeeps near Tenzing Norgay terminus), not fetched, so left out. Needs a fetched source."
+    - "Wikipedia names Tenzing Norgay Bus Terminus as main bus terminus and the SNT terminus on Hill Cart Road (Sikkim buses). Stand locations and operations may have changed; verify before publishing."
+    - "Single non-official source (Wikipedia); official West Bengal / tourism source still wanted."
+sources:
+  - id: wikipedia-siliguri
+    url: https://en.wikipedia.org/wiki/Siliguri
+    title: Siliguri - Wikipedia
+    checked_on: 2026-12-25

@@ -1,0 +1,51 @@
+slug: darjeeling--kalimpong
+name: Darjeeling to Kalimpong
+places: [darjeeling, kalimpong]
+modes:
+  - mode: shared-jeep
+    hours: {min: 2, max: 3}
+    sources: [holidify, darjeeling-tourism]
+  - mode: reserved-taxi
+    hours: {min: 2, max: 2.5}
+    sources: [easeindiatrip, darjeeling-tourism]
+  - mode: own-vehicle
+    hours: {min: 2.5, max: 3}
+    source: easeindiatrip
+  - mode: bus
+    hours: {min: 3, max: 4}
+    source: easeindiatrip
+notes:
+  - Usual road drops from Ghum/Jorebungalow along the Peshok road, crosses the Teesta at Teesta Bazar and climbs to Kalimpong. A longer alternative via Melli and Nayabazaar exists.
+  - Shared jeeps leave from Chowk Bazar and the Club Side stand in Darjeeling, mainly morning to early afternoon, and fill before leaving. Fewer run later in the day.
+  - Buses are infrequent and slower; no direct bus was confirmed by one source, which says buses go via Siliguri.
+  - Same hours assumed in both directions.
+constraints: [monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: Neither page mentions a permit; both are within West Bengal. Not an official source.
+  foreign:
+    status: unconfirmed
+    note: Both places are in West Bengal; no permit mentioned by any source. Not an official source.
+review:
+  status: draft
+  notes:
+    - "Hours are Darjeeling town to Kalimpong town (not from NJP/Bagdogra). Where a source gave ~2.5 h for a car and 2-3 h for jeeps, ranges are recorded as-is."
+    - "Bus time (3-4 h) comes from one blog only; another source (holidify) says no direct buses and that buses go via Siliguri. Treat bus as weak."
+    - "Sources are travel sites; no official transport timetable found. Fares seen differ (INR 175-500 shared, 2,500-5,000 taxi) and are deliberately not recorded."
+    - "Permit status is unconfirmed: no source states a rule, only absence of any mention in travel sites; confirm with West Bengal / district tourism. Both towns lie in West Bengal (Darjeeling district, Kalimpong district)."
+    - "Road status: no current closure on this road was checked beyond monsoon-landslides; the Teesta Bazar bridge/road area was affected by the Oct 2023 flood, current state not verified. Evidence date for general info: pages fetched 2026-12-25, one page's fares dated March 2022."
+    - "Consistency pass: permits changed from not-required to unconfirmed for both groups. The earlier value had no official source (travel-site silence only); maintainer to confirm."
+sources:
+  - id: holidify
+    url: https://holidify.com/places/kalimpong/how-to-reach/darjeeling-to-kalimpong-2206.html
+    title: Darjeeling to Kalimpong by road (Holidify)
+    checked_on: 2026-12-25
+  - id: easeindiatrip
+    url: https://www.easeindiatrip.com/blog/kalimpong-from-darjeeling-travel-guide/
+    title: Kalimpong from Darjeeling travel guide (EaseIndiaTrip)
+    checked_on: 2026-12-25
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_000129.htm
+    title: Darjeeling & Sikkim Travel Guide, Kalimpong route page
+    checked_on: 2026-12-25
