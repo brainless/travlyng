@@ -43,8 +43,18 @@ The sample data exists to test and refine this model.
 - **Route:** a named journey from a start to an end. It has one or more **variants** (`standard`, `offbeat`): curated suggestions over the graph. A traveller can mix stops from different variants where the graph connects them.
 - **Stop:** a place in a route variant where the traveller spends one or more nights, in order.
 - **Excursion:** a day trip from a stop and back to it, visiting one or more sights (e.g. Lachen → Gurudongmar Lake → Lachen).
-- **Constraint:** something that limits a plan: a permit (who needs it, who issues it, where, what it costs), a seasonal closure, a road condition, an altitude warning.
-- **Source:** where a fact came from (URL, title, date checked). Hard facts (times, permits, seasons, altitudes) cite a source; descriptions do not need one.
+- **Constraint:** something that limits a plan: a permit (who needs it, who issues it, where, what it costs), a seasonal closure, a road condition, an altitude warning. Each type has typed fields a page can show (permit entries per visitor group, `months_*` lists, a road `status` of `open`, `restricted` or `closed`, altitude ranges per place). Anything else worth saying goes in a labelled `details` list, and dated happenings go in one `events` list.
+- **Source:** where a fact came from (URL, title, date checked). Hard facts (times, permits, seasons, altitudes) cite one or more sources as `sources: [ids]`; descriptions do not need one.
+
+Lessons from the first drafts, now built into the schema:
+
+- **One shape for sources.** Every fact has `sources: [ids]`, even when there is one. Two shapes (`source` and `sources`) made every reader and checker handle both.
+- **Typed fields where a page shows them, `details` for the rest.** Research agents invented free-text fields (`health_advisory`, `extra_checks`, `foreigner_access`). Fields the site filters or lays out are typed; other facts become `details: [{label, value, sources}]`, so no new field is needed per constraint.
+- **Events are one list.** `history`, `recent_events`, `recurring_closures` and `recent_status` were all dated happenings. They are now `events: [{date, what, sources}]` on any constraint.
+- **Permits are per visitor group, with an `unconfirmed` status.** Indian and foreign visitors can differ, and for several places we could not confirm the rule. `unconfirmed` is a checked answer ("a permit may be needed, not confirmed"), different from a missing `permits` block ("nobody looked"), and each one needs a line in the review notes.
+- **Unknown hours stay visible.** A mode may have `hours: null`, but only with a `note` saying why, so the site can say "no time found" rather than hide the mode.
+- **Alternatives and `via`.** A stop can offer alternatives (a village for a town), and a stop or alternative can pass through places without staying (`via`). Every hop must be a chain of link files, so the graph stays the single source of travel facts. An alternative without its own `via_to_next` uses the next stop's `via`.
+- **Disagreement is data.** When sources disagree we record a range (or both values) and say so in the review notes, instead of picking one.
 
 Every item carries a **review status** (`draft` or `verified`). Claude's research produces drafts; the maintainer's review makes them verified.
 
