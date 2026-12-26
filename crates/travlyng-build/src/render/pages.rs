@@ -966,7 +966,11 @@ impl<'a> Ctx<'a> {
                 let docs = if p.documents.is_empty() {
                     "not known".to_string()
                 } else {
-                    p.documents.join(", ")
+                    p.documents
+                        .iter()
+                        .map(|d| document_label(d))
+                        .collect::<Vec<_>>()
+                        .join(", ")
                 };
                 PermitDetailView {
                     who: who_label(&p.who).to_string(),

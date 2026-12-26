@@ -39,6 +39,22 @@ pub fn who_label(who: &str) -> &'static str {
     }
 }
 
+/// Readable name for a permit document slug.
+pub fn document_label(slug: &str) -> String {
+    match slug {
+        "passport" => "Passport",
+        "passport-photo" | "passport-photos" => "Passport-size photo",
+        "government-photo-id" => "Government photo ID",
+        "valid-photo-id" => "Valid photo ID",
+        "indian-visa" => "Indian visa",
+        "endorsed-visa" => "Endorsed visa",
+        "restricted-area-permit-copy" => "Restricted Area Permit copy",
+        "signed-application-form" => "Signed application form",
+        other => return kind_label(&other.replace('-', " ")),
+    }
+    .to_string()
+}
+
 pub fn kind_label(kind: &str) -> String {
     let mut c = kind.chars();
     match c.next() {
@@ -127,6 +143,13 @@ mod tests {
             u,
             "https://www.google.com/maps/dir/?api=1&origin=26.7%2C88.4&destination=27%2C88.2&waypoints=26.9%2C88.3%7C26.95%2C88.25&travelmode=driving"
         );
+    }
+
+    #[test]
+    fn document_labels() {
+        assert_eq!(document_label("government-photo-id"), "Government photo ID");
+        assert_eq!(document_label("passport-photo"), "Passport-size photo");
+        assert_eq!(document_label("some-new-doc"), "Some new doc");
     }
 
     #[test]
