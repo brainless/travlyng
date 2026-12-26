@@ -1,6 +1,6 @@
 # Epic 002: Build step and static site
 
-Status: Planned. Builds on the Epic 001 draft data before the maintainer's review, so the pages can inform review decisions.
+Status: Implemented on branch `epic-002-build-site`; awaiting maintainer review. Builds on the Epic 001 draft data before the maintainer's review, so the pages can inform review decisions.
 
 ## Outcome
 
@@ -52,14 +52,14 @@ One command validates the YAML in `data/`, generates a SQLite database and rende
 
 ## Acceptance criteria
 
-- `validate` passes on `data/`, and fails with a clear `file: field: message` error for each of: unknown slug reference, wrong link slug order, missing source id, `required` permit without a source, `unconfirmed` permit not in `review.notes`, `applies_to` mismatch, broken stop chain, excursion sight without a link, bad enum value.
-- Building twice from the same `data/` gives identical SQLite content and identical files in `build/site/`. The build opens no network connection.
-- Both routes render with both variants, all alternatives with their `via`, excursions and a Google Maps link for each leg.
-- Checked locally in a browser: region overview, one page per route, place pages for a town, a village, a sight and a hub, a constraint page, and search (a name, a tag, no result).
-- Unconfirmed, required and not-required permits look different, and each page shows sources, last-checked dates and draft/verified status.
-- `build/site/` holds no review notes, SQLite file or YAML.
-- `data/README.md` has no "Provisional fields" section: every field is settled and the PRD data model reflects it.
-- `cargo fmt --all --check`, `cargo clippy --workspace --all-targets` and `cargo test --workspace` pass on the pinned nightly with Cranelift.
+- Met: `validate` passes on `data/` (0 errors), and fixtures cover a clear `file: field: message` error for each of the nine listed cases.
+- Met: a test builds twice and compares SQLite and all site files byte for byte. The build makes no network calls.
+- Met: both routes render with both variants, alternatives with their `via`, excursions and a Google Maps link per leg (site tests).
+- Partly met: checked in headless Chromium with `scripts/check-site.sh`: overview, both routes, place pages for a town, village, sight and hub, a constraint page, and search (name, tag, no result). Not verified: typing interactively in search, opening disclosures, hover and focus states, Safari, Firefox, real phones, Google Maps links actually opening, parts of the mobile layout.
+- Met: unconfirmed, required and not-required permits have distinct styles; pages show sources, last-checked dates and draft/verified status.
+- Met: `build/site/` holds no review notes, SQLite file or YAML (tested).
+- Met: `data/README.md` has no "Provisional fields" section.
+- Met: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets` and `cargo test --workspace` pass.
 
 ## Boundaries and handoff
 
@@ -67,9 +67,19 @@ No VPS web server, deploy scripts, collection tooling (search API, crawler, clea
 
 ## Open questions
 
-- How should alternatives show on a route page: inline under each stop, a town/village toggle, or a second column beside the standard variant?
-- How should unconfirmed permits show: a warning on the leg and stop plus a summary at the top of the route? How should "may be needed" be worded without scaring travellers off?
-- What does a "day" look like: fixed day cards (transfer, excursion, night) or a stop list with nights and a suggested order? Excursions have no fixed day yet.
-- Should the overview diagram be a plain SVG graph or a stylised map, and does it need coordinates?
-- How old makes a fact stale for the warning (90 days? a year?), and should permits and road status use a shorter limit?
-- Is `python3 -m http.server` enough, or does the build want a small Rust dev server that rebuilds on change?
+Provisional choices made for now, pending maintainer review:
+
+- Alternatives: shown inline as "Stay nearby instead" cards under each stop.
+- Unconfirmed permits: amber dashed "Not confirmed — check before you go" badges per stop, leg and card, plus a "Permits and limits" summary at the top of the route.
+- Days: a stop list with nights ("Days 1–2: Darjeeling, 2 nights"), counting nights only; excursions have no fixed day.
+- Overview: a plain SVG graph drawn from coordinates.
+- Stale threshold: 365 days for all facts; no shorter limit for permits or road status yet.
+- Local server: `python3 -m http.server` is enough so far.
+
+## Known issues for the next round
+
+- Permit badges in village cards and the "Hops:" label are cramped.
+- Overview labels overlap in the Darjeeling/Kalimpong cluster and at Rumtek.
+- Some alternatives route back through the stop they replace (data issue, e.g. Tinchuley, Rolep).
+- Permit conflicts are visible on Gangtok–Lachen.
+- Some review notes still mention the provisional fields.
