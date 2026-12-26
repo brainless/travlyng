@@ -1,0 +1,39 @@
+slug: kalimpong--sittong
+name: Kalimpong to Sittong
+places: [kalimpong, sittong]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 2.5, max: 2.5}
+    sources: [darjeeling-tourism-sittong]
+  - mode: own-vehicle
+    hours: {min: 2.5, max: 2.5}
+    sources: [darjeeling-tourism-sittong]
+notes:
+  - Not a common direct hop. The road goes down the Teesta valley on Sevoke Road (NH10) and climbs to Sittong from the Teesta side (Rambi Bazaar, Kalijhora or Birik Dara).
+  - No shared jeep from Kalimpong to Sittong was found. Travellers usually hire a car, or go via Teesta Bazaar or Siliguri/Kurseong and change vehicle.
+  - Same hours assumed in both directions.
+constraints: [nh10-road, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: Neither endpoint's sources confirm a permit for this link; none is expected within West Bengal, but this was not checked against an official source.
+  foreign:
+    status: unconfirmed
+    note: Both places are in West Bengal (not Sikkim). No official source checked for foreign-visitor rules on this link.
+review:
+  status: draft
+  notes:
+    - "Only one source gives hours (about 2 h 30 min by car via Rambi Bazaar, ~51 km); stored as a single value. A second site (east-himalaya) gives 54 km and no hours; a search snippet from another site gave 68 km. Treat distances as unreliable."
+    - "Hours are for a private car, not a timetable. Reserved-taxi and own-vehicle share the same figure. No shared-jeep or bus hours found; Kalimpong shared jeeps are reported to Gangtok, Lava and Loleygaon, not Sittong."
+    - "The source warns Sevoke Road approaches to Sittong (Kalijhora, Birik Dara) are often in poor condition. Road status not checked for recency."
+    - "Permits unconfirmed for both groups: no source states a rule for this link. Needs maintainer check with Darjeeling district or tourism office."
+    - "Alternative: via Siliguri/NJP is roughly 2.5-3 h one way from NJP per the same source, so a Kalimpong-Siliguri-Sittong chain is not obviously shorter."
+sources:
+  - id: darjeeling-tourism-sittong
+    url: https://www.darjeeling-tourism.com/darj_00024e.htm
+    title: "Sittong: A Complete Travel Guide"
+    checked_on: 2026-12-25
+  - id: east-himalaya-sittong
+    url: https://east-himalaya.com/sittong.php
+    title: East Himalaya Sittong page
+    checked_on: 2026-12-25

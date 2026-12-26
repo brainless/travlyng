@@ -1,0 +1,49 @@
+slug: darjeeling--tiger-hill
+name: Darjeeling to Tiger Hill
+places: [darjeeling, tiger-hill]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 0.67, max: 0.67}
+    sources: [darjeeling-tourism]
+  - mode: walk
+    hours: {min: 5, max: 5}
+    sources: [ixigo-trek]
+notes:
+  - Sunrise excursion from Darjeeling and back. Taxis leave before dawn (about 3:30 am in high season, about 4:15 am in winter, per darjeeling-tourism); some drivers leave earlier.
+  - Reserved taxi is the usual way. Taxis reportedly need a daily coupon issued the previous day, so book a day ahead. Self-driven cars and motorbikes are reportedly restricted.
+  - Walking is a long climb from Chowrasta via Jorebungalow and Senchal, about 13-14 km one way per a travel blog; most sunrise visitors drive.
+  - Same hours assumed in both directions.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No official source found; a vehicle coupon system (not a traveller permit) is reported.
+  foreign:
+    status: unconfirmed
+    note: No official source found; no separate foreigner rule reported. Tiger Hill is in West Bengal, outside Sikkim.
+review:
+  status: draft
+  notes:
+    - "Permits unconfirmed for both groups: the official Darjeeling district page (darjeeling-gov) says nothing on permits or entry rules. Vehicle coupon rule comes from unofficial, undated page data (c. 2019-2022); verify current status."
+    - "Taxi hours: single value 0.67 h (40 min) from darjeeling-tourism, which is a travel site. Other search snippets gave 30-45 min but those pages were not fetched, so not used. Distance sources disagree (11-16 km); distance is not recorded."
+    - "Walk hours: 5 h one way from one blog (ixigo-trek), unofficial, easy grade claimed. Wikipedia confirms walking via Chowrasta, Alubari or Jorebangla is possible but gives no time. Treat as weak."
+    - "Times are from Darjeeling town, not from Siliguri/NJP/Bagdogra."
+    - "Fares quoted by sources (Rs 1,300-2,500 return) vary and are not recorded."
+    - "cabbazar.com returned 403 and was not used."
+sources:
+  - id: darjeeling-tourism
+    url: https://darjeeling-tourism.com/darj_000016.htm
+    title: Tiger Hill Darjeeling (darjeeling-tourism.com)
+    checked_on: 2026-12-25
+  - id: ixigo-trek
+    url: https://www.ixigo.com/travel-stories/trekking-in-tiger-hill-story-1105564
+    title: Trekking in Tiger Hill (ixigo travel stories)
+    checked_on: 2026-12-25
+  - id: wikipedia
+    url: https://en.wikipedia.org/wiki/Tiger_Hill,_Darjeeling
+    title: Tiger Hill, Darjeeling (Wikipedia)
+    checked_on: 2026-12-25
+  - id: darjeeling-gov
+    url: https://darjeeling.gov.in/tourist-place/tiger-hill/
+    title: Tiger Hill (Darjeeling district administration)
+    checked_on: 2026-12-25

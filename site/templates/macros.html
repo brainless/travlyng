@@ -1,0 +1,44 @@
+{% macro badge(b) %}<span class="badge {{ b.class }}">{{ b.text }}</span>{% endmacro %}
+
+{% macro badges(list) %}{% if !list.is_empty() %}<span class="badges">{% for b in list %}<span class="badge {{ b.class }}">{{ b.text }}</span> {% endfor %}</span>{% endif %}{% endmacro %}
+
+{% macro sources(c) %}
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources</h2>
+  <p class="meta">Data status: <span class="badge status-{{ c.status_class }}">{{ c.status_label }}</span></p>
+  {% if c.sources.is_empty() %}
+  <p class="meta">This page has no sources of its own: it holds no hard facts. Hours and permits shown here come from the linked places and links, which list their sources.</p>
+  {% else %}
+  <ul>
+  {% for s in c.sources %}
+    <li><a href="{{ s.url }}" rel="noopener noreferrer">{{ s.title }}</a> <span class="meta">— checked on {{ s.checked_on }}</span>
+    {% if !s.used_for.is_empty() %}<br><span class="meta">Backs: {% for u in s.used_for %}{{ u }}{% if !loop.last %}; {% endif %}{% endfor %}</span>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro seg(s) %}
+<li class="seg">
+  <span class="seg-ends"><a href="{{ s.origin.url }}">{{ s.origin.name }}</a> → <a href="{{ s.dest.url }}">{{ s.dest.name }}</a></span>
+  {% if s.missing %}<span class="meta">no link data</span>{% else %}
+  <ul class="modes">
+  {% for m in s.modes %}<li class="{% if m.known %}mode{% else %}mode unknown{% endif %}">{{ m.text }}{% if !m.note.is_empty() %} <span class="meta">({{ m.note }})</span>{% endif %}</li>{% endfor %}
+  </ul>
+  {% if !s.notes.is_empty() %}<details class="seg-notes"><summary>Notes</summary>{% for n in s.notes %}<p class="meta">{{ n }}</p>{% endfor %}</details>{% endif %}
+  {% endif %}
+</li>
+{% endmacro %}
+
+{% macro cons(list) %}
+{% if !list.is_empty() %}
+<ul class="constraint-list">
+{% for c in list %}
+  <li><a href="{{ c.url }}">{{ c.name }}</a> <span class="badge kind">{{ c.kind }}</span><br><span class="meta">{{ c.summary }}</span>
+  {% if !c.applies.is_empty() %}<br><span class="meta">Applies to: {% for a in c.applies %}{{ a }}{% if !loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,60 @@
+slug: takdah
+name: Takdah
+kind: village
+within: null
+area:
+  district: Darjeeling
+  state: West Bengal
+coords:
+  lat: 27.033
+  lon: 88.367
+  sources: [wikipedia-takdah]
+altitude_m:
+  min: 1219
+  max: 1554
+  sources: [taleof2-takdah, darjeeling-tourism-takdah]
+tags: [former-cantonment, tea, orchids, colonial-bungalows, homestay, quiet]
+description: >
+  A quiet former British cantonment village among tea gardens, often wrapped in fog,
+  with old colonial bungalows and an orchid centre. Many bungalows now take guests as
+  homestays or guesthouses, and the Forest Department runs a rest house in the old club.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit mentioned by any Takdah source; no official rule found.
+  foreign:
+    status: unconfirmed
+    note: One unofficial page says foreigners need no restricted area permit for North Bengal; no official source found.
+review:
+  status: draft
+  notes:
+    - "Altitude disagrees: about 4000 ft (1219 m) vs about 5100 ft (1554 m); range recorded. A weather site gave 1279 m but was not fetched, so not cited."
+    - "Coordinates come from Wikipedia only (27.033, 88.367, low precision). A butterfly-records site listed about 27.0395, 88.3576 and a weather site 27.0565, 88.3313, not fetched. Needs a second source."
+    - "District: Darjeeling per Wikipedia (Rangli Rangliot block), Outlook Traveller and taleof2backpackers. Kalimpong district is separate; darjeeling-tourism notes nearby Panbu is in Kalimpong."
+    - "Permits unconfirmed for both groups: no official West Bengal or MHA source found. north-bengal.com (undated, unofficial) says foreigners need no restricted area permit for North Bengal; other pages conflict or are old. Maintainer to check MHA list."
+    - "Distance from Darjeeling about 28-30 km, about 1 h 20 min by car (darjeeling-tourism); about 40 km from Kalimpong. Link hours not researched here."
+    - "Homestay rates and names (Takdah Homestay, Glenmarie Cottage, Saino Heritage Guesthouse, Sai Hridayam, Forest Rest House / Takdah Club) are from blogs and may be dated; not stored as facts."
+    - "Orchid centre was neglected for years, revival reported under way; current opening status unknown. Distance from market given as 0.5 km vs 1.5 km."
+    - "Road to Takdah reported in poor condition (Wikipedia, undated)."
+sources:
+  - id: wikipedia-takdah
+    url: https://en.wikipedia.org/wiki/Takdah
+    title: Takdah - Wikipedia
+    checked_on: 2026-12-25
+  - id: taleof2-takdah
+    url: https://taleof2backpackers.com/takdah/
+    title: Takdah - How to Reach, Where to Stay and Why to Visit
+    checked_on: 2026-12-25
+  - id: darjeeling-tourism-takdah
+    url: https://www.darjeeling-tourism.com/darj_00011f.htm
+    title: Darjeeling & Sikkim Travel Guide (Takdah)
+    checked_on: 2026-12-25
+  - id: outlook-takdah
+    url: https://www.outlooktraveller.com/amp/story/destinations/india/all-about-takdah-darjeelings-quiet-mountain-village-youve-never-heard-of
+    title: All about Takdah, Darjeeling's quiet mountain village
+    checked_on: 2026-12-25
+  - id: north-bengal-intl
+    url: https://north-bengal.com/international-tourists.php
+    title: Services for International Travellers
+    checked_on: 2026-12-25

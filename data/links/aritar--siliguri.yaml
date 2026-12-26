@@ -1,0 +1,48 @@
+slug: aritar--siliguri
+name: Aritar to Siliguri
+places: [aritar, siliguri]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 4, max: 5}
+    sources: [tourmyindia-reach]
+  - mode: own-vehicle
+    hours: {min: 4, max: 5}
+    sources: [tourmyindia-reach]
+notes:
+  - Not a commonly documented direct connection; no direct shared-jeep or bus timing found. Travellers most likely go via Rhenock/Rongli or via Kalimpong and Pedong (route not confirmed).
+  - Hours are quoted from Bagdogra Airport and Jalpaiguri station, not Siliguri town; same hours assumed both directions.
+  - A sourced route sketch from the Old Silk Route blog runs Bagdogra/NJP, Sillery, Pedong, Kalimpong, Reshikhola, Rongli, Aritar (Aritar a short detour off Rongli).
+constraints: [sikkim-foreigner-permit, monsoon-landslides, nh10-road]
+permits:
+  indian:
+    status: unconfirmed
+    note: Same as the Aritar place file; no official source found that Aritar needs a permit for Indians.
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    sources: [india-today-ne]
+    note: Sikkim entry permit for foreign nationals (online only since Jan 2026).
+review:
+  status: draft
+  notes:
+    - "Route not confirmed. Search found no source naming Rangpo, Rorathang or Rhenock for the Aritar leg. The only sourced route (Dheeraj blog) goes via Sillery, Pedong, Kalimpong, Reshikhola and Rongli, i.e. the Kalimpong-Pedong side. nh10-road is therefore NOT attached; add it if the maintainer confirms a Rangpo route."
+    - "Hours (4-5) come from one travel site (tourmyindia), quoted from Bagdogra/Jalpaiguri, not Siliguri town. Single weak source; no second source for times."
+    - "Distances quoted by search snippets vary (114-141 km); not recorded here on purpose."
+    - "No shared-jeep or bus service found for Siliguri to Aritar. tourmyindia says buses run from major cities but gives no departure points. Local check needed (Siliguri Sikkim stand, Rhenock/Rongli jeeps). Likely shared jeeps run in hops via Rongli or Rhenock."
+    - "Rather than rely on a direct link, the route may need links aritar--kalimpong or aritar--rhenock; maintainer to decide."
+    - "Indian permit unconfirmed: no official source was found saying whether Indian visitors need a permit for Aritar, so the status stays unconfirmed (see the note on the permit entry and aritar.yaml)."
+    - "Permit sources are not re-fetched here; see aritar.yaml and sikkim-foreigner-permit.yaml."
+    - "Landslide risk on the Kalimpong-side hill roads was mentioned in one traveller account (tripoto, snippet only, not fetched); not cited."
+sources:
+  - id: tourmyindia-reach
+    url: https://tourmyindia.com/states/sikkim/how-reach-aritar.html
+    title: How to reach Aritar - TourMyIndia
+    checked_on: 2026-12-25
+  - id: dheeraj-silk-route
+    url: https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/
+    title: East Sikkim, the Old Silk Route - Discover with Dheeraj
+    checked_on: 2026-12-25
+  - id: india-today-ne
+    url: https://www.indiatodayne.in/amp/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance - India Today NE
+    checked_on: 2026-12-25

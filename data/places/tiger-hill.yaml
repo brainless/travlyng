@@ -1,0 +1,48 @@
+slug: tiger-hill
+name: Tiger Hill
+kind: sight
+within: null
+area:
+  district: Darjeeling
+  state: West Bengal
+coords:
+  lat: 26.99484
+  lon: 88.28542
+  sources: [wikipedia]
+altitude_m:
+  value: 2590
+  sources: [incredible-india, wikipedia, darjeeling-tourism]
+tags: [sunrise, viewpoint, himalayan-views, day-trip]
+description: >
+  A high ridge above Darjeeling, popular for pre-dawn drives to watch the sun
+  rise over the Kanchenjunga range. Expect crowds and cold; the viewing area
+  has a paid tower and a free open platform.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No official source found; a vehicle coupon system (not a traveller permit) is reported.
+  foreign:
+    status: unconfirmed
+    note: No official source found; no separate foreigner rule reported.
+review:
+  status: draft
+  notes:
+    - "Permits unconfirmed for both groups: no official source states a permit rule for Tiger Hill. Tiger Hill is in Darjeeling district (West Bengal), outside Sikkim."
+    - "Reported vehicle system (darjeeling-tourism, page data 2019-2022, undated): daily cap on vehicles since 15 Sep 2019; taxi drivers get coupons from the Sadar Traffic Office the previous day; self-drive private/rental cars reportedly not allowed. This is a vehicle quota, not a traveller permit. Verify current status."
+    - "Reported fees (unofficial, undated): vehicle entry Rs 200; observatory tower seat Rs 20-40 by floor; open platform free; telescope Rs 50. Other sites give different figures (e.g. Rs 70, Rs 100). Not recorded as facts; check on site."
+    - "Coordinates and altitude: altitude agrees across three sources (2590 m; 8482 ft). Coordinates only from Wikipedia; no second source obtained."
+    - "Lonely Planet page returned 403 and was not used."
+sources:
+  - id: wikipedia
+    url: https://en.wikipedia.org/wiki/Tiger_Hill,_Darjeeling
+    title: Tiger Hill, Darjeeling (Wikipedia)
+    checked_on: 2026-12-25
+  - id: incredible-india
+    url: https://www.incredibleindia.gov.in/en/west-bengal/darjeeling/tiger-hill
+    title: Tiger Hill (Incredible India, Ministry of Tourism)
+    checked_on: 2026-12-25
+  - id: darjeeling-tourism
+    url: https://darjeeling-tourism.com/darj_000016.htm
+    title: Tiger Hill Darjeeling (darjeeling-tourism.com)
+    checked_on: 2026-12-25

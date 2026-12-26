@@ -1,0 +1,56 @@
+slug: aritar
+name: Aritar
+kind: village
+within: null
+area:
+  district: Pakyong
+  state: Sikkim
+coords:
+  lat: 27.18806
+  lon: 88.67472
+  sources: [wikipedia-aritar]
+altitude_m:
+  min: 1400
+  max: 1498
+  sources: [wikipedia-aritar, tourmyindia-lampokhari, dheeraj-silk-route]
+tags: [village, lake, boating, offbeat, east-sikkim, monastery-nearby]
+description: >
+  A quiet village on the Sikkim side of the Sikkim-Kalimpong border hills, known for Lampokhari, a small lake with paddle boats and a path around its shore.
+  It suits slow village stays with short walks to viewpoints and a nearby monastery.
+constraints: [sikkim-foreigner-permit, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: One travel blog says no permit is needed for places before Rongli, which includes Aritar. No official source found.
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    sources: [india-today-ne]
+    note: Foreign nationals need the Sikkim entry permit (online only since Jan 2026); no separate Aritar permit found.
+review:
+  status: draft
+  notes:
+    - "Indian permit unconfirmed: only one non-official source (discoverwithdheeraj blog) says places before Rongli, including Aritar, need no permit; Protected Area Permits for Indians apply beyond Rongli on the Old Silk Route (Zuluk etc.), per the same blog. It says permits are checked at Lingtam, past Rongli, and mentions no check at Rongli for Aritar visitors. Likely not-required; no official Sikkim source found. Maintainer to confirm with Sikkim Tourism or Rongli police."
+    - "A search snippet mentioned an old permit template listing Rongli, Rhenock and Aritar among restricted areas; not fetched, treated as outdated and unverified."
+    - "Altitude differs: Wikipedia infobox 1,498 m for the village; Wikipedia text, tourmyindia and the blog give about 1,400 m (4,600 ft; blog says 4,000-4,600 ft) for the lake or village. Range recorded."
+    - "Coordinates are from Wikipedia only (village, not the lake). No second source or official survey found; Wikipedia article is itself thinly cited (census page)."
+    - "District: Wikipedia says Pakyong District, Rongli Sub-Division. Census-based sources may still say East Sikkim. Pakyong is a district since the 2021 reorganisation; confirm against an official source."
+    - "Foreign permit source is a news report not fetched in this task (URL taken from search results, also cited in sikkim-foreigner-permit); confirm with that constraint file's sources."
+    - "No hours or road/transport information recorded here; links are separate files."
+sources:
+  - id: wikipedia-aritar
+    url: https://en.wikipedia.org/wiki/Aritar
+    title: Aritar - Wikipedia
+    checked_on: 2026-12-25
+  - id: tourmyindia-lampokhari
+    url: https://www.tourmyindia.com/states/sikkim/lampokhari-lake.html
+    title: Lampokhari Lake, Aritar - TourMyIndia
+    checked_on: 2026-12-25
+  - id: dheeraj-silk-route
+    url: https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/
+    title: East Sikkim, the Old Silk Route - Discover with Dheeraj
+    checked_on: 2026-12-25
+  - id: india-today-ne
+    url: https://www.indiatodayne.in/amp/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance - India Today NE
+    checked_on: 2026-12-25

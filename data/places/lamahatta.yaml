@@ -1,0 +1,54 @@
+slug: lamahatta
+name: Lamahatta
+kind: village
+within: null
+area:
+  district: Darjeeling
+  state: West Bengal
+coords:
+  lat: 26.91315
+  lon: 88.15202
+  sources: [indiamapia]
+altitude_m:
+  value: 1737            # about 5,700 ft, converted
+  sources: [darjeeling-tourism, pickyourtrail]
+tags: [eco-tourism, homestay, village, forest, mountain-views, orchids]
+description: >
+  A small hill village in pine forest with a community-run eco park, short
+  walks and views towards Kanchenjunga. Locals run basic homestays, so it
+  suits a quiet stay rather than sightseeing.
+constraints: []
+permits:
+  indian:
+    status: not-required
+    sources: [windhorse]
+    note: Source states no extra permit for Darjeeling-area touring; it does not name Lamahatta or split by nationality.
+  foreign:
+    status: unconfirmed
+    note: One travel operator says no extra permit in Darjeeling areas, but other pages claim a restricted-area permit; no official source found.
+review:
+  status: draft
+  notes:
+    - "Coordinates come from one directory site only (indiamapia); no second source found. Check on a map before use."
+    - "Altitude ~5,700 ft (about 1,737 m) from a travel site; pickyourtrail agrees, other pages give 5,000-5,800 ft. Treated as approximate, no survey source."
+    - "Foreign permit unconfirmed: no official West Bengal/MHA page found. Windhorse Tours says none beyond the Indian visa for Darjeeling areas; a search also surfaced claims of a restricted-area permit. Indian status rests on the same non-official source."
+    - "Homestays: darjeeling-tourism.com says villager-run homestays total 15 rooms and 34 beds, plus 5 tents (date unknown). Tariffs on listing sites (about INR 2,000-5,000) were not fetched. Not recorded as fact."
+    - "Eco park entry fee Rs 15 per person (darjeeling-tourism, date unknown); not stored in schema."
+    - "About 23 km / a little over 1 hour by car from Darjeeling per two travel sites; belongs in the darjeeling--lamahatta link, not here."
+sources:
+  - id: indiamapia
+    url: https://indiamapia.com/Darjeeling/Lamahatta.html
+    title: Lamahatta, (West Bengal) Map
+    checked_on: 2026-12-25
+  - id: darjeeling-tourism
+    url: https://darjeeling-tourism.com/darj_0000ed.htm
+    title: "Lamahatta: A Romantic Place Near Darjeeling"
+    checked_on: 2026-12-25
+  - id: pickyourtrail
+    url: https://pickyourtrail.com/blog/lamahatta-the-eco-tourism-place
+    title: Lamahatta – The Eco-Tourism Place
+    checked_on: 2026-12-25
+  - id: windhorse
+    url: https://www.windhorsetours.com/sikkim-darjeeling/travel-information/
+    title: Windhorse Tours travel information
+    checked_on: 2026-12-25

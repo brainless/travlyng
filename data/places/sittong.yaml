@@ -1,0 +1,52 @@
+slug: sittong
+name: Sittong
+kind: village
+within: null
+area:
+  district: Darjeeling
+  state: West Bengal
+coords:
+  lat: 26.937
+  lon: 88.367
+  sources: [wikipedia-sittong]
+altitude_m:
+  min: 610
+  max: 1830
+  sources: [east-himalaya-sittong, darjeeling-tourism-sittong]
+tags: [village, homestay, orange-orchards, kanchenjunga-views, offbeat]
+description: >
+  A scattered cluster of hill hamlets in the Kurseong area, known for orange
+  orchards and family-run homestays. Stays range from the warm river valley up
+  to cooler hilltops with Kanchenjunga views.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    sources: [darjeeling-tourism-sittong]
+    note: No permit mentioned by sources; none confirmed either way for Sittong itself.
+  foreign:
+    status: unconfirmed
+    sources: [darjeeling-tourism-sittong]
+    note: No permit mentioned by sources; none confirmed either way for Sittong itself.
+review:
+  status: draft
+  notes:
+    - "Altitude varies a lot within the village area: Jogighat riverside ~2,000 ft (~610 m), average ~4,000 ft (~1,220 m), Mahaldiram up to ~6,000 ft (~1,830 m). Range stored in metres, converted from the feet quoted by sources (2,000-6,000 ft). Another blog quotes ~3,000 ft for the Riyang valley."
+    - "Coordinates come from Wikipedia only (26 56 13 N, 88 22 01 E); no second source found. Wikidata page did not show coordinates."
+    - "Permits unconfirmed: darjeeling-tourism.com and east-himalaya.com do not mention any permit. A general guide says no extra permit is needed for areas like Kurseong, Mirik, Lava, but Sittong is not named. Check with the Darjeeling district or tourism office."
+    - "Orange season: orchards at their best Nov-Jan per two sources; Wikipedia says late winter/early summer and mentions a December Orange Festival (Directorate of Cinchona). Not stored as a structured field."
+    - "Homestays: sources say there are many (about 100 per one operator site) with no luxury hotels; most price per person per day with meals. Named examples: Bisesh (Ghalaytar), Panch Pokhari (Shelpu), Salamander Jungle Camp (Mahaldiram). Not verified."
+    - "Reference points: ~24 km / about 1h15 by car from Kurseong, ~50 km from Siliguri (east-himalaya, tourism guide). Belongs in link files, not here. Latpanchar is a separate area in Sittong-III."
+sources:
+  - id: darjeeling-tourism-sittong
+    url: https://www.darjeeling-tourism.com/darj_00024e.htm
+    title: "Sittong: A Complete Travel Guide"
+    checked_on: 2026-12-25
+  - id: east-himalaya-sittong
+    url: https://east-himalaya.com/sittong.php
+    title: East Himalaya Sittong page
+    checked_on: 2026-12-25
+  - id: wikipedia-sittong
+    url: https://en.wikipedia.org/wiki/Sittong
+    title: Sittong - Wikipedia
+    checked_on: 2026-12-25

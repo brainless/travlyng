@@ -1,0 +1,45 @@
+slug: bagdogra-airport
+name: Bagdogra Airport
+kind: hub
+within: siliguri
+area:
+  district: Darjeeling
+  state: West Bengal
+coords:
+  lat: 26.68111
+  lon: 88.32861
+  sources: [wikipedia-ixb]
+altitude_m:
+  value: 126
+  sources: [wikipedia-ixb]
+tags: [airport, gateway, iata-ixb]
+description: >
+  The main airport for the Darjeeling, Kalimpong and Sikkim hills, on the
+  plains just outside Siliguri. Taxis and shared jeeps take travellers on
+  from here to the hill towns.
+constraints: [sikkim-foreigner-permit]
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit rule checked for this place; none is expected in Siliguri but nothing is sourced.
+  foreign:
+    status: unconfirmed
+    note: No permit rule checked for this place; Sikkim entry rules are in sikkim-foreigner-permit.
+review:
+  status: draft
+  notes:
+    - "Altitude and coordinates come from Wikipedia only (126 m / 413 ft); no official AAI page was fetched. Please cross-check."
+    - "Permit counter at the airport is NOT confirmed. Search results and older travel guides mention a Sikkim permit counter at Bagdogra (hours cited as 10:00-16:00 or 10:00-14:30, older guide). The official Sikkim page ipr.sikkim.gov.in/Home/ReachSikkim, fetched 2026-12-25, lists Bagdogra only as 124 km from Gangtok, mentions no counter, and says foreign nationals get Restricted/Protected Area Permits through authorised tour operators."
+    - "Permits field left out: the airport is in West Bengal and no source was found on a permit rule for the airport itself. Sikkim entry rules belong to sikkim-foreigner-permit."
+    - "Sources disagree on whether foreigners need a permit for all of Sikkim (some blogs) or only protected areas (official page). Not resolved here."
+    - "Consistency pass: permits unconfirmed for both groups; no source checked a permit rule for this place itself (see earlier notes)."
+    - "Consistency pass: sikkim-foreigner-permit added to that constraint's applies_to to match this place's constraints list; the airport itself is in West Bengal, so the pairing reflects onward travel to Sikkim."
+sources:
+  - id: wikipedia-ixb
+    url: https://en.wikipedia.org/wiki/Bagdogra_Airport
+    title: Bagdogra Airport (Wikipedia)
+    checked_on: 2026-12-25
+  - id: sikkim-reach
+    url: https://ipr.sikkim.gov.in/Home/ReachSikkim
+    title: How to reach Sikkim (Sikkim IPR department)
+    checked_on: 2026-12-25

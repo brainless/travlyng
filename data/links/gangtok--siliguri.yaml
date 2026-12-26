@@ -1,0 +1,59 @@
+slug: gangtok--siliguri
+name: Gangtok to Siliguri
+places: [gangtok, siliguri]
+modes:
+  - mode: shared-jeep
+    hours: null
+    sources: [savaari-gangtok-siliguri]
+    note: "No source gives shared-jeep hours; the only figure found came from a taxi article."
+  - mode: reserved-taxi
+    hours: {min: 4, max: 5}
+    sources: [savaari-gangtok-siliguri]
+  - mode: bus
+    hours: {min: 4.5, max: 5}
+    sources: [darjeeling-tourism-siliguri-gangtok]
+notes:
+  - Road is NH10 via Sevoke, Teesta Bazaar, Melli and Rangpo (the Sikkim check post), then Singtam and Ranipool up to Gangtok.
+  - Shared jeeps leave from the Siliguri stands (SNT stand, outside NJP station) and carry about 10 passengers. Non-Sikkim shared taxis may only go as far as Deorali, about 2 km below central Gangtok.
+  - State-run SNT buses leave from the SNT terminal on Hill Cart Road in Siliguri. Departure times are unconfirmed (sources conflict).
+  - Same hours assumed in both directions.
+  - Helicopter (Bagdogra to Burtuk Heliport, Gangtok) is run by Sikkim Tourism Development Corporation and takes about 35 minutes. It is not listed as a mode because its current status is unconfirmed.
+constraints: [nh10-road, monsoon-landslides, sikkim-foreigner-permit]
+permits:
+  indian:
+    status: not-required
+    sources: [sikkim-tourism-org]
+    note: Indian citizens need only photo ID to enter Sikkim; the permit areas are further north.
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    sources: [india-today-ne]
+    note: Needed to enter Sikkim; as of Jan 2026 issued online only.
+review:
+  status: draft
+  notes:
+    - "Hours are for a Siliguri-town start. Some sources quote from NJP or Bagdogra; the Savaari figure is for the Gangtok-Siliguri taxi route."
+    - "Shared jeep hours (4-5) are taken from the taxi article; no source gave jeep hours separately. An aggregator figure of about 2h25 looks optimistic and is excluded."
+    - "Siliguri traffic can add hours; one reader reports Mondays are slow (darjeeling-tourism, undated page)."
+    - "Sources are travel sites; no official SNT timetable was fetched (sntd.in schedule not read). Bus departures conflict: hourly 8:30-13:30 with last at 15:30 on one page, one daily 15:30 bus on another. Not recorded as a timetable."
+    - "Helicopter: darjeeling-tourism says about 35 min, two daily flights weather permitting, from Bagdogra. STDC fare cut to Rs 3,100 reported 2025-11-28, but no source confirms flights are running now. A Dec 2023 page said suspended; Aug 2025 news said MI-172 flights would resume. Status unconfirmed."
+    - "Indian permit status rests on a tour-operator page (sikkim-tourism-org), not an official one."
+    - "Foreign permit rule is from a Jan 2026 report; where it is issued has changed (older guides say Rangpo check post, 8am-8pm). See the constraint file for the current process."
+    - "Consistency pass: shared-jeep hours set to null; the 4-5 h figure came from a taxi article and no source gave jeep hours. Mode kept."
+sources:
+  - id: darjeeling-tourism-siliguri-gangtok
+    url: https://www.darjeeling-tourism.com/darj_000100.htm
+    title: Darjeeling and Sikkim travel guide, Siliguri to Gangtok
+    checked_on: 2026-12-25
+  - id: savaari-gangtok-siliguri
+    url: https://www.savaari.com/blog/?p=34708
+    title: Gangtok to Siliguri road trip, distance, time and travel information
+    checked_on: 2026-12-25
+  - id: india-today-ne
+    url: https://www.indiatodayne.in/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance
+    checked_on: 2026-12-25
+  - id: sikkim-tourism-org
+    url: https://sikkimtourism.org/?p=10224
+    title: Sikkim Tourism permits page
+    checked_on: 2026-12-25

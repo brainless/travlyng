@@ -1,0 +1,58 @@
+slug: gangtok--rumtek-monastery
+name: Gangtok to Rumtek Monastery
+places: [gangtok, rumtek-monastery]
+modes:
+  - mode: shared-jeep
+    hours: {min: 1.5, max: 1.5}
+    sources: [wikivoyage-de-rumtek]
+  - mode: reserved-taxi
+    hours: {min: 1.5, max: 1.5}
+    sources: [wikivoyage-de-rumtek]
+  - mode: bus
+    hours: null
+    sources: [agate-travel]
+    note: "Public buses are reported to run, but no journey time was found."
+notes:
+  - Day-trip leg from Gangtok, out and back the same day. Same hours assumed both ways.
+  - Shared jeeps reportedly leave from the Taxi Jeep Service Stand near Hotel Hungry Jack (traveltriangle, agate-travel) or the Ranka stand (wikivoyage); the last return from Rumtek may leave by early afternoon. Check locally.
+  - Roughly 23-24 km by road per the district and Rough Guides pages; distance is context only, not routing data.
+constraints: [sikkim-foreigner-permit]
+permits:
+  indian:
+    status: unconfirmed
+    note: No source states a rule for this leg; the Gangtok district page for Rumtek mentions no permit.
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    sources: [indiatodayne-permits]
+    note: Foreign nationals need the Sikkim permit to be in Sikkim at all; no separate Rumtek permit found.
+review:
+  status: draft
+  notes:
+    - "Hours: only one fetched source (German Wikivoyage) gives a time (about 1.5 h by road). Search snippets from other travel sites suggested 0.5-1 h, but those pages were not fetched, so they are not recorded. Treat 1.5 h as an upper-ish, unconfirmed figure; taxi hours reuse the same value."
+    - "Bus: a travel page says public buses run and drop below the monastery, but no time was found; hours left null."
+    - "Shared-jeep timing claims differ (traveltriangle: 10:00-14:00; wikivoyage: roughly hourly). Not recorded as timetable."
+    - "Indian permit status unconfirmed: no source found either way for Rumtek. Likely none needed for Indians in Sikkim (see sikkim-foreigner-permit) but not stated for this leg."
+    - "Gangtok district page was last updated 2018; used only for distance context."
+    - "Times are quoted from Gangtok town, not NJP/Bagdogra."
+sources:
+  - id: wikivoyage-de-rumtek
+    url: https://de.wikivoyage.org/wiki/Rumtek
+    title: Rumtek - Wikivoyage (German)
+    checked_on: 2026-12-25
+  - id: traveltriangle
+    url: https://traveltriangle.com/sikkim-tourism/gangtok/places-to-visit/rumtek-monastery/how-to-reach
+    title: How to Reach Rumtek Monastery - TravelTriangle
+    checked_on: 2026-12-25
+  - id: agate-travel
+    url: https://agatetravel.com/do-drul-chorten-and-rumte-monastery-gangtok-india.html
+    title: Do Drul Chorten and Rumtek Monastery in Gangtok - Agate Travel
+    checked_on: 2026-12-25
+  - id: gangtok-district-rumtek
+    url: https://gangtokdistrict.nic.in/tourist-place/rumtek-monastery/
+    title: Rumtek Monastery - Gangtok District
+    checked_on: 2026-12-25
+  - id: indiatodayne-permits
+    url: https://www.indiatodayne.in/amp/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance - India Today NE
+    checked_on: 2026-12-25

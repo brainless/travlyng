@@ -1,0 +1,78 @@
+slug: gurudongmar-lake-access
+name: Gurudongmar Lake access rules
+type: permit
+summary: >
+  Reaching the lake needs a protected-area permit arranged through a registered agent, plus an army
+  checkpost crossing with a morning cut-off. Foreign visitors' access is unclear, and winter snow often
+  shuts the road.
+applies_to:
+  places: [gurudongmar-lake]
+  links: [gurudongmar-lake--lachen]
+  routes: [siliguri-gangtok-lachen]
+reported_on: 2026-12-25
+permits:
+  - who: indian
+    status: required
+    issuer: {value: "Tourism and Civil Aviation Department, Sikkim; online permits via 3rd Mile Police Check Post", sources: [sikkim-gov-permit]}
+    where_to_get: {value: "Registered Sikkim travel agent or tour operator (online, 3rd Mile office)", sources: [sikkim-gov-permit]}
+    cost: {value: "Free for Indian nationals; agents reportedly charge Rs 500-1,000 (blog, unverified)", sources: [dheeraj-guide]}
+    documents: {value: null, sources: [sikkim-gov-permit]}
+    validity: {value: null, sources: [sikkim-gov-permit]}
+  - who: foreign
+    status: unconfirmed
+    note: "Government page describes a PAP route for foreigners (groups of two or more, certified guide) in the Lachen area; several travel sites say foreigners cannot go beyond Thangu/Chopta Valley."
+    sources: [sikkim-gov-permit, dheeraj-guide, outlook-traveller]
+    issuer: {value: "Permit Cell HQ, Gangtok (Tourism and Civil Aviation Department); Protected Area Permit on top of a Restricted Area Permit", sources: [sikkim-gov-permit]}
+    where_to_get: {value: "Government-registered travel agency or tour operator only, with a certified guide", sources: [sikkim-gov-permit]}
+    cost: {value: null, sources: [sikkim-gov-permit]}
+    documents: {value: [passport, endorsed-visa, restricted-area-permit-copy, passport-photos, signed-application-form], sources: [sikkim-gov-permit]}
+    validity: {value: "Pass for Lachen/Lachung/Thangu area: 3 to 5 days; none stated for Gurudongmar", sources: [sikkim-gov-permit]}
+events:
+  - date: 2026-03-09
+    what: "Access was cut after the Oct 2023 South Lhonak flood; permits resumed around 9 Mar 2026 after the Chungthang-Lachen road reopened. North Sikkim DM said no restrictions on tourist movement; single-lane bridge rules apply."
+    sources: [eastmojo-reopening]
+details:
+  - label: Army checkpost
+    value: "Permit is checked at the Giagong army checkpost; vehicles may be turned back if not through by about 10 AM (older reports say 7:30-10:30 AM; another says no entry after 11 AM)."
+    sources: [dheeraj-guide, outlook-traveller]
+  - label: Traffic order
+    value: "10 Sep 2026 order: tourist vehicles must pass Toong check post by 4 PM in both directions until further orders (reported second-hand)."
+    sources: [dheeraj-guide]
+  - label: Start and return times
+    value: "Typical start 3:30-4 AM from Lachen, reach the lake about 9:30-10 AM, stay 30-45 minutes, start back by about noon."
+    sources: [dheeraj-guide, outlook-traveller]
+  - label: Health
+    value: "Lake is about 17,800 ft (about 5,400 m). Spend a night at Lachen first; consult a doctor; oxygen cylinder in vehicle is increasingly expected. One blog says children under 5 are officially not permitted (unverified)."
+    sources: [dheeraj-guide, outlook-traveller]
+months_closed:
+  value: null
+  note: "Not firmly established. Blogs say snow often closes the road and permits are often not issued roughly Dec to Mar; July to Sep is risky for landslides."
+  sources: [dheeraj-guide]
+review:
+  status: draft
+  notes:
+    - "Foreigner access conflicts: the Sikkim government page describes a PAP route for foreigners in the Lachen area but does not name Gurudongmar clearly in the text I could read; several blogs say foreigners are barred beyond Thangu. Status left unconfirmed. Confirm with the Sikkim Tourism Permit Cell."
+    - "Official pages sikkimtourism.gov.in/Public/TravellerEssentials/pap and /do-and-do-not rendered empty to the fetcher (script-rendered); a search summary says the do-and-do-not page lists Gurudongmar among places needing permits for foreigners, but I could not read it directly."
+    - "Army checkpost cut-off varies by source (10 AM, 11 AM, 7:30-10:30 AM) and the army adjusts it for weather. Rely on the operator on the day."
+    - "Closure months are from blogs only; no official snow-closure dates found. months_closed not given as a firm value."
+    - "Claims of a 2-night minimum, children under 5 ban, and Rs 500-1,000 agent fee come from one blog; unverified."
+    - "Altitude quoted as 17,800 ft by Outlook only; check against the place file."
+    - "Permit fields documents/validity for Indian visitors are null: not found."
+    - "Consistency pass, UNRESOLVED DISAGREEMENT on foreigner access to Lachen/Gurudongmar, not resolved here: lachen.yaml says required (RAP plus PAP, from the Sikkim government general-info page, Lachen pass 3-5 days); north-sikkim-permit.yaml, gurudongmar-lake.yaml, gurudongmar-lake-access.yaml and the links gangtok--lachen and gurudongmar-lake--lachen say unconfirmed (travel sites say foreigners are barred beyond Thangu or from the lake). Maintainer to settle with the Sikkim Tourism Permit Cell."
+sources:
+  - id: sikkim-gov-permit
+    url: https://www.sikkim.gov.in/department/departmentmenudetails?url=Menu%3Dtourism-civil-aviation-department%2Fgeneral-info
+    title: Sikkim government, Tourism and Civil Aviation Department, Inner Line Permit / general info
+    checked_on: 2026-12-25
+  - id: dheeraj-guide
+    url: https://discoverwithdheeraj.com/gurudongmar-lake-chopta-valley/
+    title: Gurudongmar Lake and Chopta Valley guide (travel blog)
+    checked_on: 2026-12-25
+  - id: outlook-traveller
+    url: https://www.outlooktraveller.com/amp/story/destinations/india/all-you-need-to-know-about-sikkims-gurudongmar-lake
+    title: All you need to know about Sikkim's Gurudongmar Lake, Outlook Traveller
+    checked_on: 2026-12-25
+  - id: eastmojo-reopening
+    url: https://eastmojo.com/sikkim/2026/03/09/sikkim-gurudongmar-lake-tourism-resumes-after-887-days-since-glof/
+    title: Gurudongmar Lake tourism resumes after 887 days since GLOF, EastMojo
+    checked_on: 2026-12-25

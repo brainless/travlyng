@@ -1,0 +1,60 @@
+slug: lava--siliguri
+name: Lava to Siliguri
+places: [lava, siliguri]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 3, max: 3.5}
+    sources: [dt-lava-reach]
+    note: >
+      Via Gorubathan (Gajoldoba) about 3 h, via Kalimpong about 3.5 h, per one
+      page that also contradicts itself. A second guide gives 2.5 to 3.5 h from
+      NJP and 3 to 4 h from Bagdogra, via Kalimpong.
+  - mode: shared-jeep
+    hours: null
+    sources: [dt-lava-reach]
+    note: >
+      Via Kalimpong it is two legs (Siliguri to Kalimpong, change, Kalimpong to
+      Lava, about 1.5 h by one snippet). Via Malbazar-Gorubathan jeeps leave
+      from about 7 am once full, with no fixed schedule. No total time sourced.
+  - mode: bus
+    hours: null
+    sources: [dt-lava-reach]
+    note: Buses to Lava reported from PC Mittal bus stand, Siliguri; also Kalimpong to Lava at 6:30 and 10 am. No journey time sourced.
+notes:
+  - Two usual road routes. (1) Via Kalimpong and NH10 along the Teesta, then Rishi Road to Lava. (2) Via Gajoldoba, Malbazar and Gorubathan through the Dooars foothills, avoiding NH10 and Kalimpong. Both modes above apply to either route unless stated.
+  - Travellers coming from Darjeeling go through Kalimpong.
+  - Same hours assumed in both directions.
+constraints: [monsoon-landslides, nh10-road]
+permits:
+  indian:
+    status: unconfirmed
+    constraint: null
+    note: No rule found for travel on this link (West Bengal only). See lava place file for Neora Valley park entry, which is separate.
+  foreign:
+    status: unconfirmed
+    note: No clear source; Sikkim permits do not apply on this West Bengal route.
+review:
+  status: draft
+  notes:
+    - "Sources disagree on the Gorubathan route: 3 h vs 3.5 h on the same page, and distances of 119 km (darjeeling-tourism), about 100 km (a route calculator, not cited) and 55 to 60 km to Gorubathan plus 72 km on to Lava (north-bengal.com, about 130 km total). Only the hour range is recorded; no distances kept."
+    - "Hours are quoted from NJP or Bagdogra, not Siliguri town, in both cited pages. Siliguri town figure assumed similar; unverified."
+    - "Shared-jeep and bus hours left null: no total journey time found. Kalimpong to Lava 1.5 h comes only from a search snippet of darjeeling-tourism.com/darj_000129.htm, not fetched, so it is not recorded as a mode."
+    - "Fare and schedule details are from a page last updated March 2022 (fares) with later comments; frequency and Kalimpong-Lava services reported scarce after 3 pm. Check locally."
+    - "Gorubathan route is reported (comments, one 2021 answer) as better in monsoon and avoiding Kalimpong traffic, which is why monsoon-landslides is attached to both; NH10 applies to the Kalimpong route only. Current road state on the Gorubathan route not found."
+    - "Foreign permit unconfirmed: no clear source covers this West Bengal route, and Sikkim permits do not apply to it, so the status stays unconfirmed."
+    - "permits.indian.constraint: null is set explicitly because no permit constraint applies; remove if the validator dislikes it."
+    - "Links kalimpong--siliguri and kalimpong--lava are not yet written; a via-Kalimpong chain would need them."
+    - "Consistency pass: nh10-road is attached because one of the two usual routes (via Kalimpong) uses NH10; the Gorubathan route avoids it. Constraint pairing is partial."
+sources:
+  - id: dt-lava-reach
+    url: https://www.darjeeling-tourism.com/darj_000130.htm
+    title: Darjeeling and Sikkim Travel Guide, how to reach Lava
+    checked_on: 2026-12-25
+  - id: dheeraj-lava-guide
+    url: https://discoverwithdheeraj.com/tranquil-lava-aritar-a-travel-guide/
+    title: Tranquil Lava and Aritar travel guide (Discover with Dheeraj)
+    checked_on: 2026-12-25
+  - id: north-bengal-gorubathan
+    url: https://north-bengal.com/gorubathan-kalimpong.php
+    title: Gorubathan (North-Bengal.com)
+    checked_on: 2026-12-25

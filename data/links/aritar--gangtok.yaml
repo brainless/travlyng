@@ -1,0 +1,53 @@
+slug: aritar--gangtok
+name: Aritar to Gangtok
+places: [aritar, gangtok]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 3, max: 4}
+    sources: [holidify-aritar]
+  - mode: shared-jeep
+    hours: null
+    sources: [tripoto-aritar]
+    note: "The only source gives no timetable and does not confirm a regular shared service."
+  - mode: own-vehicle
+    hours: null
+    sources: [holidify-aritar]
+    note: "No source gives own-vehicle hours; the taxi time is not assumed to apply."
+notes:
+  - Same hours assumed in both directions.
+  - Roads run via Pakyong or Rangpo; a direct Gangtok-Aritar bus was not found.
+  - Shared taxis reportedly run but are thin, and getting a seat back from Aritar can be hard; plan to leave early or hire a car.
+constraints: [sikkim-foreigner-permit, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: Entry to Sikkim needs no permit for Indians; no Aritar-specific rule found on an official source.
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    sources: [india-today-ne]
+    note: Foreign nationals need the online Sikkim entry permit; no separate permit found for Aritar.
+review:
+  status: draft
+  notes:
+    - "Hours are from two travel sites only (holidify says about 4 h via Pakyong or Rangpo; tripoto says about 3 h by shared taxi or hired cab). Range 3 to 4 recorded. No official source; rural.tourism.gov.in page could not be fetched (host not found)."
+    - "Shared-jeep hours are borrowed from the tripoto blog, which says shared taxi or hired cab but gives no timetable; no confirmation that a regular shared-jeep service runs. Own-vehicle hours assumed equal to taxi hours from the same source."
+    - "Holidify's Bagdogra and NJP times to Aritar (4 to 5 h) are from the hubs, not Siliguri town; not used here."
+    - "Indian permit unconfirmed: see aritar place file; likely not required but no official source."
+    - "Foreign permit source (india-today-ne) was not fetched in this task; it is cited in sikkim-foreigner-permit. Confirm there."
+    - "Road status not checked for this link beyond monsoon landslide risk (monsoon-landslides constraint); no current closure evidence found."
+    - "Consistency pass: own-vehicle hours set to null; they had been assumed equal to the taxi hours without a source saying so. Mode kept."
+    - "Consistency pass: shared-jeep hours set to null; they were borrowed from a blog that gives no timetable and does not confirm a regular shared service. Mode kept."
+sources:
+  - id: holidify-aritar
+    url: https://www.holidify.com/places/aritar/how-to-reach.html
+    title: Aritar how to reach - Holidify
+    checked_on: 2026-12-25
+  - id: tripoto-aritar
+    url: https://www.tripoto.com/aritar/trips/a-day-at-aritar-5a1ab56ed29f8
+    title: A day at Aritar - Tripoto
+    checked_on: 2026-12-25
+  - id: india-today-ne
+    url: https://www.indiatodayne.in/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance
+    checked_on: 2026-12-25

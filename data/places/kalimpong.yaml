@@ -1,0 +1,49 @@
+slug: kalimpong
+name: Kalimpong
+kind: town
+within: null
+area:
+  district: Kalimpong
+  state: West Bengal
+coords:
+  lat: 27.06
+  lon: 88.47
+  sources: [wikipedia-kalimpong]
+altitude_m:
+  min: 1247
+  max: 1300
+  sources: [wikipedia-kalimpong, kalimpong-district]
+tags: [hill-station, town, nurseries, monasteries, base]
+description: >
+  A relaxed hill town on a ridge above the Teesta valley, known for flower nurseries, monasteries and old colonial-era houses.
+  It works as a base for day trips and for village stays in the surrounding district.
+constraints: [monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit is expected for the town, but no source found that says so.
+  foreign:
+    status: unconfirmed
+    note: No permit is expected for the town, but no source found that says so.
+review:
+  status: draft
+  notes:
+    - "Permits unconfirmed for both groups: Wikipedia and the district site say nothing about visitor permits; the ILP page does not list West Bengal. Likely not-required; maintainer to confirm or supply source."
+    - "Altitude differs: 1,247 m (Wikipedia infobox, ~1,250 m in lead) vs about 1,300 m (district site, which describes the district). Range recorded."
+    - "Coordinates from Wikipedia only (27 04 N, 88 28 E, rounded to 2 decimals); no second geo source found."
+    - "Wikipedia fetch was truncated at 100,000 of ~199,000 characters; any permit text late in the page was not read."
+    - "Official district tourism pages (Tourist Places, Adventures) not fetched; may hold permit or trekking-area rules."
+    - "constraints lists monsoon-landslides on general knowledge of the hills; the constraint file must carry the sourced facts."
+sources:
+  - id: wikipedia-kalimpong
+    url: https://en.wikipedia.org/wiki/Kalimpong
+    title: Kalimpong - Wikipedia
+    checked_on: 2026-12-25
+  - id: kalimpong-district
+    url: https://kalimpong.gov.in/
+    title: Kalimpong District official website
+    checked_on: 2026-12-25
+  - id: wikipedia-ilp
+    url: https://en.wikipedia.org/wiki/Inner_Line_Permit
+    title: Inner Line Permit - Wikipedia
+    checked_on: 2026-12-25

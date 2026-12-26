@@ -1,0 +1,60 @@
+slug: gangtok--rolep
+name: Gangtok to Rolep
+places: [gangtok, rolep]
+modes:
+  - mode: shared-jeep
+    hours: null
+    sources: [tripoto-rolep]
+    note: "No source separates shared-jeep time from reserved-taxi time."
+  - mode: reserved-taxi
+    hours: {min: 4, max: 4}
+    sources: [tripoto-rolep]
+  - mode: own-vehicle
+    hours: {min: 4, max: 4}
+    sources: [xplored-rolep]
+notes:
+  - Long cross-district drive through East Sikkim towards Rongli; Rolep is a village on the Rongli side. A homestay lists an afternoon shared car from Gangtok (about INR 300 per seat, operator's own claim).
+  - Rongli is the usual onward hub (shared car Rongli to Rolep reported on a homestay listing); the route from Gangtok probably passes Rongli but no fetched source states it.
+  - Same hours assumed in both directions.
+constraints: [sikkim-foreigner-permit, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    sources: [dheeraj-permit-guide]
+    note: No fetched source mentions a permit or check post on the Gangtok to Rolep road; the Silk Route PAP gate is at Lingtam, beyond Rongli, and Rolep is not listed as permit-requiring. Confirm with the homestay or Rongli tourism office.
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    sources: [sikkim-tourism-org]
+    note: Foreign nationals need the Sikkim RAP to enter the state at all; now reported as online-only (see constraint).
+review:
+  status: draft
+  notes:
+    - "Indian permit status is unconfirmed. dheeraj-permit-guide (blog, 'updated Dec 18 2026') lists Rongli district tourism office as a PAP issuing point and the Lingtam check post as the Silk Route gate, lists no check post between Gangtok and Rongli (its only Gangtok-side check post, 3rd Mile, is for Tsomgo/Nathu La), and does not mention Rolep or Rhenock. sikkim-tourism-org (undated tour operator page) says Indians need only photo ID, with PAP for Tsomgo, Nathu La, Lachen, Lachung, Yumthang, Gurudongmar, Dzongri. No official source found. Absence of mention is not confirmation."
+    - "Hours: only one value (about 4 h, Gangtok to Rolep) from a travel blog (tripoto) and a visitor post (xplored, 2019, 85 km); no source separates shared jeep from reserved taxi, so the same value is applied to each mode; treat as rough."
+    - "Distances disagree between sources (about 76 km vs 85 km); not recorded, as links hold no distances."
+    - "Shared-car frequency is thin (one afternoon car per the homestay site, undated); travellers may need to change at Rongli or book a reserved car."
+    - "Road status after Oct 2023 floods and monsoon landslides not checked for this road; see monsoon-landslides. No dated closure evidence found."
+    - "Foreign status cites a tour operator page; the 2026 online-only rule is in sikkim-foreigner-permit (news reports, not official)."
+    - "Consistency pass: shared-jeep hours set to null; no source separates shared jeep from reserved taxi, so the taxi value had been copied. Mode kept."
+sources:
+  - id: tripoto-rolep
+    url: https://tripoto.com/india/trips/rolep-the-untouched-gem-of-east-sikkim-5d385f8bcbd7e
+    title: Tripoto - Rolep, the untouched gem of East Sikkim
+    checked_on: 2026-12-25
+  - id: xplored-rolep
+    url: https://xploredinfo.blogspot.com/2019/06/visitors-post-rolepon-bank-of.html
+    title: Visitor's Post - Rolep on the bank of Shokey Khola
+    checked_on: 2026-12-25
+  - id: rolep-river-retreat
+    url: https://sites.google.com/view/rolepriverretreat
+    title: Rolep River Retreat homestay site
+    checked_on: 2026-12-25
+  - id: dheeraj-permit-guide
+    url: https://discoverwithdheeraj.com/sikkim-permits-rap-pap-ilp-guide/
+    title: Sikkim permits (RAP, PAP, ILP) guide
+    checked_on: 2026-12-25
+  - id: sikkim-tourism-org
+    url: https://sikkimtourism.org/?p=10224
+    title: Sikkim Tourism permits page
+    checked_on: 2026-12-25

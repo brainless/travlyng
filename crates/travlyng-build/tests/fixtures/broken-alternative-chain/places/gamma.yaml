@@ -1,0 +1,25 @@
+slug: gamma
+name: Gamma
+kind: sight
+within: null
+area: {district: D, state: S}
+coords: {lat: 27.0, lon: 88.0, sources: [src]}
+altitude_m: {value: 1000, sources: [src]}
+tags: [t]
+description: Short text.
+constraints: []
+permits:
+  indian:
+    status: not-required
+    sources: [src]
+  foreign:
+    status: not-required
+    sources: [src]
+review:
+  status: draft
+  notes: []
+sources:
+  - id: src
+    url: https://example.org/src
+    title: Example source
+    checked_on: 2026-12-01

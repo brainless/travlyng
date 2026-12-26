@@ -1,0 +1,57 @@
+slug: lava
+name: Lava
+kind: village
+within: null
+area:
+  district: Kalimpong
+  state: West Bengal
+coords:
+  lat: 27.08611
+  lon: 88.66056
+  sources: [wikipedia-lava]
+altitude_m:
+  min: 2138
+  max: 2200
+  sources: [wikipedia-lava, dheeraj-lava-guide]
+tags: [forest-village, neora-valley, birdwatching, cool-climate, off-beat]
+description: >
+  A small forest hamlet east of Kalimpong, used as the base and permit point
+  for Neora Valley National Park. It is cool and quiet, with forest walks,
+  birds and a few simple stays (a forest-department resort and small private
+  hotels, per one travel guide) nearby.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: >
+      Staying in Lava itself is reported as needing no permit, but only by one
+      travel blog. Entering Neora Valley National Park is a separate
+      forest-department entry permission and fee, not part of a stay at Lava.
+  foreign:
+    status: unconfirmed
+    note: >
+      No clear source for a Lava-specific rule. Neora Valley park entry is
+      separate (higher fee for foreigners reported). Aritar and Sikkim rules
+      do not apply to Lava, which is in West Bengal.
+review:
+  status: draft
+  notes:
+    - "Altitude differs: Wikipedia gives 2,195 to 2,200 m, a travel guide gives 2,138 m. Range recorded."
+    - "Coordinates from Wikipedia only. The BirdLife/KBA site page was rate-limited and its listed centre (26.93, 88.75) is the whole park, not Lava, so not used. A second source is still needed."
+    - "Permits unconfirmed for both groups: no official source found. Only a travel blog (checked 2026-12-25) says no permit for Indians at Lava and gives park fees of Rs 130 (Indian) and Rs 500 (foreign) for 2025."
+    - "Park entry permission is separate from a stay at Lava. Sources disagree on where it is issued (forest office at Lava, Samsing, or DFO Jalpaiguri/Kalimpong) and on fees (Rs 100 on an older page, Rs 130 in 2025). Should become its own constraint file (e.g. neora-valley-park-permit) if the maintainer wants it."
+    - "Park reported closed mid-June to late September (one blog only). Park hours 9:00 to 16:00 per Incredible India."
+    - "Stays (WBFDC resort, private hotels) come from one blog; prices not recorded. Verify before listing specific properties."
+sources:
+  - id: wikipedia-lava
+    url: https://en.wikipedia.org/wiki/Lava,_West_Bengal
+    title: Lava, West Bengal (Wikipedia)
+    checked_on: 2026-12-25
+  - id: dheeraj-lava-guide
+    url: https://discoverwithdheeraj.com/tranquil-lava-aritar-a-travel-guide/
+    title: Tranquil Lava and Aritar travel guide (Discover with Dheeraj)
+    checked_on: 2026-12-25
+  - id: incredible-india-neora
+    url: https://www.incredibleindia.gov.in/en/west-bengal/kalimpong/neora-valley-national-park
+    title: Neora Valley National Park (Incredible India)
+    checked_on: 2026-12-25

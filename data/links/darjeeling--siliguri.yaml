@@ -1,0 +1,50 @@
+slug: darjeeling--siliguri
+name: Darjeeling to Siliguri
+places: [darjeeling, siliguri]
+modes:
+  - mode: shared-jeep
+    hours: {min: 3, max: 4}
+    sources: [chalbanjare]
+  - mode: reserved-taxi
+    hours: {min: 2.5, max: 4}
+    sources: [savaari, dtourism-transport, chalbanjare]
+  - mode: bus
+    hours: {min: 3.5, max: 4}
+    sources: [dtourism-transport]
+notes:
+  - Same hours assumed in both directions.
+  - Shared jeeps leave only when full, so add waiting time; they run mainly in the morning and early afternoon from the Siliguri stands near the Tenzing Norgay bus terminus.
+  - Buses reported only in the morning (no afternoon or night services) in the older tourism-guide page.
+  - The Darjeeling Himalayan Railway toy train also runs between NJP/Siliguri and Darjeeling (about 7 to 8 hours reported, 7.5 on one page). It is a heritage ride, not a usual way to do the journey, and through services are not guaranteed because of landslides and maintenance.
+  - Usual road route is Hill Cart Road via Kurseong; Rohini Road and the Mirik route are alternatives when it is blocked.
+constraints: [monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit is expected for this road, but no source states it.
+  foreign:
+    status: unconfirmed
+    note: No permit is expected for this road, but no source states it; see the place files for Darjeeling and Siliguri.
+review:
+  status: draft
+  notes:
+    - "Permits unconfirmed for both groups: no fetched source addresses permits on this road. Not-required is assumed by common experience but not sourced."
+    - "Hours come from a mix of sources: chalbanjare quotes NJP/Bagdogra/Siliguri to Darjeeling together; dtourism-transport quotes Siliguri (bus terminus) and NJP; savaari quotes Darjeeling to Siliguri (2.5 h, via a different, shorter-distance route described)."
+    - "Sources disagree on taxi time: 2.5 (savaari) vs about 3 via Hill Cart Road (dtourism-transport) vs 3 to 4 (chalbanjare). Range recorded."
+    - "Shared jeep time is from a single source; dtourism-transport gives no jeep hours."
+    - "Bus hours are from one undated, older tourism guide; check that services still run as described."
+    - "The savaari blog (a cab firm) says no road closures on this route, undated; chalbanjare (updated 2026-12-04) describes monsoon landslide closures as possible. No current closure for this road was found."
+    - "Toy train kept in notes only. Its hours are not a usual mode for the full journey."
+sources:
+  - id: dtourism-transport
+    url: https://darjeeling-tourism.com/darj_00009d.htm
+    title: Siliguri To Darjeeling Transports (Darjeeling & Sikkim Travel Guide)
+    checked_on: 2026-12-25
+  - id: savaari
+    url: https://www.savaari.com/blog/darjeeling/darjeeling-to-siliguri/
+    title: Darjeeling to Siliguri Road Trip (Savaari)
+    checked_on: 2026-12-25
+  - id: chalbanjare
+    url: https://chalbanjare.com/blog/west-bengal/how-to-reach-darjeeling-from-njp-bagdogra
+    title: How to reach Darjeeling from NJP and Bagdogra (Chal Banjare)
+    checked_on: 2026-12-25

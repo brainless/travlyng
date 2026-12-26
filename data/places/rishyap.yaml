@@ -1,0 +1,60 @@
+slug: rishyap
+name: Rishyap
+kind: village
+within: null
+area:
+  district: Kalimpong
+  state: West Bengal
+coords:
+  lat: 27.112
+  lon: 88.650
+  sources: [wikipedia-rishyap, topographic-rishyap]
+altitude_m:
+  min: 2470
+  max: 2591
+  sources: [north-bengal-tourism, darjeeling-tourism, wikipedia-rishyap]
+tags: [village, lepcha, homestay, kanchenjunga-views, forest, offbeat]
+description: >
+  A small Lepcha hill village in the Neora Valley area, east of Kalimpong and beyond Lava.
+  Visitors come for quiet forest walks and Kanchenjunga views, staying in simple homestays and small guesthouses.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    sources: [darjeeling-tourism]
+    note: No source states a village permit; Neora Valley National Park entry needs a forest permit from Lava or Samsing, and it is unclear whether Rishyap falls under it.
+  foreign:
+    status: unconfirmed
+    sources: [darjeeling-tourism]
+    note: Same as Indian visitors; one guide lists a higher park fee for foreigners, but it is old and inconsistent.
+review:
+  status: draft
+  notes:
+    - "Spellings: Rishyap (Wikipedia, North Bengal Tourism) and Rishop (darjeeling-tourism.com, booking sites). Both refer to the same village; name kept as Rishyap."
+    - "Coordinates: Wikipedia infobox gives 27.112, 88.650, but its article text says 27.03N 88.18E, which does not match. The topographic-map page repeats both. The infobox value is used because it fits the village being east of Kalimpong; verify on a map."
+    - "Altitude differs: about 8,100 ft (2,470 m) per North Bengal Tourism, about 8,500 ft (2,591 m) per darjeeling-tourism.com and Wikipedia. Other travel pages quote about 7,710 ft; not fetched. Range recorded. The topographic-map site shows a lower mapped average (about 1,790 m), so Wikipedia's 2,591 m is itself uncertain."
+    - "Permits unconfirmed for both groups: no fetched page states a rule for Rishyap. Kalimpong district forest page does not cover it. Search results mention a forest range office permit at Lava or Samsing for Neora Valley National Park (not fetched; unofficial). Ask the Kalimpong Forest Division."
+    - "Stays (from darjeeling-tourism.com, undated): Sleeping Buddha, Rosedell Inn, Hotel Sonar Tari, Lovely Homestay, Golden Sojourn. Current availability not checked."
+    - "Access, for the Lava--rishyap link: darjeeling-tourism.com says about 10 km uphill gravel road from Lava needing a jeep (about 35 min) or a 4 km trek (2.5 to 3 h); North Bengal Tourism says Lava is 12 km away. Road condition reported as poor; no date found."
+    - "Distance to Kalimpong is about 28 km via Algarah per darjeeling-tourism.com; another source says 35 km. Travel time from Kalimpong not found."
+sources:
+  - id: wikipedia-rishyap
+    url: https://en.wikipedia.org/wiki/Rishyap
+    title: Rishyap - Wikipedia
+    checked_on: 2026-12-25
+  - id: topographic-rishyap
+    url: https://en-us.topographic-map.com/map-lz16f3/Rishyap/
+    title: Rishyap topographic map, elevation, terrain
+    checked_on: 2026-12-25
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_000176.htm
+    title: Tour of Rishyap or Rishop
+    checked_on: 2026-12-25
+  - id: north-bengal-tourism
+    url: https://northbengaltourism.com/rishyap
+    title: Rishyap - North Bengal Tourism
+    checked_on: 2026-12-25
+  - id: kalimpong-forest
+    url: https://kalimpong.gov.in/forest/
+    title: Forest - Kalimpong district administration
+    checked_on: 2026-12-25

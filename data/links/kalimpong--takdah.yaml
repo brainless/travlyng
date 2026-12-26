@@ -1,0 +1,43 @@
+slug: kalimpong--takdah
+name: Kalimpong to Takdah
+places: [kalimpong, takdah]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 2, max: 2.5}
+    sources: [east-himalaya-takdah]
+  - mode: own-vehicle
+    hours: {min: 2, max: 2.5}
+    sources: [east-himalaya-takdah]
+notes:
+  - Same hours assumed in both directions.
+  - Usual road drops to the Teesta at Teesta Bazar, crosses the river, then climbs to Takdah (about 40 km). No shared jeep or bus from Kalimpong was found; shared transport to Takdah runs from Siliguri (Sevoke Road) and, by bus in the afternoon, from Darjeeling.
+  - Travellers may also go Kalimpong - Siliguri - Takdah or via Darjeeling, but this was not researched.
+constraints: [nh10-road, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: Both places are in West Bengal and no source mentions a permit for this road; no official rule found.
+  foreign:
+    status: unconfirmed
+    note: No official source found; same as takdah and kalimpong place files.
+review:
+  status: draft
+  notes:
+    - "Hours: 2 h (darjeeling-tourism-takdah, about 40 km) vs 2-2.5 h (east-himalaya-takdah); range recorded as 2-2.5 and attached to the east-himalaya source. Both are travel-agent/guide pages, not official."
+    - "No Kalimpong-specific transport timetable or shared-jeep source found; shared-jeep and bus deliberately omitted. Reserved taxi is inferred from the sources saying cars/taxis are the way to reach Takdah (shared taxis hard to find, book in advance). Maintainer to confirm."
+    - "Route via Teesta Bazar is from east-himalaya-takdah. It warns the Teesta Bazar area has been repeatedly damaged by floods and landslides and advises checking the present state of the route (page undated). No dated current closure found; Peshok road not confirmed as an alternative for this link."
+    - "Takdah to NJP/Bagdogra is about 2.5 h by car (darjeeling-tourism-takdah); that figure is from NJP/Bagdogra, not Siliguri town, and is not used here."
+    - "Permits unconfirmed for both groups: no official source found."
+sources:
+  - id: darjeeling-tourism-takdah
+    url: https://www.darjeeling-tourism.com/darj_00011f.htm
+    title: Darjeeling & Sikkim Travel Guide (Takdah)
+    checked_on: 2026-12-25
+  - id: east-himalaya-takdah
+    url: https://east-himalaya.com/takdah.php
+    title: Takdah - East Himalaya
+    checked_on: 2026-12-25
+  - id: taleof2-takdah
+    url: https://taleof2backpackers.com/takdah/
+    title: Takdah - How to Reach, Where to Stay and Why to Visit
+    checked_on: 2026-12-25

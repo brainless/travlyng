@@ -1,0 +1,44 @@
+slug: darjeeling
+name: Darjeeling
+kind: town
+within: null
+area:
+  district: Darjeeling
+  state: West Bengal
+coords:
+  lat: 27.0375
+  lon: 88.2631
+  sources: [wikipedia-darjeeling, new-world-darjeeling]
+altitude_m:
+  min: 2045
+  max: 2134
+  sources: [wikipedia-darjeeling, new-world-darjeeling]
+tags: [hill-station, tea, toy-train, mountain-views, base-town]
+description: >
+  A ridge-top hill town in the north of West Bengal, known for tea estates and views of the high Himalaya.
+  A natural base for short walks, sunrise trips and onward travel to Kalimpong or the quieter villages around it.
+constraints: [monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: No permit is expected for Darjeeling town, but no source found.
+  foreign:
+    status: unconfirmed
+    note: Likely no permit for the town in practice, but a 1963 restricted-areas order lists Darjeeling; current status not confirmed.
+review:
+  status: draft
+  notes:
+    - "Permits unconfirmed for both groups: no fetched source states that none is needed for Darjeeling town. Official Darjeeling district page (darjeeling.gov.in) had no permit information. A search snippet showed the Foreigners (Restricted Areas) Order 1963 listing Darjeeling and a tour operator saying no extra permit is needed; neither was verified as current. Maintainer to confirm with MHA / West Bengal rules."
+    - "Altitude differs by source: Wikipedia gives 2,045 m (average) and 2,128 m (weather station); New World Encyclopedia gives 2,050 m and also 2,134 m (internally inconsistent). Range 2045-2134 recorded. No official/survey source found; darjeeling.gov.in does not state it."
+    - "Coordinates: Wikipedia 27.0375, 88.2631; New World Encyclopedia 27.05, 88.2667 (rounded). Wikipedia value used; both agree to about 1 km. No official source."
+    - "Only the first 100,000 characters of the Wikipedia page were read; its tourism section was not read."
+    - "Monsoon landslide risk is supported only by New World Encyclopedia (a tertiary source); see the monsoon-landslides constraint file for a better source."
+sources:
+  - id: wikipedia-darjeeling
+    url: https://en.wikipedia.org/wiki/Darjeeling
+    title: Darjeeling - Wikipedia
+    checked_on: 2026-12-25
+  - id: new-world-darjeeling
+    url: https://www.newworldencyclopedia.org/entry/Darjeeling
+    title: Darjeeling - New World Encyclopedia
+    checked_on: 2026-12-25

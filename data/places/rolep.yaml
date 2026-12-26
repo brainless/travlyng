@@ -1,0 +1,64 @@
+slug: rolep
+name: Rolep
+kind: village
+within: null
+area:
+  district: Pakyong
+  state: Sikkim
+coords:
+  lat: 27.2536
+  lon: 88.7105
+  sources: [bridgemeister-rolep]
+altitude_m:
+  value: 1220
+  sources: [tripoto-rolep]
+tags: [riverside, homestay, birdwatching, offbeat, silk-route-side]
+description: >
+  A small riverside village in the Rongli area of East Sikkim, set beside the Rangpo Chu below forested hills.
+  Quiet homestays, village walks, birdwatching and a few nearby lakes and waterfalls make it a low-key stay.
+constraints: [sikkim-foreigner-permit, monsoon-landslides]
+permits:
+  indian:
+    status: unconfirmed
+    note: No source says Rolep itself needs a permit; the Silk Route PAP (Lingtam check post) applies to Zuluk and beyond. Confirm with the homestay or Rongli tourism office.
+    sources: [dheeraj-permit-guide]
+  foreign:
+    status: required
+    constraint: sikkim-foreigner-permit
+    sources: [indiatodayne-foreign-permit]
+    note: Foreign nationals need a Restricted Area Permit for Sikkim; since Jan 2026 reported as online-only via e-FRRO.
+review:
+  status: draft
+  notes:
+    - "Indian permit status is unconfirmed. A blog guide (updated Dec 2026) says Indians need no permit to enter Sikkim and a PAP only for listed areas (Silk Route PAP issued at Rongli, gate at Lingtam check post); it does not mention Rolep. Aritar is listed there as permit-free. Whether the road to Rolep passes any check post was not found. Need an official Sikkim Tourism / Rongli source."
+    - "Foreign permit rule comes from a news report (India Today NE, 2026-01-08), not an official page. Check the Sikkim Tourism Department or MHA/e-FRRO notice."
+    - "Coordinates are from Bridgemeister, which lists two Rolep bridges over the Rangpo Chu: 27.2536, 88.7105 (used) and 27.2741, 88.7158 (bid 9100, not fetched). A postal-code site gives a centroid near 27.17, 88.64, several km away. Treat coordinates as approximate (about 5 km uncertainty); no second independent source."
+    - "Altitude: only a travel blog (about 4,000 ft, ~1,220 m). A butterfly-records site reportedly gives 1,370 m for Bouda-Rolep but could not be fetched (403), so it is not cited. Needs a better source."
+    - "District: villageinfo.in lists Rolep under Pakyong district (Rongli subdivision); older pages say East Sikkim. Pakyong used. One source (northbengaltourism) wrongly says West Sikkim; ignored."
+    - "Travel time from Gangtok is about 4 hours by road per one blog; not recorded as a hard fact here, belongs in link files."
+    - "Road status after the Oct 2023 floods and monsoon landslides not checked for this village; see monsoon-landslides."
+sources:
+  - id: bridgemeister-rolep
+    url: https://bridgemeister.com/bridge.php?bid=9096
+    title: Bridgemeister - Rolep bridge, Rangpo Chu
+    checked_on: 2026-12-25
+  - id: tripoto-rolep
+    url: https://tripoto.com/india/trips/rolep-the-untouched-gem-of-east-sikkim-5d385f8bcbd7e
+    title: Tripoto - Rolep, the untouched gem of East Sikkim
+    checked_on: 2026-12-25
+  - id: villageinfo-rolep
+    url: https://villageinfo.in/sikkim/pakyong/rongli/rolep/
+    title: villageinfo.in - Rolep, Rongli, Pakyong
+    checked_on: 2026-12-25
+  - id: dheeraj-permit-guide
+    url: https://discoverwithdheeraj.com/sikkim-permits-rap-pap-ilp-guide/
+    title: Sikkim permits (RAP, PAP, ILP) guide
+    checked_on: 2026-12-25
+  - id: indiatodayne-foreign-permit
+    url: https://www.indiatodayne.in/amp/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08
+    title: Sikkim ends offline permits for foreign tourists, mandates online clearance
+    checked_on: 2026-12-25
+  - id: northbengaltourism-rolep
+    url: https://northbengaltourism.com/offbeat-destinations/sikkim/rolep
+    title: North Bengal Tourism - Rolep
+    checked_on: 2026-12-25

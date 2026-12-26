@@ -1,0 +1,52 @@
+slug: gurudongmar-lake
+name: Gurudongmar Lake
+kind: sight
+within: null
+area:
+  district: Mangan
+  state: Sikkim
+coords:
+  lat: 28.02
+  lon: 88.71
+  sources: [wikipedia]
+altitude_m:
+  min: 5150
+  max: 5430
+  sources: [wikipedia, outlook-traveller, eastmojo-2026]
+tags: [lake, high-altitude, himalaya, buddhist-pilgrimage, border-area]
+description: >
+  A high, glacier-fed lake in far North Sikkim, a few kilometres from the Tibetan border.
+  It is reached as a long day trip from Lachen, usually starting before dawn.
+constraints: [north-sikkim-permit, gurudongmar-lake-access, north-sikkim-road, north-sikkim-altitude, sikkim-foreigner-permit]
+permits:
+  indian:
+    status: required
+    constraint: north-sikkim-permit
+    sources: [eastmojo-2026]
+    note: Permits issued again from 9 Mar 2026 (reported), mostly online via the Third Mile office; travel agencies can apply too.
+  foreign:
+    status: unconfirmed
+    constraint: gurudongmar-lake-access
+    note: Blogs say foreigners cannot go to the lake, only as far as Thangu. No official source found.
+review:
+  status: draft
+  notes:
+    - "Altitude disagrees: Wikipedia lead gives 5,430 m (attributed to Govt of Sikkim), infobox 5,154 m, a footnote says terrain maps show under 5,150 m. Outlook Traveller says about 17,800 ft (about 5,400 m); EastMojo says 'nearly 17,000 ft' (about 5,180 m). Range 5,150-5,430 m recorded; needs an official or survey value."
+    - "Coordinates (28.02, 88.71) come only from Wikipedia and are low precision; no second source found. The ffo.gov.in page did not load."
+    - "Foreign status unconfirmed: Outlook Traveller and a permits blog say foreigners are not permitted at the lake (Thangu is the limit), but no government source was found. Indian permit rule reported by news (Mar 2026); Outlook Traveller says permit comes from a police checkpoint. Issuer details conflict; see north-sikkim-permit."
+    - "Access was suspended after the Oct 2023 South Lhonak GLOF; reported resumed 9 Mar 2026 (India Today NE, 8 Mar 2026; EastMojo, 9 Mar 2026). Current conditions after that are not checked."
+    - "Blog claims Indian permits need a minimum 3-night stay and a compulsory guide; unverified, left out of structured fields."
+    - "Consistency pass, UNRESOLVED DISAGREEMENT on foreigner access to Lachen/Gurudongmar, not resolved here: lachen.yaml says required (RAP plus PAP, from the Sikkim government general-info page, Lachen pass 3-5 days); north-sikkim-permit.yaml, gurudongmar-lake.yaml, gurudongmar-lake-access.yaml and the links gangtok--lachen and gurudongmar-lake--lachen say unconfirmed (travel sites say foreigners are barred beyond Thangu or from the lake). Maintainer to settle with the Sikkim Tourism Permit Cell."
+sources:
+  - id: wikipedia
+    url: https://en.wikipedia.org/wiki/Gurudongmar_Lake
+    title: Gurudongmar Lake - Wikipedia
+    checked_on: 2026-12-25
+  - id: eastmojo-2026
+    url: https://eastmojo.com/sikkim/2026/03/09/sikkim-gurudongmar-lake-tourism-resumes-after-887-days-since-glof/
+    title: Gurudongmar Lake tourism resumes after 887 days since GLOF (EastMojo)
+    checked_on: 2026-12-25
+  - id: outlook-traveller
+    url: https://www.outlooktraveller.com/destinations/india/all-you-need-to-know-about-sikkims-gurudongmar-lake
+    title: All You Need To Know About Sikkim's Gurudongmar Lake (Outlook Traveller)
+    checked_on: 2026-12-25

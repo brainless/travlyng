@@ -1,0 +1,48 @@
+slug: kalimpong--sillery-gaon
+name: Kalimpong to Sillery Gaon
+places: [kalimpong, sillery-gaon]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 1, max: 1.5}
+    sources: [darjeeling-tourism-sillery]
+  - mode: own-vehicle
+    hours: {min: 1, max: 1.5}
+    sources: [darjeeling-tourism-sillery]
+  - mode: shared-jeep
+    hours: null
+    sources: [darjeeling-tourism-sillery]
+    note: "Shared jeeps run towards Pedong, but no hours or frequency are given."
+notes:
+  - Usual way is via Algarah and Pedong (Pedong-Reshi road), not a separate direct road.
+  - Shared jeeps run only to the Pedong-Reshi road near Bish Mile; the last stretch uphill is a narrow, bumpy gravel road, so travellers need a lodge pickup, a sturdy vehicle or a walk uphill.
+  - Same hours assumed in both directions; the return shared jeep from the junction is infrequent.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: Entirely in West Bengal (Kalimpong district); no source mentions a permit.
+  foreign:
+    status: unconfirmed
+    note: Entirely in West Bengal (Kalimpong district); no source mentions a permit.
+review:
+  status: draft
+  notes:
+    - "Hours: 1 h (naturewings) and 'over an hour' (darjeeling-tourism) for 23-25 km. Range 1-1.5 h is our reading of 'over an hour'; the upper bound is not stated by a source."
+    - "shared-jeep hours are null: sources say shared jeeps run Kalimpong-Pedong but give no hours or frequency. Pedong alone is about 1 h by car from Kalimpong (darjeeling-tourism-pedong)."
+    - "Sillery Gaon distance from Pedong disagrees: about 6 km / 30 min (naturewings), about 4.7 km uphill from a junction 3 km before Pedong (darjeeling-tourism-sillery), about 8 km (darjeeling-tourism-pedong). Not used for hours."
+    - "Last stretch: 4.7 km narrow gravel road, described as bumpy, forested; large vehicles like Sumo/Scorpio said suitable. Source is an undated travel page; no current road-condition report found. Check recent traveller reports, especially in monsoon."
+    - "Walking the last 4.7 km uphill is described as a trek; no hours given, so no walk mode recorded."
+    - "Permits unconfirmed for both groups: no fetched page mentions permits. Likely not-required (West Bengal side) but needs an official source."
+sources:
+  - id: darjeeling-tourism-sillery
+    url: https://www.darjeeling-tourism.com/darj_0001fe.htm
+    title: Tour Of Sillery Gaon - darjeeling-tourism.com
+    checked_on: 2026-12-25
+  - id: naturewings-sillery
+    url: https://naturewings.com/destinations/sillerygaon
+    title: Sillery Gaon - NatureWings
+    checked_on: 2026-12-25
+  - id: darjeeling-tourism-pedong
+    url: https://darjeeling-tourism.com/darj_00012f.htm
+    title: A trip to Pedong & surrounding areas - darjeeling-tourism.com
+    checked_on: 2026-12-25

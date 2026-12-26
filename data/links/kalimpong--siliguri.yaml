@@ -1,0 +1,57 @@
+slug: kalimpong--siliguri
+name: Kalimpong to Siliguri
+places: [kalimpong, siliguri]
+modes:
+  - mode: shared-jeep
+    hours: null
+    sources: [darjeeling-tourism]
+    note: "No source gives a separate shared-jeep time; the car time is not assumed to apply."
+  - mode: reserved-taxi
+    hours: {min: 2, max: 2.5}
+    sources: [darjeeling-tourism]
+  - mode: bus
+    hours: null
+    sources: [darjeeling-tourism]
+    note: "Operators are confirmed, but no journey time was found."
+  - mode: own-vehicle
+    hours: {min: 2, max: 2.5}
+    sources: [darjeeling-tourism]
+notes:
+  - Usual road is NH10 along the Teesta valley via Sevoke. Same hours assumed in both directions.
+  - Shared jeeps leave from several Siliguri stands (e.g. near Tenzing Norgay Bus Terminal) and usually run only until about 3 pm. Private and state buses also run from that terminal.
+  - When NH10 is closed, traffic is sent via Kalimpong, Algarah, Lava, Gorubathan, Damdim and Sevoke to Siliguri (a detour, light vehicles only in the Aug 2025 advisory). No hours found for the detour.
+permits:
+  indian:
+    status: unconfirmed
+    note: Source for this route mentions no permit; West Bengal route, none expected.
+  foreign:
+    status: unconfirmed
+    note: Source for this route mentions no permit; none expected for West Bengal hill towns.
+constraints: [nh10-road, monsoon-landslides]
+review:
+  status: draft
+  notes:
+    - "Hours: Darjeeling Tourism says about 2.5 hours by car; Savaari says about 2 hours (50 km); EaseMyTrip/MakeMyTrip (search snippets only, not fetched) 2.5 h or less. Range 2 to 2.5 recorded. Savaari's 50 km looks short against 65 km elsewhere."
+    - "Darjeeling Tourism fares were from Bagdogra/NJP for private taxis (updated Mar 2022); shared-jeep times are assumed equal to the car time and are not separately sourced. Hours quoted by sources may be measured from Siliguri town or NJP/Bagdogra; add roughly 0.5 to 1 h from NJP/Bagdogra (not sourced)."
+    - "Bus mode: operators confirmed, no journey time found, so hours is null."
+    - "Permits unconfirmed for both groups: the page does not mention permits and no official source was found. Likely not required; maintainer to confirm."
+    - "Alternative via Lava/Gorubathan: the Aug 2025 Sikkim Express advisory is about Siliguri to Gangtok and covers light vehicles only; the Aug 2024 order told taxis to avoid NH10 between Teesta and Siliguri without naming a route. A search result dated 5 Aug 2026 (indiablooms, page returned 404) also reported NH10 closures and police advising Lava-Gorubathan; not citable. No official current status found. See nh10-road for the 21 Nov 2026 nightly closure (9 pm to 6 am) and its recent evidence."
+    - "Shared jeep information is from a 2022 update; may be out of date."
+    - "Consistency pass: shared-jeep hours set to null; they were assumed equal to the car time, not separately sourced. Mode kept."
+sources:
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_000129.htm
+    title: Darjeeling & Sikkim Travel Guide, Siliguri to Kalimpong
+    checked_on: 2026-12-25
+  - id: savaari-siliguri-kalimpong
+    url: https://www.savaari.com/blog/siliguri/siliguri-to-kalimpong/
+    title: Siliguri to Kalimpong by Road, Savaari
+    checked_on: 2026-12-25
+  - id: sikkimexpress-aug-2025
+    url: https://www.sikkimexpress.com/news-details/nh-10-closed-light-vehicles-allowed-via-teesta-jorebungalow-and-nh-717a
+    title: NH 10 closed, light vehicles allowed via Teesta-Jorebungalow and NH 717A (Sikkim Express, 4 Aug 2025)
+    checked_on: 2026-12-25
+  - id: sikkimexpress-aug-2024
+    url: https://www.sikkimexpress.com/news-details/nh10-crumbles-again-restrictions-alternative-routes-directed
+    title: NH10 crumbles again, restrictions and alternative routes directed (Sikkim Express, 5 Aug 2024)
+    checked_on: 2026-12-25

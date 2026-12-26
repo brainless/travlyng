@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<h1>{{ name }}</h1>
+<p class="lead">{{ summary }}</p>
+
+<section class="permit-summary" aria-labelledby="permits-h">
+  <h2 id="permits-h">Permits and limits</h2>
+  <p class="meta">What we know for the main stops and legs of this route. Stay-nearby villages show their own status on their cards.</p>
+  <div class="grid-2">
+  {% for g in permit_summary %}
+    <div class="card">
+      <h3>{{ g.label }}</h3>
+      {% if !g.required.is_empty() %}
+      <p><span class="badge permit-required">Permit required</span></p>
+      <ul>{% for n in g.required %}<li>{% if !n.url.is_empty() %}<a href="{{ n.url }}">{{ n.name }}</a>{% else %}{{ n.name }}{% endif %}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if !g.unconfirmed.is_empty() %}
+      <p><span class="badge permit-unconfirmed">Not confirmed — check before you go</span></p>
+      <ul>{% for n in g.unconfirmed %}<li>{% if !n.url.is_empty() %}<a href="{{ n.url }}">{{ n.name }}</a>{% else %}{{ n.name }}{% endif %}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if !g.not_required.is_empty() %}
+      <p><span class="badge permit-not-required">No permit needed</span></p>
+      <ul class="compact">{% for n in g.not_required %}<li>{% if !n.url.is_empty() %}<a href="{{ n.url }}">{{ n.name }}</a>{% else %}{{ n.name }}{% endif %}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  {% if !constraints.is_empty() %}
+  <h3>Seasons, roads and altitude</h3>
+  {% call m::cons(&constraints) %}
+  {% endif %}
+</section>
+
+<div class="variants">
+{% for v in variants %}
+  <section class="variant" aria-labelledby="variant-{{ loop.index }}">
+    <h2 id="variant-{{ loop.index }}">{{ v.kind }} variant</h2>
+    <p>{{ v.summary }}</p>
+    <p class="meta">{{ v.total_nights }} nights in total.</p>
+    <ol class="stops">
+    {% for s in v.stops %}
+      {% if let Some(leg) = s.leg %}
+      <li class="leg">
+        <div class="leg-title">Getting there: {{ leg.title }} {% call m::badges(&leg.badges) %}</div>
+        <ul class="segs">{% for sg in leg.segments %}{% call m::seg(sg) %}{% endfor %}</ul>
+        {% if let Some(u) = leg.maps_url %}<a class="maps" href="{{ u }}" rel="noopener noreferrer">Open this leg in Google Maps</a>{% endif %}
+      </li>
+      {% endif %}
+      <li class="stop{% if s.transit %} transit{% endif %}">
+        <div class="stop-head">
+          <span class="day">{{ s.day_label }}</span>
+          <a class="stop-name" href="{{ s.place.url }}">{{ s.place.name }}</a>
+          <span class="meta">{{ s.nights_label }}</span>
+          {% call m::badges(&s.badges) %}
+        </div>
+        {% if !s.excursions.is_empty() %}
+        <div class="excursions">
+          <h4>Day trips from {{ s.place.name }}</h4>
+          {% for e in s.excursions %}
+          <div class="excursion">
+            <strong>{{ e.name }}</strong>
+            {% if !e.hours.is_empty() %}<span class="meta"> — {{ e.hours }}</span>{% endif %}
+            <div>Sights: {% for sg in e.sights %}<a href="{{ sg.sight.url }}">{{ sg.sight.name }}</a>{% if !loop.last %}, {% endif %}{% endfor %}</div>
+            {% for n in e.notes %}<div class="meta">{{ n }}</div>{% endfor %}
+            {% for sg in e.sights %}
+            <details><summary>Getting to {{ sg.sight.name }}</summary>
+              <ul class="segs">{% for x in sg.segments %}{% call m::seg(x) %}{% endfor %}</ul>
+              {% if let Some(u) = sg.maps_url %}<a class="maps" href="{{ u }}" rel="noopener noreferrer">Open in Google Maps</a>{% endif %}
+            </details>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if !s.alternatives.is_empty() %}
+        <div class="alternatives">
+          <h4>Stay nearby instead</h4>
+          <p class="meta">Swap {{ s.place.name }} for one of these. Each card shows how it connects to the stops before and after.</p>
+          <div class="alt-cards">
+          {% for a in s.alternatives %}
+            <article class="alt-card">
+              <h5><a href="{{ a.url }}">{{ a.name }}</a> <span class="badge kind">{{ a.kind }}</span></h5>
+              {% if !a.altitude.is_empty() %}<div class="meta">{{ a.altitude }}</div>{% endif %}
+              <p>{{ a.excerpt }}</p>
+              <div>{% call m::badges(&a.badges) %}</div>
+              <p class="connection"><strong>{{ a.from_text }}</strong>{% if let Some(u) = a.from_maps %} · <a class="maps" href="{{ u }}" rel="noopener noreferrer">Maps</a>{% endif %}<br>
+              <strong>{{ a.to_text }}</strong>{% if let Some(u) = a.to_maps %} · <a class="maps" href="{{ u }}" rel="noopener noreferrer">Maps</a>{% endif %}</p>
+              <details><summary>Times for each hop</summary>
+                <ul class="segs">{% for x in a.from_segments %}{% call m::seg(x) %}{% endfor %}{% for x in a.to_segments %}{% call m::seg(x) %}{% endfor %}</ul>
+              </details>
+            </article>
+          {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+  </section>
+{% endfor %}
+</div>
+
+{% call m::sources(cite) %}
+{% endblock %}

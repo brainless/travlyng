@@ -1,0 +1,33 @@
+slug: perm
+name: Permit
+type: road-condition
+summary: A permit.
+applies_to:
+  places: [beta]
+  links: []
+  routes: []
+reported_on: 2026-12-01
+status:
+  value: restricted
+  detail: Original wording kept here.
+  sources: [src]
+as_of: 2026-12-01
+events:
+  - date: 2026-13
+    what: Something happened.
+    sources: [src]
+details:
+  - label: Restriction
+    value: Night closure.
+    sources: [src]
+detours:
+  - route: A - B
+    for: Small vehicles
+review:
+  status: draft
+  notes: []
+sources:
+  - id: src
+    url: https://example.org/src
+    title: Example source
+    checked_on: 2026-12-01

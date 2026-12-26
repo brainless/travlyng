@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<h1>{{ name }}</h1>
+<p class="meta"><span class="badge kind">{{ kind }}</span>
+{% if !area.is_empty() %} {{ area }}{% endif %}
+{% if let Some(w) = within %} · within <a href="{{ w.url }}">{{ w.name }}</a>{% endif %}</p>
+<p class="lead">{{ description }}</p>
+
+<dl class="facts">
+  <dt>Altitude</dt><dd>{% if altitude.is_empty() %}not known{% else %}{{ altitude }}{% endif %}</dd>
+  <dt>Coordinates</dt><dd>{% if coords.is_empty() %}not known{% else %}{{ coords }}{% if let Some(u) = maps_point %} · <a class="maps" href="{{ u }}" rel="noopener noreferrer">Show in Google Maps</a>{% endif %}{% endif %}
+  {% if !alt_coords.is_empty() %}<br><span class="meta">Sources disagree on where this is. Another position: {{ alt_coords }}.</span>{% endif %}</dd>
+  {% if !tags.is_empty() %}<dt>Tags</dt><dd>{% for t in tags %}<span class="badge tag">{{ t }}</span> {% endfor %}</dd>{% endif %}
+</dl>
+
+<section>
+<h2>Permits</h2>
+{% for p in permits %}
+  <p>{% call m::badge(p.badge) %} <span class="meta">{{ p.who }}</span>
+  {% if !p.note.is_empty() %}<br><span class="meta">{{ p.note }}</span>{% endif %}
+  {% if let Some(c) = p.constraint %}<br><a href="{{ c.url }}">Permit details: {{ c.name }}</a>{% endif %}</p>
+{% endfor %}
+</section>
+
+<section>
+<h2>Getting here and onward</h2>
+{% if connections.is_empty() %}<p class="meta">No links recorded yet.</p>{% else %}
+<ul class="conn">
+{% for c in connections %}
+  <li><a href="{{ c.other.url }}">{{ c.other.name }}</a> {% call m::badges(&c.badges) %}
+    <ul class="modes">{% for md in c.modes %}<li class="{% if md.known %}mode{% else %}mode unknown{% endif %}">{{ md.text }}{% if !md.note.is_empty() %} <span class="meta">({{ md.note }})</span>{% endif %}</li>{% endfor %}</ul>
+    {% if !c.notes.is_empty() %}<details class="seg-notes"><summary>Notes</summary>{% for n in c.notes %}<p class="meta">{{ n }}</p>{% endfor %}</details>{% endif %}
+  </li>
+{% endfor %}
+</ul>
+{% endif %}
+</section>
+
+{% if !excursions.is_empty() %}
+<section>
+<h2>Day trips from {{ name }}</h2>
+<ul>
+{% for e in excursions %}
+  <li><strong>{{ e.name }}</strong>{% if !e.hours.is_empty() %} <span class="meta">({{ e.hours }})</span>{% endif %}: {% for s in e.sights %}<a href="{{ s.url }}">{{ s.name }}</a>{% if !loop.last %}, {% endif %}{% endfor %} <span class="meta">on <a href="{{ e.route.url }}">{{ e.route.name }}</a></span></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+
+<section>
+<h2>On these routes</h2>
+{% if appears.is_empty() %}<p class="meta">Not on any route yet.</p>{% else %}
+<ul>
+{% for a in appears %}<li><a href="{{ a.route.url }}">{{ a.route.name }}</a>: {% for r in a.roles %}{{ r }}{% if !loop.last %}; {% endif %}{% endfor %}</li>{% endfor %}
+</ul>
+{% endif %}
+</section>
+
+{% if !constraints.is_empty() %}
+<section>
+<h2>Seasons, roads and limits</h2>
+{% call m::cons(&constraints) %}
+</section>
+{% endif %}
+
+{% call m::sources(cite) %}
+{% endblock %}

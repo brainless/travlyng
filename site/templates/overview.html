@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<h1>Explore the hills north of Siliguri</h1>
+<p class="lead">Darjeeling, Kalimpong and Sikkim, planned from Siliguri. Each route has a standard and an off-beat variant; every stop can often be swapped for a quieter village nearby.</p>
+
+<section>
+<h2>Routes</h2>
+<div class="cards">
+{% for r in routes %}
+  <article class="card">
+    <h3><a href="{{ r.url }}">{{ r.name }}</a></h3>
+    <p>{{ r.summary }}</p>
+    <ul class="variant-brief">
+    {% for v in r.variants %}
+      <li><strong>{{ v.kind }}</strong>, {{ v.nights }} nights: {{ v.summary }}<br><span class="meta">{{ v.stops }}</span></li>
+    {% endfor %}
+    </ul>
+  </article>
+{% endfor %}
+</div>
+</section>
+
+<section>
+<h2>How places connect</h2>
+<p class="meta">Lines are links where we have data. Positions come from place coordinates, so distances are rough. Select a place to open it.</p>
+<div class="diagram">{{ diagram|safe }}</div>
+</section>
+
+<section>
+<h2>Main bases</h2>
+<ul class="place-list">
+{% for p in bases %}<li><a href="{{ p.url }}">{{ p.name }}</a> <span class="badge kind">{{ p.kind }}</span> <span class="meta">{{ p.blurb }}</span></li>{% endfor %}
+</ul>
+</section>
+
+<section>
+<h2>Villages</h2>
+<ul class="place-list">
+{% for p in villages %}<li><a href="{{ p.url }}">{{ p.name }}</a> <span class="meta">{{ p.blurb }}</span></li>{% endfor %}
+</ul>
+</section>
+
+<section>
+<h2>Sights</h2>
+<ul class="place-list">
+{% for p in sights %}<li><a href="{{ p.url }}">{{ p.name }}</a> <span class="meta">{{ p.blurb }}</span></li>{% endfor %}
+</ul>
+</section>
+{% endblock %}

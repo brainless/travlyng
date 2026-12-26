@@ -1,0 +1,47 @@
+slug: gurudongmar-lake--lachen
+name: Gurudongmar Lake to Lachen
+places: [gurudongmar-lake, lachen]
+modes:
+  - mode: shared-jeep
+    hours: {min: 3, max: 5}
+    sources: [dheeraj-guide]
+  - mode: reserved-taxi
+    hours: {min: 3, max: 5}
+    sources: [dheeraj-guide]
+notes:
+  - Excursion leg, done as a day trip from Lachen and back. The road runs via Thangu (about 1.5 h from Lachen, then about 2.5 h on to the lake, per one guide).
+  - Typical departure from Lachen is very early, about 3:30-4 AM, to clear the army checkpost before the morning cut-off. Reach the lake about 9:30-10 AM, start back by about noon.
+  - One-way hours are the same both ways. A round trip is roughly 6-10 hours of driving plus stops, so plan the whole day; one guide gives about 8 h of driving.
+  - Travel is with a registered tour operator who arranges the vehicle, driver and permit. Shared and private (reserved) vehicles are both offered. No public transport; self-drive is generally not allowed (one blog), so own-vehicle is not listed.
+constraints: [north-sikkim-permit, gurudongmar-lake-access, north-sikkim-road, north-sikkim-altitude]
+permits:
+  indian:
+    status: required
+    constraint: north-sikkim-permit
+    sources: [outlook-traveller]
+    note: Permit via the police checkpoint / registered agent; see the constraint files for details.
+  foreign:
+    status: unconfirmed
+    constraint: gurudongmar-lake-access
+    note: Travel sites say foreigners cannot go beyond Thangu; no official source read.
+review:
+  status: draft
+  notes:
+    - "Hours disagree: Outlook Traveller gives both about 4 h and about 3 h for Lachen to lake in different sections; the Dheeraj guide gives 1.5 h + 2.5 h = about 4 h. A search summary also mentions 4-5 h for the same drive (page not fetched). Range 3-5 h recorded for both modes; the sources do not distinguish shared from reserved vehicles, so both modes share one range."
+    - "No source gave round-trip duration directly; the 6-10 h figure in notes is derived from the one-way range plus the stated 3:30-4 AM start and noon departure from the lake, not a quoted value."
+    - "Shared-jeep: the Dheeraj guide's cost table lists shared taxis for this leg (about Rs 1,000-1,500 per person); treated as shared-jeep. Weak source (blog)."
+    - "Departure time (3:30-4 AM, Outlook says about 4 AM) is sourced; checkpost cut-off varies by source (about 10-11 AM). One traveller account mentioned a 7:30 AM checkpoint opening at Thangu; unverified."
+    - "Foreign status unconfirmed: Outlook Traveller says foreigners cannot visit the lake, but no government source was read. See gurudongmar-lake-access."
+    - "Indian permit rule rests on Outlook Traveller (undated, a travel magazine). Place file cites a Mar 2026 news report that permits resumed; not re-fetched here."
+    - "Road status after reopening and winter snow closure (roughly Dec-Mar per blogs) not checked for this leg; today is 25 Dec 2026, so confirm current access before relying on it."
+    - "YourStory page returned 403 and was not used."
+    - "Consistency pass, UNRESOLVED DISAGREEMENT on foreigner access to Lachen/Gurudongmar, not resolved here: lachen.yaml says required (RAP plus PAP, from the Sikkim government general-info page, Lachen pass 3-5 days); north-sikkim-permit.yaml, gurudongmar-lake.yaml, gurudongmar-lake-access.yaml and the links gangtok--lachen and gurudongmar-lake--lachen say unconfirmed (travel sites say foreigners are barred beyond Thangu or from the lake). Maintainer to settle with the Sikkim Tourism Permit Cell."
+sources:
+  - id: dheeraj-guide
+    url: https://discoverwithdheeraj.com/gurudongmar-lake-chopta-valley/
+    title: Gurudongmar Lake and Chopta Valley guide (travel blog)
+    checked_on: 2026-12-25
+  - id: outlook-traveller
+    url: https://www.outlooktraveller.com/destinations/india/all-you-need-to-know-about-sikkims-gurudongmar-lake
+    title: All You Need To Know About Sikkim's Gurudongmar Lake (Outlook Traveller)
+    checked_on: 2026-12-25

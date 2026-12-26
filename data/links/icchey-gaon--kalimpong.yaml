@@ -1,0 +1,53 @@
+slug: icchey-gaon--kalimpong
+name: Icchey Gaon to Kalimpong
+places: [icchey-gaon, kalimpong]
+modes:
+  - mode: shared-jeep
+    hours: null
+    sources: [dheeraj-blog]
+    note: Shared cars run from Kalimpong towards Pedong; ask to get off at the Bhalu Marg junction, then walk the last stretch. Frequency unknown.
+  - mode: reserved-taxi
+    hours: null
+    sources: [dheeraj-blog]
+    note: Cars can be hired in Kalimpong, and homestays can arrange pickup. The road ends at the village edge.
+  - mode: own-vehicle
+    hours: null
+    sources: [north-bengal-com]
+    note: Vehicles reach only the base of the settlement; a short walk up a footpath follows.
+notes:
+  - Same in both directions. About 17 km by road; no travel time found in any source.
+  - Usually reached via Bhalu Marg from the Kalimpong side; the last stretch is on foot.
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: No source states a permit rule for Icchey Gaon or this road; West Bengal, so Sikkim permits do not apply.
+  foreign:
+    status: unconfirmed
+    note: No source states a permit rule for Icchey Gaon or this road; West Bengal, so Sikkim permits do not apply.
+review:
+  status: draft
+  notes:
+    - "Hours are null for every mode: none of the fetched sources gives a Kalimpong to Icchey Gaon travel time. The 3-4 hours seen in one blog is for the drive from NJP/Bagdogra, not from Kalimpong, and is not used."
+    - "Distance is quoted as 17 km (district site, North Bengal Tourism, blog) and 18 km (north-bengal.com). Distance is not stored; noted only to show the leg is short."
+    - "Mode evidence is thin: the shared-jeep and taxi details come from one personal blog. north-bengal.com describes the route (Bhalu Marg, then about 1.5 km track from Ramdhura, final stretch on foot) but names no modes. Please confirm locally."
+    - "The two sources describe the final approach differently (a 1.5 km track from Ramdhura versus a short cemented footpath); the walk length is unconfirmed."
+    - "Permits unconfirmed for both groups: the district page and the other sources are silent. Please confirm with Kalimpong district tourism."
+    - "No official source covers transport. The district page only says the approach road may be improved."
+sources:
+  - id: kalimpong-district
+    url: https://kalimpong.gov.in/tourist-place/icchye-gaon/
+    title: Icchye Gaon - Kalimpong district tourist places
+    checked_on: 2026-12-25
+  - id: north-bengal-com
+    url: https://north-bengal.com/icche-gaon-kalimpong.php
+    title: Explore Icchegaon - north-bengal.com
+    checked_on: 2026-12-25
+  - id: north-bengal-tourism
+    url: https://northbengaltourism.com/offbeat-destinations/darjeeling/icchey-gaon
+    title: Icchey Gaon - North Bengal Tourism
+    checked_on: 2026-12-25
+  - id: dheeraj-blog
+    url: https://discoverwithdheeraj.com/sillery-icchey-two-hamlets-lost-in-romance-with-kanchenjunga
+    title: Sillery and Icchey, two hamlets (travel blog)
+    checked_on: 2026-12-25

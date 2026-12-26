@@ -1,0 +1,48 @@
+slug: gangtok--lachen
+name: Gangtok to Lachen
+places: [gangtok, lachen]
+modes:
+  - mode: shared-jeep
+    hours: null
+    sources: [wikivoyage-lachen]
+    note: "The one source gives a road time but names no mode, so no shared-jeep hours are recorded."
+  - mode: reserved-taxi
+    hours: {min: 6, max: 6}
+    sources: [wikivoyage-lachen]
+notes:
+  - Road goes via Phodong, Mangan and Chungthang, where it forks; the left branch leads to Lachen and the right to Lachung.
+  - Usually done as part of a North Sikkim permit tour package from Gangtok, in a reserved vehicle or a shared tour jeep, with permit and guide arranged by a registered operator.
+  - Independent travel by public transport is not described in any source found. A private vehicle may be possible with a guide and a separate vehicle pass (one blog implies this), but this is unconfirmed.
+  - The Toong check post must be crossed by 4 PM, so the drive starts early. Same hours assumed both directions.
+constraints: [north-sikkim-permit, north-sikkim-road, monsoon-landslides]
+permits:
+  indian:
+    status: required
+    constraint: north-sikkim-permit
+    sources: [dheeraj-permits]
+    note: Protected Area Permit for travel beyond Toong check post, normally arranged by a registered Gangtok operator; a guide is compulsory per the blog.
+  foreign:
+    status: unconfirmed
+    constraint: north-sikkim-permit
+    note: Foreigners need a Sikkim RAP plus a PAP; sources disagree on whether Lachen itself is open to them.
+review:
+  status: draft
+  notes:
+    - "Hours rest on one fetched source (wikivoyage-lachen: '6 hrs drive'). Search snippets (not fetched, so not cited) gave 4.5 to 7 hours and 114 to 130 km; range may be wider than recorded."
+    - "wikivoyage-lachen describes the drive only; it names no mode. Shared-jeep and reserved-taxi hours are the same road time applied to both. Shared-jeep tours are common per search snippets, but no fetched source confirms them."
+    - "Whether travel is possible only through registered tour operators: dheeraj-permits points to an operator-arranged permit and compulsory guide, and wikivoyage-lachen lists an operator handling permits and transport. Neither states independent travel is impossible. Maintainer to confirm."
+    - "Foreigner status unconfirmed: dheeraj-permits says Lachen is not on the closed list, but see north-sikkim-permit notes for conflicting sources. The Jan 2026 e-FRRO online-only change also applies."
+    - "Hours are Gangtok to Lachen directly, not from Siliguri/NJP."
+    - "Road status and the Toong 4 PM rule are covered in north-sikkim-road; not re-verified here."
+    - "No official government source was found for this link; both cited sources are a wiki and a travel blog."
+    - "Consistency pass: shared-jeep hours set to null; the 6 h figure is a road time from a source that names no mode, applied to both modes. Mode kept."
+    - "Consistency pass, UNRESOLVED DISAGREEMENT on foreigner access to Lachen/Gurudongmar, not resolved here: lachen.yaml says required (RAP plus PAP, from the Sikkim government general-info page, Lachen pass 3-5 days); north-sikkim-permit.yaml, gurudongmar-lake.yaml, gurudongmar-lake-access.yaml and the links gangtok--lachen and gurudongmar-lake--lachen say unconfirmed (travel sites say foreigners are barred beyond Thangu or from the lake). Maintainer to settle with the Sikkim Tourism Permit Cell."
+sources:
+  - id: wikivoyage-lachen
+    url: https://en.wikivoyage.org/wiki/Lachen
+    title: Lachen - Wikivoyage
+    checked_on: 2026-12-25
+  - id: dheeraj-permits
+    url: https://discoverwithdheeraj.com/sikkim-permits-rap-pap-ilp-guide/
+    title: Sikkim permits (RAP, PAP, ILP) guide
+    checked_on: 2026-12-25

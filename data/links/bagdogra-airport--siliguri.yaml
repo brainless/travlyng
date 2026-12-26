@@ -1,0 +1,50 @@
+slug: bagdogra-airport--siliguri
+name: Bagdogra Airport to Siliguri
+places: [bagdogra-airport, siliguri]
+modes:
+  - mode: reserved-taxi
+    hours: {min: 0.4, max: 0.75}
+    sources: [darjeeling-tourism]
+  - mode: own-vehicle
+    hours: {min: 0.4, max: 0.75}
+    sources: [mozio-blog]
+notes:
+  - Same hours assumed in both directions.
+  - "Siliguri here means the town centre / main bus stand. Hours are for normal traffic and can be longer in peak hours."
+  - "Onward taxis: a prepaid taxi counter is in the arrivals hall before the exit (left side); travellers get a slip for the driver. Rates to Darjeeling, Gangtok and Kalimpong are set at the counter. Outside private taxis cost more and need bargaining."
+  - "Shared jeeps to the hills generally do not leave from the airport; the usual way is a taxi to Siliguri, then a shared jeep from the Siliguri stand. One source mentions advance-booked shared cabs from Bagdogra to Darjeeling, Kalimpong and Gangtok."
+constraints: []
+permits:
+  indian:
+    status: unconfirmed
+    note: Both ends are in West Bengal; no rule found either way.
+  foreign:
+    status: unconfirmed
+    note: Both ends are in West Bengal; no rule found either way. Sikkim rules apply only on entering Sikkim.
+review:
+  status: draft
+  notes:
+    - "Hours: darjeeling-tourism says about 30 min by private taxi from Bagdogra to the Siliguri bus stand; mozio-blog gives 25-40 min for a private driver (35-50 min auto, 45-60 min public bus). A distance site calculates only 11 min from straight-line distance, which looks too low and was ignored. Range 0.4-0.75 h recorded."
+    - "own-vehicle hours reuse the private-driver range from mozio-blog (a generic booking site, weak source). Wikipedia puts the airport about 12 km from the city centre."
+    - "Public bus airport to Siliguri is NOT recorded: sources conflict (a transfer site lists a bus; darjeeling-tourism says buses run only from the Siliguri main bus stand). Please check locally."
+    - "Prepaid and shared-cab claims come from darjeeling-tourism (fares last updated March 2022) and unverified forum posts (tripoto); fares deliberately not recorded. Whether shared seats can be booked at the airport is unconfirmed."
+    - "Permits unconfirmed: nothing sourced about the rule on this West Bengal stretch. Likely none needed, but we did not find a source, so not marked not-required."
+    - "Evidence date: pages fetched 2026-12-25; the darjeeling-tourism fare data is from 2022."
+    - "Not fetched (blocked or timed out): goindigo airport directory, MakeMyTrip, happyfares."
+sources:
+  - id: darjeeling-tourism
+    url: https://www.darjeeling-tourism.com/darj_0000a4.htm
+    title: Darjeeling & Sikkim Travel Guide (getting there from Bagdogra)
+    checked_on: 2026-12-25
+  - id: mozio-blog
+    url: https://www.mozio.com/blog/ind-siliguri-to-bagdogra-airport
+    title: Siliguri to Bagdogra Airport transfer options (Mozio)
+    checked_on: 2026-12-25
+  - id: wikipedia-ixb
+    url: https://en.wikipedia.org/wiki/Bagdogra_Airport
+    title: Bagdogra Airport (Wikipedia)
+    checked_on: 2026-12-25
+  - id: tripoto-shared
+    url: https://www.tripoto.com/community/are-there-any-shared-taxi-facility-from-bagdogra-airport-to-gangtok
+    title: Shared taxi from Bagdogra airport to Gangtok (Tripoto community)
+    checked_on: 2026-12-25
