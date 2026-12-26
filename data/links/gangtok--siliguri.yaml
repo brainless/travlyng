@@ -17,7 +17,7 @@ notes:
   - Shared jeeps leave from the Siliguri stands (SNT stand, outside NJP station) and carry about 10 passengers. Non-Sikkim shared taxis may only go as far as Deorali, about 2 km below central Gangtok.
   - State-run SNT buses leave from the SNT terminal on Hill Cart Road in Siliguri. Departure times are unconfirmed (sources conflict).
   - Same hours assumed in both directions.
-  - Helicopter (Bagdogra to Burtuk Heliport, Gangtok) is run by Sikkim Tourism Development Corporation and takes about 35 minutes. It is not listed as a mode because its current status is unconfirmed (see review notes).
+  - Helicopter (Bagdogra to Burtuk Heliport, Gangtok) is run by Sikkim Tourism Development Corporation and takes about 35 minutes. It is not listed as a mode because its current status is unconfirmed.
 constraints: [nh10-road, monsoon-landslides, sikkim-foreigner-permit]
 permits:
   indian:

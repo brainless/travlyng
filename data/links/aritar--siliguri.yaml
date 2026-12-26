@@ -9,7 +9,7 @@ modes:
     hours: {min: 4, max: 5}
     sources: [tourmyindia-reach]
 notes:
-  - Not a commonly documented direct connection; no direct shared-jeep or bus timing found. Travellers most likely go via Rhenock/Rongli or via Kalimpong and Pedong (route not confirmed, see review.notes).
+  - Not a commonly documented direct connection; no direct shared-jeep or bus timing found. Travellers most likely go via Rhenock/Rongli or via Kalimpong and Pedong (route not confirmed).
   - Hours are quoted from Bagdogra Airport and Jalpaiguri station, not Siliguri town; same hours assumed both directions.
   - A sourced route sketch from the Old Silk Route blog runs Bagdogra/NJP, Sillery, Pedong, Kalimpong, Reshikhola, Rongli, Aritar (Aritar a short detour off Rongli).
 constraints: [sikkim-foreigner-permit, monsoon-landslides, nh10-road]

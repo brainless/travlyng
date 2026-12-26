@@ -107,6 +107,10 @@ fn site_ships_no_private_files_or_review_notes() {
     );
     for (name, bytes) in &site {
         let text = String::from_utf8_lossy(bytes);
+        assert!(
+            !text.contains("review.notes"),
+            "internal wording 'review.notes' in {name}"
+        );
         for n in &notes {
             let json = serde_json::to_string(n).unwrap();
             let json = &json[1..json.len() - 1];
